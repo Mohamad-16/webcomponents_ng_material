@@ -1,0 +1,12 @@
+<MatAutocomplete [dataList]="autoCompleteDataList"></MatAutocomplete>
+<MatBadge [badgeposition]="badgeposition" [buttonText]="buttonText"
+[badgeData]="badgeData" [badgeColor]="badgeColor"></MatBadge>
+
+<MatButton
+text="Click me!"
+color="warn"
+type="basic"
+(onClickEmit)="buttonEvent($event)"
+></MatButton>
+
+<MatCheckbox  (onCheckBoxEmit)="getCheckBoxEvnt($event)"></MatCheckbox>
