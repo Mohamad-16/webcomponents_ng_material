@@ -1,0 +1,34 @@
+import {Component,Input,Output,EventEmitter} from '@angular/core';
+import {MatIconModule} from '@angular/material/icon';
+import {MatButtonModule} from '@angular/material/button';
+import {NgIf} from '@angular/common';
+import {FormsModule} from '@angular/forms';
+import {MatInputModule} from '@angular/material/input';
+import {MatFormFieldModule} from '@angular/material/form-field';
+
+/**
+ * @title Input with a clear button
+ */
+@Component({
+  selector: 'MatInput',
+  templateUrl: './MatInput.html',
+  styleUrls: ['./MatInput.css'],
+  standalone: true,
+  imports: [MatFormFieldModule, MatInputModule, FormsModule, NgIf, MatButtonModule, MatIconModule],
+})
+export class MatInputComponent {
+ 
+
+  @Input() inputType = "password"; // text |  number | email | password -its defines input type
+  @Input() label: string = ''; // It contains a lable text
+  @Input() placeHolder: string = ''; // It contains a placeholder text
+  @Input() helpText: string = ''; // It contains extra details about onInput
+  @Output() onInput = new EventEmitter();
+  @Output() onClickEmit: EventEmitter<any> = new EventEmitter();
+  @Input() value: any='';
+  @Input() isRequired:boolean | undefined;
+  @Input() min!: any;
+  @Input() max!:any 
+
+
+}

@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { MatDialogComponent } from './components/MatDialog/MatDialog';
+
 
 @Component({
   selector: 'app-root',
@@ -6,8 +9,17 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
+
+  constructor(public dialog: MatDialog) {}
+
   title = 'angularMaterial';
 
+//MatDialog
+openDialog() {
+  this.dialog.open(MatDialogComponent, {
+  
+  });
+}
 
   //AutoComplete
   autoCompleteDataList = [
@@ -34,6 +46,10 @@ export class AppComponent {
 //MatCheckbox 
 getCheckBoxEvnt(event: any) {
   console.log(event);
+}
+//MatDatePicker
+getDateEvent(event:any){
+console.log(event)
 }
 
 }
