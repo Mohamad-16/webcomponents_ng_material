@@ -1,20 +1,20 @@
 <MatAutocomplete [dataList]="autoCompleteDataList"></MatAutocomplete>
-<MatBadge [badgeposition]="badgeposition" [buttonText]="buttonText"
-[badgeData]="badgeData" [badgeColor]="badgeColor"></MatBadge>
+<MatBadge [badgeposition]="badgeposition" [buttonText]="buttonText" [badgeData]="badgeData" [badgeColor]="badgeColor">
+</MatBadge>
 
-<MatButton
-text="Click me!"
-color="warn"
-type="basic"
-(onClickEmit)="buttonEvent($event)"
-></MatButton>
+<MatButton text="Click me!" color="warn" type="basic" (onClickEmit)="buttonEvent($event)"></MatButton>
 
-<MatCheckbox  (onCheckBoxEmit)="getCheckBoxEvnt($event)"></MatCheckbox>
+<MatCheckbox (onCheckBoxEmit)="getCheckBoxEvnt($event)"></MatCheckbox>
 <MatDatePicker (onDateEmit)="getDateEvent($event)"></MatDatePicker>
 <button mat-button (click)="openDialog()">Open dialog</button>
 
 <MatAccordion></MatAccordion>
 
+<MatMenu [linksData]="linksData"></MatMenu>
 
+<MatInput (onClickEmit)="getInputData($event)"></MatInput>
+<MatInputAddonSuffix   (onClickEmit)="getInputAddonSuffixData($event)"></MatInputAddonSuffix>
+<MatIcon></MatIcon>
+<MatDropdown [dataList]="dropdownData" dataKeyName="name" (onSelectedData)="showOptions($event)"></MatDropdown>
 
-<MatInput></MatInput>
+<!-- <MatTextarea></MatTextarea> -->

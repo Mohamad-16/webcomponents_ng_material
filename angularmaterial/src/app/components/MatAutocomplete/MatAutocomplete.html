@@ -1,5 +1,5 @@
-<form class="form-container">
-    <mat-form-field class="filed-container">
+<form >
+    <mat-form-field class="container">
         <mat-label>{{labelData}}</mat-label>
         <input type="text" matInput [matAutocomplete]="auto" (input)="onInputChanges($event)" (onClickEmit)="onClickEvent($event)" >
         <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">

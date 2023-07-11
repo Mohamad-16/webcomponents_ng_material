@@ -13,6 +13,11 @@ import { MatDatePickerComponent } from './components/MatDatePicker/MatDatePicker
 import { MatDialogComponent } from './components/MatDialog/MatDialog';
 import { MatAccordionComponent } from './components/MatAccordion/MatAccordion';
 import { MatInputComponent } from './components/MatInput/MatInput';
+import { MatMenuComponent } from './components/MatMenu/MatMenu';
+import { MatIconComponent } from './components/MatIcon/MatIcon';
+import { MatDropdownComponent } from './components/MatDropdown/MatDropdown';
+import { MatTextareaComponent } from './components/MatTextarea/MatTextarea';
+import { MatInputAddonSuffixComponent } from './components/MatInputAddonSuffix/MatInputAddonSuffix';
 
 
 
@@ -34,9 +39,12 @@ import { MatInputComponent } from './components/MatInput/MatInput';
     MatDatePickerComponent,
     MatDialogComponent,
     MatAccordionComponent,
-    MatInputComponent
-   
-    
+    MatInputComponent,  
+    MatInputAddonSuffixComponent, 
+    MatMenuComponent,
+    MatIconComponent,
+    MatDropdownComponent,
+    MatTextareaComponent
   
   ],
   providers: [],

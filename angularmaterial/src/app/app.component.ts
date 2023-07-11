@@ -10,16 +10,48 @@ import { MatDialogComponent } from './components/MatDialog/MatDialog';
 })
 export class AppComponent {
 
-  constructor(public dialog: MatDialog) {}
+  constructor(public dialog: MatDialog) { }
 
   title = 'angularMaterial';
 
-//MatDialog
-openDialog() {
-  this.dialog.open(MatDialogComponent, {
-  
-  });
-}
+  //MatDialog
+  openDialog() {
+    this.dialog.open(MatDialogComponent, {
+
+    });
+  }
+  //MatMenu
+
+  linksData: Array<any> = [
+    {
+      href: "/account-settings",
+      label: "Redial",
+      icon: "dialpad",
+      content: "K - > T",
+    },
+    {
+      href: "/support",
+      label: "Check voice mail",
+      icon: "voicemail",
+      content: "K - > A",
+    },
+    {
+      href: "/license",
+      label: "notifications",
+      icon: "notifications_off",
+      content: "K - > B",
+    }
+
+  ];
+
+  // MatDropdown data
+  dropdownData = ([
+    { name: 'Home', icon: '', routerLink: '#', current: true },
+    { name: 'Trending', icon: '', routerLink: '#', current: false },
+    { name: 'Bookmarks', icon: '', routerLink: '#', current: false },
+    { name: 'Messages', icon: '', routerLink: '#', current: false },
+    { name: 'Bulk Upload', icon: '', routerLink: '#', current: false },
+  ]);
 
   //AutoComplete
   autoCompleteDataList = [
@@ -43,13 +75,34 @@ openDialog() {
     console.log(event);
   }
 
-//MatCheckbox 
-getCheckBoxEvnt(event: any) {
-  console.log(event);
-}
-//MatDatePicker
-getDateEvent(event:any){
-console.log(event)
-}
+  //MatCheckbox 
+  getCheckBoxEvnt(event: any) {
+    console.log(event);
+  }
+  //MatDatePicker
+  getDateEvent(event: any) {
+    console.log(event)
+  }
+  //MatDropdown
+  showOptions(ev: any) {
+    console.log(ev);
+  }
+
+  //MatInput
+  getInputData(event: any) {
+    console.log(event)
+
+  }
+
+  //MatInput
+  getInputAddonSuffixData(event: any) {
+    console.log(event)
+
+  }
+
+  getInputAddonPreffixData(event: any) {
+    console.log(event)
+
+  }
 
 }
