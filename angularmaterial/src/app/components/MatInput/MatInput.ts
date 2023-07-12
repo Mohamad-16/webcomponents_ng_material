@@ -27,8 +27,8 @@ export class MatInputComponent {
   @Output() onClickEmit: EventEmitter<any> = new EventEmitter();
   @Input() value: any='';
   @Input() isRequired:boolean | undefined;
-  @Input() min!: any;
-  @Input() max!:any 
+  @Input() minLength!: any;
+  @Input() maxLength!:any 
 
 
 }

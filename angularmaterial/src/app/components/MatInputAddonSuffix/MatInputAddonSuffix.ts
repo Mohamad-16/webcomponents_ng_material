@@ -15,7 +15,7 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrls: ['./MatInputAddonSuffix.css']
 })
 export class MatInputAddonSuffixComponent {
-  @Input() inputType = "password"; // text |  number | email | password -its defines input type
+  @Input() inputType = "text"; // text |  number | email | password -its defines input type
   @Input() label: string = ''; // It contains a lable text
   @Input() placeHolder: string = ''; // It contains a placeholder text
   @Input() helpText: string = ''; // It contains extra details about onInput
@@ -23,8 +23,8 @@ export class MatInputAddonSuffixComponent {
   @Output() onClickEmit: EventEmitter<any> = new EventEmitter();
   @Input() value: any='';
   @Input() isRequired:boolean | undefined;
-  @Input() min!: any;
-  @Input() max!:any 
-  @Input() addonText:any='Addon Text'
+  @Input() minLength!: any;
+  @Input() maxLength!:any 
+  @Input() addonText:any='Addon Text suffix'
 
 }

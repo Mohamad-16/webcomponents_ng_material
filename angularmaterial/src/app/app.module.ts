@@ -18,7 +18,9 @@ import { MatIconComponent } from './components/MatIcon/MatIcon';
 import { MatDropdownComponent } from './components/MatDropdown/MatDropdown';
 import { MatTextareaComponent } from './components/MatTextarea/MatTextarea';
 import { MatInputAddonSuffixComponent } from './components/MatInputAddonSuffix/MatInputAddonSuffix';
-
+import { MatInputAddonPrefixComponent } from './components/MatInputAddonPrefix/MatInputAddonPrefix';
+import { MatToggleComponent } from './components/MatToggle/MatToggle';
+import { MatRadioComponent } from './components/MatRadio/MatRadio';
 
 
 @NgModule({
@@ -41,10 +43,13 @@ import { MatInputAddonSuffixComponent } from './components/MatInputAddonSuffix/M
     MatAccordionComponent,
     MatInputComponent,  
     MatInputAddonSuffixComponent, 
+    MatInputAddonPrefixComponent,
     MatMenuComponent,
     MatIconComponent,
     MatDropdownComponent,
-    MatTextareaComponent
+    MatTextareaComponent,
+    MatToggleComponent,
+    MatRadioComponent
   
   ],
   providers: [],

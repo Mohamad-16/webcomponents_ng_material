@@ -1,11 +1,11 @@
 
-<mat-form-field>
+<mat-form-field class="container">
 <textarea matInput 
-placeholder="Content" 
-
+placeholder={{placeHolder}}
 cdkTextareaAutosize
-cdkAutosizeMinRows="2"
-cdkAutosizeMaxRows="5"
+cdkAutosizeMinRows={{rows}}
+[(ngModel)]="value"
+[formControl]="control"
 #cfcAutosize="cdkTextareaAutosize">
 </textarea>
 </mat-form-field>

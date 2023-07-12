@@ -104,5 +104,8 @@ export class AppComponent {
     console.log(event)
 
   }
+  getTextAreaData(event:any){
+console.log(event)
+  }
 
 }

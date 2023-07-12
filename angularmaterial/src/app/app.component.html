@@ -14,7 +14,12 @@
 
 <MatInput (onClickEmit)="getInputData($event)"></MatInput>
 <MatInputAddonSuffix   (onClickEmit)="getInputAddonSuffixData($event)"></MatInputAddonSuffix>
+<MatInputAddonPrefix   (onClickEmit)="getInputAddonPreffixData($event)"></MatInputAddonPrefix>
 <MatIcon></MatIcon>
 <MatDropdown [dataList]="dropdownData" dataKeyName="name" (onSelectedData)="showOptions($event)"></MatDropdown>
 
-<!-- <MatTextarea></MatTextarea> -->
+<MatTextarea (onEmittedFormControl)="getTextAreaData($event)"></MatTextarea>
+
+<MatToggle></MatToggle>
+
+<MatRadio></MatRadio>

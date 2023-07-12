@@ -1,8 +1,8 @@
  <mat-form-field class="input_container">
     <mat-label>{{label}}</mat-label>
-    <input matInput type={{inputType}} minlength={{min}} maxlength={{max}} 
+    <input matInput type={{inputType}} minlength={{minLength}} maxlength={{maxLength}} 
     placeholder={{placeHolder}}
-    [(ngModel)]="value" () >  
+    [(ngModel)]="value" >  
     <span matSuffix>{{addonText}}</span>
     </mat-form-field>
   
