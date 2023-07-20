@@ -28,7 +28,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 export class MatAutocompleteComponent implements OnInit {
   @Input() dataList: Array<any> = []; // dataList
   @Input() variant: string = 'primary'; // styling variation
-  @Input() labelData: any; // input data
+  @Input() labelData: any='label'; // input data
   @Input() inputData: any; // label data
   @Output() onEmitSelectedData: EventEmitter<any> = new EventEmitter();
   @ViewChild('inputSearch', { static: false }) inputSearch: ElementRef = {} as ElementRef;

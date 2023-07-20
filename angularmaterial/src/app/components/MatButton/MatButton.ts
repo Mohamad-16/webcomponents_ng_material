@@ -16,7 +16,7 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule,MatButtonModule, MatDividerModule, MatIconModule],
 })
 export class MatButtonComponent {
-  buttonVariant: string = 'basic';
+  // buttonVariant: string = 'basic'; //
 
   @Input() text: string = "";
   @Input() disabled: boolean = false;

@@ -14,12 +14,37 @@ export class AppComponent {
 
   title = 'angularMaterial';
 
-  //MatDialog
-  openDialog() {
-    this.dialog.open(MatDialogComponent, {
+//MatTable
 
-    });
-  }
+columnList=[
+{ column1: 'Data A', column2: 'Data 1', column3: 'Entry 1' },
+{ column1: 'Data B', column2: 'Data 3', column3: 'Entry 2' },
+{ column1: 'Data C', column2: 'Data 2', column3: 'Entry 3' }]
+
+//MatStepper
+
+
+ stepperData = [
+  {
+    id: 1,
+    status: 'progress',
+    // "content": "step1"
+  },
+  {
+    id: 2,
+    status: 'pending',
+    // "content": "step2"
+  },
+  {
+    id: 3,
+    status: 'pending',
+    // "content": "hellohar"
+  },
+];
+//MatSideNav
+
+slideOvertitle='Pannel Title'
+
   //MatMenu
 
   linksData: Array<any> = [
@@ -42,6 +67,44 @@ export class AppComponent {
       content: "K - > B",
     }
 
+  ];
+  //MatTabs
+  tabVariant='accent'  //primary ||accent||warn
+  tabs = [
+    {
+      name: 'My Account',
+      routerLink: '',
+      icon: 'iconamoon:profile-fill',
+      current: false,
+      count: '52',
+      content:'In your Google Account, you can see and manage your info, activity, security options, and privacy preferences to make Google work better for you.'
+    },
+    {
+      name: 'Company',
+      routerLink: '',
+      icon: 'mdi:company',
+      current: false,
+      count: '4',
+      content:'Personal info. To edit the info that you use on Google services, like your name and photo, sign in to your account. You can also choose what ...'
+    },
+    {
+      name: 'Team Members',
+      routerLink: '',
+      icon: 'fa:users',
+      current: true,
+      count: '12',
+      content:'In your Google Account, you can see and manage your info, activity, security options, and privacy preferences to make Google work better for you.'
+
+    },
+    {
+      name: 'Billing',
+      routerLink: '',
+      icon: 'medical-icon:i-billing',
+      current: false,
+      count: '20',
+      content:'Personal info. To edit the info that you use on Google services, like your name and photo, sign in to your account. You can also choose what ...'
+
+    },
   ];
 
   // MatDropdown data
@@ -68,7 +131,32 @@ export class AppComponent {
   buttonText = "Badge"
   badgeData = "3"
   badgeColor = "accent" //'primary'- Represents the primary color||'accent': Represents the accent color || 'warn': Represents the warn color||'basic': Represents a basic color, which is usually the default color||'primary-contrast': Represents the contrast color for the primary color ||'accent-contrast': Represents the contrast color for the accent color ||'warn-contrast': Represents the contrast color for the warn color.
+//MatRadio
+direction ='row' //row || column
+inputData = [
+  {
+    title: 'title',
+    description: 'description',
+  },
+  {
+    title: 'name',
+    description: 'name',
+  },
+];
+//MatToggle
+color='primary' //primary ||accent||warn
+toggleText='Toggle'
+  //MatDialog
+  openDialog() {
+    this.dialog.open(MatDialogComponent, {
 
+    });
+  }
+  //MatToggle
+
+  getToggleData(event:any){
+console.log(event)
+  }
 
   //MatButton
   buttonEvent(event: any) {
@@ -107,5 +195,10 @@ export class AppComponent {
   getTextAreaData(event:any){
 console.log(event)
   }
+//MatTab
 
+
+getTabChage(event: Event) {
+  console.log('event', event);
+}
 }

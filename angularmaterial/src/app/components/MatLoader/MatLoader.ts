@@ -1,13 +1,17 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import {MatProgressSpinnerModule, ProgressSpinnerMode} from '@angular/material/progress-spinner';
+import { ThemePalette } from '@angular/material/core';
 
 @Component({
-  selector: 'app-mat-loader',
+  selector: 'MatLoader',
   standalone: true,
-  imports: [CommonModule],
-  templateUrl: './mat-loader.component.html',
-  styleUrls: ['./mat-loader.component.css']
+  imports: [CommonModule,MatProgressSpinnerModule],
+  templateUrl: './MatLoader.html',
+  styleUrls: ['./MatLoader.css']
 })
 export class MatLoaderComponent {
-
+  color: ThemePalette = 'accent'; //primary || accent || warn
+  mode: ProgressSpinnerMode = 'indeterminate'; //indeterminate || determinate
+  value = 50;
 }

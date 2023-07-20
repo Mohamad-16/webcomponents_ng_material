@@ -2,7 +2,7 @@
 <MatBadge [badgeposition]="badgeposition" [buttonText]="buttonText" [badgeData]="badgeData" [badgeColor]="badgeColor">
 </MatBadge>
 
-<MatButton text="Click me!" color="warn" type="basic" (onClickEmit)="buttonEvent($event)"></MatButton>
+<MatButton text="Click me!" color="warn" type="raised" (onClickEmit)="buttonEvent($event)"></MatButton>
 
 <MatCheckbox (onCheckBoxEmit)="getCheckBoxEvnt($event)"></MatCheckbox>
 <MatDatePicker (onDateEmit)="getDateEvent($event)"></MatDatePicker>
@@ -13,13 +13,24 @@
 <MatMenu [linksData]="linksData"></MatMenu>
 
 <MatInput (onClickEmit)="getInputData($event)"></MatInput>
-<MatInputAddonSuffix   (onClickEmit)="getInputAddonSuffixData($event)"></MatInputAddonSuffix>
-<MatInputAddonPrefix   (onClickEmit)="getInputAddonPreffixData($event)"></MatInputAddonPrefix>
+<MatInputAddonSuffix (onClickEmit)="getInputAddonSuffixData($event)"></MatInputAddonSuffix>
+<MatInputAddonPrefix (onClickEmit)="getInputAddonPreffixData($event)"></MatInputAddonPrefix>
 <MatIcon></MatIcon>
 <MatDropdown [dataList]="dropdownData" dataKeyName="name" (onSelectedData)="showOptions($event)"></MatDropdown>
 
 <MatTextarea (onEmittedFormControl)="getTextAreaData($event)"></MatTextarea>
 
-<MatToggle></MatToggle>
+<MatToggle [toggleText]="toggleText" [color]="color" (onToggleChange)="getToggleData($event)"></MatToggle>
 
-<MatRadio></MatRadio>
+<MatRadio [inputList]="inputData" [direction]="direction"></MatRadio>
+
+<MatLoader></MatLoader>
+<MatProgressbar></MatProgressbar>
+
+<MatTab [tabList]="tabs" (changeTab)="getTabChage($event)"  [tabVariant]="tabVariant"></MatTab>
+
+<MatStepper ></MatStepper>
+
+<MatTable [columnList]="columnList"></MatTable>
+
+<MatSideNav [slideOvertitle]="slideOvertitle"></MatSideNav>

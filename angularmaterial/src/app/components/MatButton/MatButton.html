@@ -1,6 +1,6 @@
 <section>
     <div class="example-button-row">
-        <button mat-button [disabled]="disabled" [color]="color"  (click)="handleClick($event)"
+        <button mat-button [disabled]="disabled" [color]="color"  [style.background-color]="color" (click)="handleClick($event)"
          [ngClass]="{    
           'mat-mdc-button mat-mdc-raised-button': type === 'raised',
           'mdc-button--outlined mat-mdc-outlined-button': type === 'stroked',
@@ -12,3 +12,5 @@
 
     </div>
 </section>
+
+<button mat-button color="primary">Primary</button>

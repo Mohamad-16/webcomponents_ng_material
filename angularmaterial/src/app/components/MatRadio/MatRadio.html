@@ -1,2 +1,11 @@
-<mat-radio-button class="example-radio-button" (click)="onRadio($event)">
-</mat-radio-button>
+
+<mat-radio-group
+  aria-labelledby="example-radio-group-label"
+ class="container"
+  [color]="variant"
+ >
+  <mat-radio-button   *ngFor="let item of inputList" [value]="item" (change)="getRadioEvent($event)">
+    {{item.description}}
+  </mat-radio-button>
+</mat-radio-group>
+

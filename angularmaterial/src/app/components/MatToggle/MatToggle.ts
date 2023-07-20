@@ -11,9 +11,15 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
   imports: [MatSlideToggleModule],
 })
 export class MatToggleComponent {
-@Input() color:string ='warn' //primary ||accent||warn
-@Output() value:EventEmitter<any> = new EventEmitter()
-@Input() toggleText:any ='chcek'
+@Input() color:string ='primary' //primary ||accent||warn
+@Output() onToggleChange:EventEmitter<any> = new EventEmitter()
+@Input() toggleText:any =''
+isChecked: boolean = false;
+onToggle() {
+  this.isChecked = !this.isChecked;
+  console.log(' this.isChecked', this.isChecked);
+  this.onToggleChange.emit(this.isChecked);
+}
 }
 
 

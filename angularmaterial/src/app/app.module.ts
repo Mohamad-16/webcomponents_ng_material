@@ -21,6 +21,14 @@ import { MatInputAddonSuffixComponent } from './components/MatInputAddonSuffix/M
 import { MatInputAddonPrefixComponent } from './components/MatInputAddonPrefix/MatInputAddonPrefix';
 import { MatToggleComponent } from './components/MatToggle/MatToggle';
 import { MatRadioComponent } from './components/MatRadio/MatRadio';
+import { MatLoaderComponent } from './components/MatLoader/MatLoader';
+import { MatProgressbarComponent } from './components/MatProgressbar/MatProgressbar';
+import { MatTab } from './components/MatTab/MatTab';
+import { MatStepper } from './components/MatStepper/MatStepper';
+import { MatTable } from './components/MatTable/MatTable';
+import { MatSideNav } from './components/MatSideNav/MatSideNav';
+
+
 
 
 @NgModule({
@@ -49,7 +57,14 @@ import { MatRadioComponent } from './components/MatRadio/MatRadio';
     MatDropdownComponent,
     MatTextareaComponent,
     MatToggleComponent,
-    MatRadioComponent
+    MatRadioComponent,
+    MatLoaderComponent,
+    MatTab,
+    MatProgressbarComponent,
+    MatStepper,
+    MatTable,
+    MatSideNav
+  
   
   ],
   providers: [],

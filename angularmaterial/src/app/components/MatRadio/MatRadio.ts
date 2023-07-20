@@ -1,7 +1,8 @@
-import {Component} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {NgFor} from '@angular/common';
 import {FormsModule} from '@angular/forms';
 import {MatRadioModule} from '@angular/material/radio';
+import { ThemePalette } from '@angular/material/core';
 
 /**
  * @title Radios with ngModel
@@ -14,9 +15,17 @@ import {MatRadioModule} from '@angular/material/radio';
   imports: [MatRadioModule, FormsModule, NgFor],
 })
 export class MatRadioComponent {
-  favoriteSeason: string | undefined;
-  seasons: string[] = ['Winter', 'Spring', 'Summer', 'Autumn'];
-  onRadio(event:any){
-console.log(event.target.checked)
+  @Input() direction: string='row';
+  @Input() inputList: Array<{ title: string; description: string }> = [];
+  @Output() onRadioBoxEmit: EventEmitter<any> = new EventEmitter();
+  @Input() variant:ThemePalette='primary' //'primary' | 'accent' | 'warn'
+
+
+
+  getRadioEvent(event: any) {
+    this.onRadioBoxEmit.emit(event);
+    console.log(this.onRadioBoxEmit)
   }
+
+
 }
