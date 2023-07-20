@@ -27,6 +27,11 @@ import { MatTab } from './components/MatTab/MatTab';
 import { MatStepper } from './components/MatStepper/MatStepper';
 import { MatTable } from './components/MatTable/MatTable';
 import { MatSideNav } from './components/MatSideNav/MatSideNav';
+import { MatPagination } from './components/MatPagination/MatPagination';
+import { AccordionItem } from './components/MatAccordion/accordion-item.directive';
+import { AccordionContent } from './components/MatAccordion/accordion-content.directive';
+import { AccordionHeader } from './components/MatAccordion/accordion-header.directive';
+import { AccordionTitle } from './components/MatAccordion/accordion-title.directive';
 
 
 
@@ -34,7 +39,10 @@ import { MatSideNav } from './components/MatSideNav/MatSideNav';
 @NgModule({
   declarations: [
     AppComponent,
-    
+    AccordionItem,
+    AccordionContent,
+    AccordionTitle,
+    AccordionHeader
   ],
   imports: [
     BrowserModule,
@@ -63,7 +71,8 @@ import { MatSideNav } from './components/MatSideNav/MatSideNav';
     MatProgressbarComponent,
     MatStepper,
     MatTable,
-    MatSideNav
+    MatSideNav,
+    MatPagination
   
   
   ],

@@ -19,12 +19,17 @@ export class MatInputAddonPrefixComponent {
   @Input() label: string = ''; // It contains a lable text
   @Input() placeHolder: string = ''; // It contains a placeholder text
   @Input() helpText: string = ''; // It contains extra details about onInput
-  @Output() onInput = new EventEmitter();
+  // @Output() onInput = new EventEmitter();
   @Output() onClickEmit: EventEmitter<any> = new EventEmitter();
   @Input() value: any='';
   @Input() isRequired:boolean | undefined;
   @Input() minLength!: any;
   @Input() maxLength!:any 
   @Input() addonText:any='Addon Text prefix'
+
+  onValueChange(newValue:any) {
+    console.log('this.value',newValue)      
+      this.onClickEmit.emit(newValue)
+    }
 
 }

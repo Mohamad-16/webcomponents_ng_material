@@ -14,36 +14,43 @@ export class AppComponent {
 
   title = 'angularMaterial';
 
-//MatTable
+  //MatTable
 
-columnList=[
-{ column1: 'Data A', column2: 'Data 1', column3: 'Entry 1' },
-{ column1: 'Data B', column2: 'Data 3', column3: 'Entry 2' },
-{ column1: 'Data C', column2: 'Data 2', column3: 'Entry 3' }]
+  columnList = [
+    { column1: 'Data A', column2: 'Data 1', column3: 'Entry 1' },
+    { column1: 'Data B', column2: 'Data 3', column3: 'Entry 2' },
+    { column1: 'Data C', column2: 'Data 2', column3: 'Entry 3' }]
 
-//MatStepper
+  //MatPagination
+
+  dataLength = 50 //pagination data length
+  pageSize = 10 // items per page 
+  pageIndex = 0
+  showFirstLastButtons = true // true||false ||'It will show an entire first and last page button'. 
+
+  //MatStepper
 
 
- stepperData = [
-  {
-    id: 1,
-    status: 'progress',
-    // "content": "step1"
-  },
-  {
-    id: 2,
-    status: 'pending',
-    // "content": "step2"
-  },
-  {
-    id: 3,
-    status: 'pending',
-    // "content": "hellohar"
-  },
-];
-//MatSideNav
+  stepperData = [
+    {
+      id: 1,
+      status: 'progress',
+      // "content": "step1"
+    },
+    {
+      id: 2,
+      status: 'pending',
+      // "content": "step2"
+    },
+    {
+      id: 3,
+      status: 'pending',
+      // "content": "hellohar"
+    },
+  ];
+  //MatSideNav
 
-slideOvertitle='Pannel Title'
+  slideOvertitle = 'Pannel Title'
 
   //MatMenu
 
@@ -69,7 +76,7 @@ slideOvertitle='Pannel Title'
 
   ];
   //MatTabs
-  tabVariant='accent'  //primary ||accent||warn
+  tabVariant = 'accent'  //primary ||accent||warn
   tabs = [
     {
       name: 'My Account',
@@ -77,7 +84,7 @@ slideOvertitle='Pannel Title'
       icon: 'iconamoon:profile-fill',
       current: false,
       count: '52',
-      content:'In your Google Account, you can see and manage your info, activity, security options, and privacy preferences to make Google work better for you.'
+      content: 'In your Google Account, you can see and manage your info, activity, security options, and privacy preferences to make Google work better for you.'
     },
     {
       name: 'Company',
@@ -85,7 +92,7 @@ slideOvertitle='Pannel Title'
       icon: 'mdi:company',
       current: false,
       count: '4',
-      content:'Personal info. To edit the info that you use on Google services, like your name and photo, sign in to your account. You can also choose what ...'
+      content: 'Personal info. To edit the info that you use on Google services, like your name and photo, sign in to your account. You can also choose what ...'
     },
     {
       name: 'Team Members',
@@ -93,7 +100,7 @@ slideOvertitle='Pannel Title'
       icon: 'fa:users',
       current: true,
       count: '12',
-      content:'In your Google Account, you can see and manage your info, activity, security options, and privacy preferences to make Google work better for you.'
+      content: 'In your Google Account, you can see and manage your info, activity, security options, and privacy preferences to make Google work better for you.'
 
     },
     {
@@ -102,7 +109,7 @@ slideOvertitle='Pannel Title'
       icon: 'medical-icon:i-billing',
       current: false,
       count: '20',
-      content:'Personal info. To edit the info that you use on Google services, like your name and photo, sign in to your account. You can also choose what ...'
+      content: 'Personal info. To edit the info that you use on Google services, like your name and photo, sign in to your account. You can also choose what ...'
 
     },
   ];
@@ -131,21 +138,21 @@ slideOvertitle='Pannel Title'
   buttonText = "Badge"
   badgeData = "3"
   badgeColor = "accent" //'primary'- Represents the primary color||'accent': Represents the accent color || 'warn': Represents the warn color||'basic': Represents a basic color, which is usually the default color||'primary-contrast': Represents the contrast color for the primary color ||'accent-contrast': Represents the contrast color for the accent color ||'warn-contrast': Represents the contrast color for the warn color.
-//MatRadio
-direction ='row' //row || column
-inputData = [
-  {
-    title: 'title',
-    description: 'description',
-  },
-  {
-    title: 'name',
-    description: 'name',
-  },
-];
-//MatToggle
-color='primary' //primary ||accent||warn
-toggleText='Toggle'
+  //MatRadio
+  direction = 'row' //row || column
+  inputData = [
+    {
+      title: 'title',
+      description: 'description',
+    },
+    {
+      title: 'name',
+      description: 'name',
+    },
+  ];
+  //MatToggle
+  color = 'primary' //primary ||accent||warn
+  toggleText = 'Toggle'
   //MatDialog
   openDialog() {
     this.dialog.open(MatDialogComponent, {
@@ -154,10 +161,13 @@ toggleText='Toggle'
   }
   //MatToggle
 
-  getToggleData(event:any){
-console.log(event)
+  getToggleData(event: any) {
+    console.log(event)
   }
-
+  //MatAutoComplete
+  autoCompleteEvent(event: any) {
+    console.log('autoCompleteEvent', event);
+  }
   //MatButton
   buttonEvent(event: any) {
     console.log(event);
@@ -192,13 +202,20 @@ console.log(event)
     console.log(event)
 
   }
-  getTextAreaData(event:any){
-console.log(event)
+  getTextAreaData(event: any) {
+    console.log(event)
   }
-//MatTab
+  //MatTab
 
 
-getTabChage(event: Event) {
-  console.log('event', event);
-}
+  getTabChage(event: Event) {
+    console.log('event', event);
+  }
+
+  //MatPagination
+
+  getPaginationData(event: any) {
+    console.log('pagiantion data', event)
+  }
+
 }

@@ -2,7 +2,9 @@
     <mat-label>{{label}}</mat-label>
     <input matInput type={{inputType}} minlength={{minLength}} maxlength={{maxLength}} 
     placeholder={{placeHolder}}
-    [(ngModel)]="value" >  
+    [(ngModel)]="value"
+    (ngModelChange)="onValueChange($event)" 
+    >  
     <span matSuffix>{{addonText}}</span>
     </mat-form-field>
   

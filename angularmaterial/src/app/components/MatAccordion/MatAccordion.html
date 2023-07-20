@@ -1,60 +1,18 @@
+<mat-accordion>
+  <mat-expansion-panel *ngFor="let item of items; index as i" [expanded]="expanded.has(i)" [disabled]="item.disabled">
+    <mat-expansion-panel-header>
+      <!-- Add your custom header content here -->
+      <div>{{ item.title }}</div>
+    </mat-expansion-panel-header>
+    <ng-template matExpansionPanelContent>
+      <!-- Add your content here -->
+      <div class="text-hmc-600 ng-star-inserted" [@contentExpansion]="expanded.has(i) ? 'expanded':'collapsed'">
+        <ng-container *ngTemplateOutlet="item?.content?.templateRef || defaultContent"></ng-container>
+      </div>
+    </ng-template>
+  </mat-expansion-panel>
+</mat-accordion>
 
-  <mat-accordion class="container" multi>
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-        <mat-panel-title>
-          Personal data
-        </mat-panel-title>
-        <mat-panel-description>
-          Type your name and age
-          <mat-icon>account_circle</mat-icon>
-        </mat-panel-description>
-      </mat-expansion-panel-header>
-  
-      <mat-form-field>
-        <mat-label>First name</mat-label>
-        <input matInput>
-      </mat-form-field>
-  
-      <mat-form-field>
-        <mat-label>Age</mat-label>
-        <input matInput type="number" min="1">
-      </mat-form-field>
-  
-    </mat-expansion-panel>
-    <mat-expansion-panel disabled>
-      <mat-expansion-panel-header>
-        <mat-panel-title>
-          Destination
-        </mat-panel-title>
-        <mat-panel-description>
-          Type the country name
-          <mat-icon>map</mat-icon>
-        </mat-panel-description>
-      </mat-expansion-panel-header>
-  
-      <mat-form-field>
-        <mat-label>Country</mat-label>
-        <input matInput>
-      </mat-form-field>
-    </mat-expansion-panel>
-  
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-        <mat-panel-title>
-          Day of the trip
-        </mat-panel-title>
-        <mat-panel-description>
-          Inform the date you wish to travel
-          <mat-icon>date_range</mat-icon>
-        </mat-panel-description>
-      </mat-expansion-panel-header>
-  
-      <mat-form-field>
-        <mat-label>Date</mat-label>
-        <input matInput [matDatepicker]="picker" (focus)="picker.open()" readonly>
-      </mat-form-field>
-      <mat-datepicker #picker></mat-datepicker>
-    </mat-expansion-panel>
-  </mat-accordion>
-  
+<ng-template #defaultContent let-item let-index="index">
+  <!-- Default content -->
+</ng-template>

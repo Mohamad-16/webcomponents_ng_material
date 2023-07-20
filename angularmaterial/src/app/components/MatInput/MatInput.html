@@ -3,6 +3,7 @@
     <input matInput type={{inputType}} minlength={{minLength}} maxlength={{maxLength}} 
     placeholder={{placeHolder}}
     [(ngModel)]="value"
+    (ngModelChange)="onValueChange($event)"
      >  
     </mat-form-field>
   

@@ -1,0 +1,12 @@
+
+  <mat-paginator #paginator
+                 class="demo-paginator"
+                 (page)="handlePageEvent($event)"
+                 [length]="dataLength"
+                 [pageSize]="pageSize"
+                 [pageIndex]="pageIndex"
+                 [showFirstLastButtons]="showFirstLastButtons"
+                 aria-label="Select page">
+  </mat-paginator>
+ 
+  
