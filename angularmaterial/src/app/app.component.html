@@ -38,7 +38,7 @@
     [pageIndex]="pageIndex" [showFirstLastButtons]="showFirstLastButtons"></MatPagination>
 
 <!-- MatAccordion start -->
-    <MatAccordion class="block lg:w-1/4">
+    <MatAccordion class="block lg:w-1/4" (onEmitData)="getAccordionData($event)">
         <accordion-item title="Super simple Accordion" [expanded]="true">
           <ng-template accordionContent>
             <div class="p-4">
@@ -79,3 +79,10 @@
         </accordion-item>
       
       </MatAccordion>
+
+      <MatNavMenuLeft></MatNavMenuLeft>
+
+      <MatNavMenuTop [menuList]="menuList" [profileData]="profileData"></MatNavMenuTop>
+
+
+

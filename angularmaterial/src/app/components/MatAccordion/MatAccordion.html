@@ -1,6 +1,6 @@
 <mat-accordion>
   <mat-expansion-panel *ngFor="let item of items; index as i" [expanded]="expanded.has(i)" [disabled]="item.disabled">
-    <mat-expansion-panel-header (click)="item.disabled ? {} : toggleState(i)">
+    <mat-expansion-panel-header (click)="item.disabled ? {} : toggleState(i,item)">
       <span>{{ item.title }}</span>
 
     </mat-expansion-panel-header>

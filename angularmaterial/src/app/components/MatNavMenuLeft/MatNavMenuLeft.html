@@ -1,0 +1,21 @@
+<!-- <mat-toolbar color="primary" class="example-toolbar">
+	<button mat-icon-button (click)="isExpanded = !isExpanded"><mat-icon>menu</mat-icon></button>
+	<h1 class="example-app-name">Nested Menus</h1>
+</mat-toolbar> -->
+<mat-sidenav-container class="example-container" autosize>
+	<mat-sidenav #sidenav class="example-sidenav" mode="side" opened="true" >
+		<mat-nav-list>
+			<mat-list-item  class="parent" *ngFor="let item of sidenavItems">
+			<mat-icon>{{item.icon}}</mat-icon>
+      {{item.name}}
+			</mat-list-item>
+		
+		</mat-nav-list>
+
+	</mat-sidenav>
+
+	<div class="example-sidenav-content">
+		Main content that resizes properly
+	</div>
+
+</mat-sidenav-container>

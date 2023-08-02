@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, ContentChildren, Input, QueryList, ViewChild} from '@angular/core';
+import {ChangeDetectorRef, Component, ContentChildren, EventEmitter, Input, Output, QueryList, ViewChild} from '@angular/core';
 import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatInputModule} from '@angular/material/input';
@@ -43,13 +43,16 @@ export class MatAccordionComponent {
   expanded = new Set<number>();
   @Input() collapsing = true;
   @ContentChildren(AccordionItem) items!: QueryList<AccordionItem>;
+  @Output() onEmitData:EventEmitter<any>=new EventEmitter()
   constructor(private readonly cdr: ChangeDetectorRef){}
   
   getToggleState (index: number) {
+ 
     return this.toggleState.bind(this, index);
   };
 
-  toggleState = (index: number) => {
+  toggleState = (index: number,item:any) => {
+  this.onEmitData.emit(item)
     if (this.expanded.has(index)) {
       this.expanded.delete(index);
     } else {

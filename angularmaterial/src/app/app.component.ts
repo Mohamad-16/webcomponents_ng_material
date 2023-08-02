@@ -153,6 +153,59 @@ export class AppComponent {
   //MatToggle
   color = 'primary' //primary ||accent||warn
   toggleText = 'Toggle'
+
+
+//  MatNavMenuTop
+
+menuList = [
+  {
+    name: 'Home',
+    icon: 'home',
+    routerLink: '#',
+    current: false,
+  },
+  {
+    name: 'Dashboard',
+    icon: 'dashboard',
+    routerLink: '#',
+    current: true,
+  },
+  {
+    name: 'Share',
+    icon: 'share',
+    routerLink: '#',
+    current: true,
+  },
+  {
+    name: 'Favorite',
+    icon: 'favorite',
+    routerLink: '#',
+    current: true,
+  },
+];
+
+ profileData = {
+  profileImage:
+    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+  name: 'Mitchell starc',
+  email: 'loremipsum@gmail.com',
+  profileOptions: [
+    {
+      name: 'profile',
+      routerLink: '',
+    },
+    {
+      name: 'Settings',
+      routerLink: '',
+    },
+    {
+      name: 'Sing out',
+      routerLink: '',
+    },
+  ],
+};
+
+
   //MatDialog
   openDialog() {
     this.dialog.open(MatDialogComponent, {
@@ -216,6 +269,11 @@ export class AppComponent {
 
   getPaginationData(event: any) {
     console.log('pagiantion data', event)
+  }
+
+  //MatAccordion
+  getAccordionData(event: any) {
+    console.log(event);
   }
 
 }
