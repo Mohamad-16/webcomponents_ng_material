@@ -3,8 +3,16 @@
   aria-labelledby="example-radio-group-label"
  class="container"
   [color]="variant"
+
+  [labelPosition]="labelPosition"
+  [disabled]="disabled"
+
+  [required]="required" 
  >
-  <mat-radio-button   *ngFor="let item of inputList" [value]="item" (change)="getRadioEvent($event)">
+  <mat-radio-button   *ngFor="let item of inputList" [value]="item" 
+
+ 
+  (change)="getRadioEvent($event)">
     {{item.description}}
   </mat-radio-button>
 </mat-radio-group>

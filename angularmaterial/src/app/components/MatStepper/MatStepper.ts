@@ -6,6 +6,7 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatStepperModule} from '@angular/material/stepper';
+import { ThemePalette } from '@angular/material/core';
 
 /**
  * @title Stepper that displays errors in the steps
@@ -31,6 +32,10 @@ import {MatStepperModule} from '@angular/material/stepper';
   ],
 })
 export class MatStepper implements OnInit {
+
+  @Input()  color: ThemePalette
+  @Input() completed: boolean | undefined
+
   firstFormGroup = this._formBuilder.group({
     firstCtrl: ['', Validators.required],
   });
@@ -41,6 +46,6 @@ export class MatStepper implements OnInit {
 
   constructor(private _formBuilder: FormBuilder) {}
   ngOnInit(): void {
-  console.log(this.isLinear)
+  console.log(this.isLinear);
   }
 }

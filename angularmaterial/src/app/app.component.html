@@ -1,10 +1,22 @@
-<MatAutocomplete [dataList]="autoCompleteDataList" (onEmitSelectedData)="autoCompleteEvent($event)"></MatAutocomplete>
+<MatAutocomplete [dataList]="autoCompleteDataList" (onEmitSelectedData)="autoCompleteEvent($event)"
+[autoSelectActiveOption]="false"
+[autoActiveFirstOption]="false"
+[hideSingleSelectionIndicator]="false"
+[disableRipple]="false"
+></MatAutocomplete>
 <MatBadge [badgeposition]="badgeposition" [buttonText]="buttonText" [badgeData]="badgeData" [badgeColor]="badgeColor">
 </MatBadge>
 
 <MatButton text="Click me!" color="warn" type="raised" (onClickEmit)="buttonEvent($event)"></MatButton>
 
-<MatCheckbox (onCheckBoxEmit)="getCheckBoxEvnt($event)"></MatCheckbox>
+<MatCheckbox (onCheckBoxEmit)="getCheckBoxEvnt($event)"
+[checked]="false"
+[disableRipple]="false"
+[indeterminate]="false"
+[disabled]="false"
+[required]="false"
+[labelPosition]="labelPosition"
+></MatCheckbox>
 <MatDatePicker (onDateEmit)="getDateEvent($event)"></MatDatePicker>
 <button mat-button (click)="openDialog()">Open dialog</button>
 
@@ -12,28 +24,66 @@
 
 <MatMenu [linksData]="linksData"></MatMenu>
 
-<MatInput (onClickEmit)="getInputData($event)"></MatInput>
+<MatInput (onClickEmit)="getInputData($event)" 
+[inputType]="inputType"
+ [readonly]="false"
+ [label]="inputLabel"
+ [placeHolder]="inputPlaceHolder"
+ [helpText]="inputHelpText"
+
+ ></MatInput>
 <MatInputAddonSuffix (onClickEmit)="getInputAddonSuffixData($event)"></MatInputAddonSuffix>
 <MatInputAddonPrefix (onClickEmit)="getInputAddonPreffixData($event)"></MatInputAddonPrefix>
 <MatIcon></MatIcon>
-<MatDropdown [dataList]="dropdownData" dataKeyName="name" (onSelectedData)="showOptions($event)"></MatDropdown>
+<MatDropdown 
+[dataList]="dropdownData" 
+[multiple]="multipleSelect"
+[disableOptionCentering]="disableOptionCentering"
+[panelWidth]="panelWidth"
+[disableRipple]="disableRipple"
+[disabled]="dropdownDisable"
+[hideSingleSelectionIndicator]="hideSingleSelectionIndicator"
+
+[aria-label]="dropDownAriaLabel"
+
+dataKeyName="name" (onSelectedData)="showOptions($event)"></MatDropdown>
 
 <MatTextarea (onEmittedFormControl)="getTextAreaData($event)"></MatTextarea>
 
 <MatToggle [toggleText]="toggleText" [color]="color" (onToggleChange)="getToggleData($event)"></MatToggle>
 
-<MatRadio [inputList]="inputData" [direction]="direction"></MatRadio>
+<MatRadio 
+[inputList]="inputData" 
+[variant]="radioVariant"
+[disabled]="radioDisabled"
+[labelPosition]="radioLabelPosition"
+[required]="radioRequired"
+></MatRadio>
 
-<MatLoader></MatLoader>
+<MatLoader 
+[color]="spinnerColor"
+[mode]="spinnerMode"
+[value]="spinnerValue"
+[strokeWidth]="strokeWidth"
+[diameter]="diameter"
+></MatLoader>
 <MatProgressbar></MatProgressbar>
 
 <MatTab [tabList]="tabs" (changeTab)="getTabChage($event)" [tabVariant]="tabVariant"></MatTab>
 
-<MatStepper></MatStepper>
+<MatStepper 
+[color]="stepperColor"
+></MatStepper>
 
 <MatTable [columnList]="columnList"></MatTable>
 
-<MatSideNav [slideOvertitle]="slideOvertitle"></MatSideNav>
+<MatSideNav 
+[slideOvertitle]="slideOvertitle"
+[disableClose]="sideNavdisableClose"
+[mode]="sideNavmode"
+[opened]="sideNavOpened"
+[position]="position"
+></MatSideNav>
 <MatPagination (onPageEvent)="getPaginationData($event)" [dataLength]="dataLength" [pageSize]="pageSize"
     [pageIndex]="pageIndex" [showFirstLastButtons]="showFirstLastButtons"></MatPagination>
 
@@ -82,7 +132,7 @@
 
       <MatNavMenuLeft></MatNavMenuLeft>
 
-      <MatNavMenuTop [menuList]="menuList" [profileData]="profileData"></MatNavMenuTop>
+      <MatNavMenuTop [menuList]="menuList" [profileData]="profileData" [color]="navColor"></MatNavMenuTop>
 
 
 

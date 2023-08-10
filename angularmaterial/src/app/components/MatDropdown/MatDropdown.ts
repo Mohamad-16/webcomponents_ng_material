@@ -1,9 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Observable } from 'rxjs';
+import { MatOptionSelectionChange } from '@angular/material/core';
 
 /** @title Simple form field */
 @Component({
@@ -13,7 +15,8 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [MatFormFieldModule, MatInputModule, MatSelectModule, CommonModule, FormsModule],
 })
-export class MatDropdownComponent {
+export class MatDropdownComponent implements OnInit {
+ 
 
   @Input() label: string = ''; // for label name
   @Input() placeHolder: string = ''; // for placeholder value
@@ -23,6 +26,23 @@ export class MatDropdownComponent {
   @Output() onSelectedData: EventEmitter<any> = new EventEmitter(); // emit the onselected event
   dropdownDataList: Array<any> = [];
   isCreated = false;
+
+  @Input() disableOptionCentering !: boolean  //true | false
+  @Input()disableRipple !: boolean
+  @Input()  disabled: boolean | undefined
+  @Input()hideSingleSelectionIndicator !: boolean;
+  @Input()multiple !: boolean; 
+@Input() panelWidth:any;
+@Input() required !:boolean;
+@Input('aria-label')
+@Input('aria-label') ariaLabel: string = '';
+// typeaheadDebounceInterval=3000 //Time to wait in milliseconds after the last keystroke before moving focus to an item.
+// optionSelectionChanges: Observable<MatOptionSelectionChange> | undefined
+ngOnInit(): void {
+  // this.optionSelectionChanges?.subscribe((res)=>(
+  //  console.log('res',res)
+  // ))
+ }
 
   onSelect(event: any) {
     this.onSelectedData.emit(event);

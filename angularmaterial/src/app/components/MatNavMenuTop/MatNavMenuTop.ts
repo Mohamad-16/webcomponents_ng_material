@@ -6,6 +6,7 @@ import { MatListModule } from '@angular/material/list';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { CommonModule } from '@angular/common';
+import { ThemePalette } from '@angular/material/core';
 
 /**
  * @title Basic toolbar
@@ -29,4 +30,6 @@ export class MatNavMenuTop {
 
   @Input() menuList:any;
   @Input() profileData:any;
+  @Input()color: ThemePalette;
+  defaultColor: ThemePalette  = 'primary'
 }

@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatDialogComponent } from './components/MatDialog/MatDialog';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
+import { MatDrawerMode } from '@angular/material/sidenav';
 
 
 @Component({
@@ -13,6 +16,14 @@ export class AppComponent {
   constructor(public dialog: MatDialog) { }
 
   title = 'angularMaterial';
+
+  //MatLoader
+  spinnerColor :ThemePalette= "accent"; //primary || accent || warn
+  spinnerMode:ProgressSpinnerMode = "indeterminate"; //determinate, indeterminate, buffer, query, defaults to 'determinate'
+  spinnerValue:number = 50; //Value of the progress bar
+  strokeWidth:number = 5; //Stroke width of the progress spinner
+  diameter =100;//The diameter of the progress spinner (will set width and height of svg).
+ 
 
   //MatTable
 
@@ -48,10 +59,16 @@ export class AppComponent {
       // "content": "hellohar"
     },
   ];
+
+  stepperColor : ThemePalette ='accent'  //primary ||accent||warn
   //MatSideNav
 
   slideOvertitle = 'Pannel Title'
-
+  sideNavdisableClose= false //Whether the drawer can be closed with the escape key or by clicking on the backdrop.
+  sideNavmode : MatDrawerMode= 'push' // Mode of the drawer; 'over'|| 'push' || 'side'
+  sideNavOpened = false  // true || false
+  position ='start' // 'start' | 'end'
+  
   //MatMenu
 
   linksData: Array<any> = [
@@ -123,6 +140,13 @@ export class AppComponent {
     { name: 'Bulk Upload', icon: '', routerLink: '#', current: false },
   ]);
 
+  multipleSelect = false //true || false
+  dropdownDisable = false //true || false
+  hideSingleSelectionIndicator = true //true || false
+  disableOptionCentering = false //true || false
+  disableRipple= false //true || false
+  panelWidth='100%';
+  dropDownAriaLabel: string = 'Select an option';
   //AutoComplete
   autoCompleteDataList = [
     { id: 1, name: 'Wade Cooper' },
@@ -150,65 +174,75 @@ export class AppComponent {
       description: 'name',
     },
   ];
+  radioVariant:ThemePalette='primary'; //'primary' | 'accent' | 'warn'
+  radioDisabled !:boolean; //true || false
+  radioLabelPosition :any='before'; //after || before 
+  radioRequired !:boolean; //true || false
+  
   //MatToggle
   color = 'primary' //primary ||accent||warn
   toggleText = 'Toggle'
 
 
-//  MatNavMenuTop
+  //  MatNavMenuTop
 
-menuList = [
-  {
-    name: 'Home',
-    icon: 'home',
-    routerLink: '#',
-    current: false,
-  },
-  {
-    name: 'Dashboard',
-    icon: 'dashboard',
-    routerLink: '#',
-    current: true,
-  },
-  {
-    name: 'Share',
-    icon: 'share',
-    routerLink: '#',
-    current: true,
-  },
-  {
-    name: 'Favorite',
-    icon: 'favorite',
-    routerLink: '#',
-    current: true,
-  },
-];
+  menuList = [
+    {
+      name: 'Home',
+      icon: 'home',
+      routerLink: '#',
+      current: false,
+    },
+    {
+      name: 'Dashboard',
+      icon: 'dashboard',
+      routerLink: '#',
+      current: true,
+    },
+    {
+      name: 'Share',
+      icon: 'share',
+      routerLink: '#',
+      current: true,
+    },
+    {
+      name: 'Favorite',
+      icon: 'favorite',
+      routerLink: '#',
+      current: true,
+    },
+  ];
 
- profileData = {
-  profileImage:
-    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
-  name: 'Mitchell starc',
-  email: 'loremipsum@gmail.com',
-  profileOptions: [
-    {
-      name: 'profile',
-      routerLink: '',
-    },
-    {
-      name: 'Settings',
-      routerLink: '',
-    },
-    {
-      name: 'Sing out',
-      routerLink: '',
-    },
-  ],
-};
+  profileData = {
+    profileImage:
+      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+    name: 'Mitchell starc',
+    email: 'loremipsum@gmail.com',
+    profileOptions: [
+      {
+        name: 'profile',
+        routerLink: '',
+      },
+      {
+        name: 'Settings',
+        routerLink: '',
+      },
+      {
+        name: 'Sing out',
+        routerLink: '',
+      },
+    ],
+  };
+  navColor : ThemePalette ='primary'  //primary ||accent||warn
 
 
   //MatDialog
   openDialog() {
-    this.dialog.open(MatDialogComponent, {
+    const dialogRef = this.dialog.open(MatDialogComponent, {
+
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
 
     });
   }
@@ -227,6 +261,8 @@ menuList = [
   }
 
   //MatCheckbox 
+
+  labelPosition = 'after' //after || before
   getCheckBoxEvnt(event: any) {
     console.log(event);
   }
@@ -240,6 +276,11 @@ menuList = [
   }
 
   //MatInput
+  inputType = 'email';// text |  number | email | password -its defines input type
+  inputLabel = 'Input label';// It contains a lable text
+  inputPlaceHolder = '';// It contains a placeholder text
+  inputHelpText = '';// It contains extra details about onInput
+
   getInputData(event: any) {
     console.log(event)
 

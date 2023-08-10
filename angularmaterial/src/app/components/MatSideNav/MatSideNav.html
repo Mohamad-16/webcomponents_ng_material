@@ -1,5 +1,12 @@
 <mat-drawer-container class="example-container" autosize>
-    <mat-drawer #drawer class="example-sidenav" mode="side">
+    <mat-drawer #drawer class="example-sidenav" mode="side"
+     [autoFocus]="true"
+     [disableClose]="disableClose"
+     [mode]="mode"
+     [opened]="opened"
+     [position]="position"
+
+     >
       <p>{{slideOvertitle}}</p>
      
     </mat-drawer>

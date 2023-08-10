@@ -15,11 +15,13 @@ import { ThemePalette } from '@angular/material/core';
   imports: [MatRadioModule, FormsModule, NgFor],
 })
 export class MatRadioComponent {
-  @Input() direction: string='row';
+  @Input() direction: string='column';
   @Input() inputList: Array<{ title: string; description: string }> = [];
   @Output() onRadioBoxEmit: EventEmitter<any> = new EventEmitter();
   @Input() variant:ThemePalette='primary' //'primary' | 'accent' | 'warn'
-
+@Input() disabled !:boolean; //true || false
+@Input() labelPosition !: 'before' | 'after'; //after || before
+@Input() required !:boolean; //true || false
 
 
   getRadioEvent(event: any) {
