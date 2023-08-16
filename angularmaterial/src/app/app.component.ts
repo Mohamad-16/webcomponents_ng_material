@@ -31,8 +31,11 @@ export class AppComponent {
     { column1: 'Data A', column2: 'Data 1', column3: 'Entry 1' },
     { column1: 'Data B', column2: 'Data 3', column3: 'Entry 2' },
     { column1: 'Data C', column2: 'Data 2', column3: 'Entry 3' }]
-
-  //MatPagination
+    fixedLayout = false //true || false ||'Whether to use a fixed table layout. Enabling this option will enforce consistent column widths and optimize rendering sticky styles for native tables. No-op for flex tables.'
+    multiTemplateDataRows = false //true || false
+    contentChanged :any;
+  
+    //MatPagination
 
   dataLength = 50 //pagination data length
   pageSize = 10 // items per page 
@@ -182,9 +185,17 @@ export class AppComponent {
   //MatToggle
   color = 'primary' //primary ||accent||warn
   toggleText = 'Toggle'
+toggleChecked = false;
+toggleDisableRipple = false;
+toggleDisabled =false;
+// hideIcon = true;
+id = ''
+toggleLabelPosition : 'before' | 'after' = 'before' //'before' | 'after'
+name='Togle Name';
+toggleRequired = true;
 
 
-  //  MatNavMenuTop
+  //  MatToolBar
 
   menuList = [
     {

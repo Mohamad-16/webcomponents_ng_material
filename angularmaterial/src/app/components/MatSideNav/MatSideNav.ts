@@ -29,7 +29,7 @@ export class MatSideNav {
 
 
   openedChange(){
-    debugger
+    
 this.isOpened.emit( this.opened);
 console.log(this.isOpened);
 // drawer.toggle

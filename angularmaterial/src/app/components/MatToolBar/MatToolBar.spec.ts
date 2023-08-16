@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatNavMenuTop } from './MatNavMenuTop';
+import { MatToolBar } from './MatToolBar';
 
-describe('MatNavMenuTop', () => {
-  let component: MatNavMenuTop;
-  let fixture: ComponentFixture<MatNavMenuTop>;
+describe('MatToolBar', () => {
+  let component: MatToolBar;
+  let fixture: ComponentFixture<MatToolBar>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [MatNavMenuTop]
+      imports: [MatToolBar]
     });
-    fixture = TestBed.createComponent(MatNavMenuTop);
+    fixture = TestBed.createComponent(MatToolBar);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

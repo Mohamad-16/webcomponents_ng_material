@@ -1,5 +1,5 @@
 import {HttpClient} from '@angular/common/http';
-import {Component, ViewChild, AfterViewInit, Input} from '@angular/core';
+import {Component, ViewChild, AfterViewInit, Input, TrackByFunction, Output, EventEmitter} from '@angular/core';
 import {MatPaginator, MatPaginatorModule} from '@angular/material/paginator';
 import {MatSort, MatSortModule, SortDirection} from '@angular/material/sort';
 import {merge, Observable, of as observableOf} from 'rxjs';
@@ -27,14 +27,28 @@ import {NgIf, DatePipe} from '@angular/common';
 })
 export class MatTable  {
   displayedColumns: string[] = ['column1','column2','column3'];
-  dataSource!: MatTableDataSource<any>;
-
+  @Input() dataSource!: MatTableDataSource<any>;
+  @Input()  fixedLayout !: boolean;
+  @Input() multiTemplateDataRows !: boolean;
+  // @Input() trackBy !: TrackByFunction<any> ;
+  @Output() contentChanged : EventEmitter<any> = new EventEmitter();
   @ViewChild(MatSort, { static: true })
   sort!: MatSort;
   @Input() columnList:any=[]
 
+  trackBy = (_index: number, item: any) => {
+    return item.Id;
+  }
+
   ngOnInit() {
     this.dataSource = new MatTableDataSource(this.columnList);
     this.dataSource.sort = this.sort;
+    // this.contentChanged.emit()
+
+  }
+
+  datachange(event:any){
+    this.contentChanged.emit(event)
+    console.log('table cliked')
   }
 }

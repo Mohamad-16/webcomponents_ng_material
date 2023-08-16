@@ -1,4 +1,7 @@
-<table mat-table [dataSource]="dataSource" matSort>
+<table mat-table [dataSource]="dataSource" 
+[trackBy]="trackBy"
+(contentChanged)="datachange($event)"
+matSort>
 
     <!-- Column 1 -->
     <ng-container matColumnDef="column1">

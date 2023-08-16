@@ -12,9 +12,9 @@ import { ThemePalette } from '@angular/material/core';
  * @title Basic toolbar
  */
 @Component({
-  selector: 'MatNavMenuTop',
-  templateUrl: 'MatNavMenuTop.html',
-  styleUrls: ['MatNavMenuTop.css'],
+  selector: 'MatToolBar',
+  templateUrl: 'MatToolBar.html',
+  styleUrls: ['MatToolBar.css'],
   standalone: true,
   imports: [
     FlexLayoutModule,
@@ -26,10 +26,10 @@ import { ThemePalette } from '@angular/material/core';
     CommonModule
   ],
 })
-export class MatNavMenuTop {
+export class MatToolBar {
 
   @Input() menuList:any;
   @Input() profileData:any;
-  @Input()color: ThemePalette;
-  defaultColor: ThemePalette  = 'primary'
+  @Input()color: ThemePalette = 'accent';
+  // defaultColor  ='primary';
 }

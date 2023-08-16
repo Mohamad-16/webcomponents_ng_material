@@ -32,7 +32,7 @@ import { AccordionItem } from './components/MatAccordion/accordion-item.directiv
 import { AccordionContent } from './components/MatAccordion/accordion-content.directive';
 import { AccordionHeader } from './components/MatAccordion/accordion-header.directive';
 import { AccordionTitle } from './components/MatAccordion/accordion-title.directive';
-import { MatNavMenuTop } from './components/MatNavMenuTop/MatNavMenuTop';
+import { MatToolBar } from './components/MatToolBar/MatToolBar';
 import { MatNavMenuLeft } from './components/MatNavMenuLeft/MatNavMenuLeft';
 
 
@@ -75,7 +75,7 @@ import { MatNavMenuLeft } from './components/MatNavMenuLeft/MatNavMenuLeft';
     MatTable,
     MatSideNav,
     MatPagination,
-    MatNavMenuTop,
+    MatToolBar,
     MatNavMenuLeft
   
   
