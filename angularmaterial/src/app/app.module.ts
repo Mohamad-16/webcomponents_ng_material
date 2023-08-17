@@ -35,7 +35,8 @@ import { AccordionTitle } from './components/MatAccordion/accordion-title.direct
 import { MatToolBar } from './components/MatToolBar/MatToolBar';
 import { MatNavMenuLeft } from './components/MatNavMenuLeft/MatNavMenuLeft';
 
-
+import {MatTheming} from './components/MatTheming/MatTheming'
+import { MatDirection } from './components/MatDirection/MatDirection';
 
 
 @NgModule({
@@ -52,6 +53,8 @@ import { MatNavMenuLeft } from './components/MatNavMenuLeft/MatNavMenuLeft';
     MatButtonModule,
     AppRoutingModule,
     BrowserAnimationsModule,
+    MatDirection,
+    MatTheming,
     MatAutocompleteComponent,
     MatBadgeComponent,
     MatButtonComponent,
