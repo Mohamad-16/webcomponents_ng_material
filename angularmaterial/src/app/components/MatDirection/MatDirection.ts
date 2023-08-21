@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DirectionService } from 'src/app/service/direction/direction.service';
 import { FormsModule } from '@angular/forms';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
   selector: 'MatDirection',
   standalone: true,
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule,FormsModule,MatCheckboxModule],
   templateUrl: './MatDirection.html',
   styleUrls: ['./MatDirection.css']
 })

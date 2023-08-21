@@ -1,5 +1,8 @@
 <label>
     RTL
-    <input type="checkbox" [(ngModel)]="isRTL" (change)="toggleDirection()" />
+    <!-- <input type="checkbox" [(ngModel)]="isRTL" (change)="toggleDirection()" /> -->
+    
+  <mat-checkbox  color="primary"  (change)="toggleDirection()" [(ngModel)]="isRTL" > </mat-checkbox>
     LTR
   </label>
+
