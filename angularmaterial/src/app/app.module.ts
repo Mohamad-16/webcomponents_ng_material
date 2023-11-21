@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
+import {MatButtonModule} from '@angular/material/button';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -9,21 +9,78 @@ import { MatBadgeComponent } from './components/MatBadge/MatBadge';
 import { MatButtonComponent } from './components/MatButton/MatButton';
 import { CommonModule } from '@angular/common';
 import { MatCheckboxComponent } from './components/MatCheckbox/MatCheckbox';
+import { MatDatePickerComponent } from './components/MatDatePicker/MatDatePicker';
+import { MatDialogComponent } from './components/MatDialog/MatDialog';
+import { MatAccordionComponent } from './components/MatAccordion/MatAccordion';
+import { MatInputComponent } from './components/MatInput/MatInput';
+import { MatMenuComponent } from './components/MatMenu/MatMenu';
+import { MatIconComponent } from './components/MatIcon/MatIcon';
+import { MatDropdownComponent } from './components/MatDropdown/MatDropdown';
+import { MatTextareaComponent } from './components/MatTextarea/MatTextarea';
+import { MatInputAddonSuffixComponent } from './components/MatInputAddonSuffix/MatInputAddonSuffix';
+import { MatInputAddonPrefixComponent } from './components/MatInputAddonPrefix/MatInputAddonPrefix';
+import { MatToggleComponent } from './components/MatToggle/MatToggle';
+import { MatRadioComponent } from './components/MatRadio/MatRadio';
+import { MatLoaderComponent } from './components/MatLoader/MatLoader';
+import { MatProgressbarComponent } from './components/MatProgressbar/MatProgressbar';
+import { MatTab } from './components/MatTab/MatTab';
+import { MatStepper } from './components/MatStepper/MatStepper';
+import { MatTable } from './components/MatTable/MatTable';
+import { MatSideNav } from './components/MatSideNav/MatSideNav';
+import { MatPagination } from './components/MatPagination/MatPagination';
+import { AccordionItem } from './components/MatAccordion/accordion-item.directive';
+import { AccordionContent } from './components/MatAccordion/accordion-content.directive';
+import { AccordionHeader } from './components/MatAccordion/accordion-header.directive';
+import { AccordionTitle } from './components/MatAccordion/accordion-title.directive';
+import { MatToolBar } from './components/MatToolBar/MatToolBar';
+import { MatNavMenuLeft } from './components/MatNavMenuLeft/MatNavMenuLeft';
+
+
+import { MatDirection } from './components/MatDirection/MatDirection';
 
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    AccordionItem,
+    AccordionContent,
+    AccordionTitle,
+    AccordionHeader
   ],
   imports: [
     BrowserModule,
     CommonModule,
+    MatButtonModule,
     AppRoutingModule,
     BrowserAnimationsModule,
+    MatDirection,
+   
     MatAutocompleteComponent,
     MatBadgeComponent,
     MatButtonComponent,
-    MatCheckboxComponent
+    MatCheckboxComponent,
+    MatDatePickerComponent,
+    MatDialogComponent,
+    MatAccordionComponent,
+    MatInputComponent,  
+    MatInputAddonSuffixComponent, 
+    MatInputAddonPrefixComponent,
+    MatMenuComponent,
+    MatIconComponent,
+    MatDropdownComponent,
+    MatTextareaComponent,
+    MatToggleComponent,
+    MatRadioComponent,
+    MatLoaderComponent,
+    MatTab,
+    MatProgressbarComponent,
+    MatStepper,
+    MatTable,
+    MatSideNav,
+    MatPagination,
+    MatToolBar,
+    MatNavMenuLeft
+  
   
   ],
   providers: [],

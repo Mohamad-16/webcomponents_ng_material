@@ -1,0 +1,21 @@
+<mat-drawer-container class="example-container" autosize>
+    <mat-drawer #drawer class="example-sidenav" mode="side"
+     [autoFocus]=true
+     [disableClose]="disableClose"
+     [mode]="mode"
+     [opened]="opened"
+     [position]="position"
+
+     >
+      <p>{{slideOvertitle}}</p>
+     
+    </mat-drawer>
+  
+    <div class="example-sidenav-content">
+      <button type="button" mat-button (click)="drawer.toggle()">
+      {{btnText}}
+      </button>
+    </div>
+  
+  </mat-drawer-container>
+  

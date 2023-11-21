@@ -1,6 +1,13 @@
 <div class="badge-container">   
-    <button mat-raised-button
-        [matBadge]="badgeData" [matBadgePosition]= "badgeposition" [matBadgeColor]="badgeColor">
+    <button mat-raised-button 
+        [matBadge]="badgeData"
+         [matBadgePosition]= "badgeposition" 
+         [matBadgeColor]="badgeColor" 
+         [matBadgeDescription]="description" 
+         [matBadgeDisabled]="disabled"      
+        [matBadgeOverlap]="overlap"
+        [matBadgeHidden]="hidden"
+        [matBadgeSize]="size">
    {{buttonText}}
     </button>
   </div>

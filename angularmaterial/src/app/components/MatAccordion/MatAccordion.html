@@ -1,0 +1,16 @@
+<mat-accordion>
+  <mat-expansion-panel *ngFor="let item of items; index as i" [expanded]="expanded.has(i)" [disabled]="item.disabled">
+    <mat-expansion-panel-header (click)="item.disabled ? {} : toggleState(i,item)">
+      <span>{{ item.title }}</span>
+
+    </mat-expansion-panel-header>
+    <div [@contentExpansion]="expanded.has(i) ? 'expanded' : 'collapsed'">
+      <ng-container
+        *ngTemplateOutlet="item?.content?.templateRef || defaultContent; context: { $implicit: item }"></ng-container>
+    </div>
+  </mat-expansion-panel>
+</mat-accordion>
+
+<ng-template #defaultContent let-item>
+  <p>{{ item.content }}</p>
+</ng-template>

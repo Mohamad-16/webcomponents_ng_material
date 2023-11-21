@@ -16,13 +16,13 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule,MatButtonModule, MatDividerModule, MatIconModule],
 })
 export class MatButtonComponent {
-  buttonVariant: string = 'basic';
+  // buttonVariant: string = 'basic'; //
 
   @Input() text: string = "";
   @Input() disabled: boolean = false;
   @Input() color: 'primary' | 'accent' | 'warn' = 'primary';
   @Input() type: 'raised' | 'stroked' | 'flat' | 'menu'|'basic' = 'raised';
-
+@Input() disableRipple:boolean =true
   @Output() onClickEmit: EventEmitter<any> = new EventEmitter(); // for emit the output event
 
 
