@@ -28,12 +28,18 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 export class MatAutocompleteComponent implements OnInit {
   @Input() dataList: Array<any> = []; // dataList
   @Input() variant: string = 'primary'; // styling variation
-  @Input() labelData: any; // input data
+  @Input() labelData: any = 'label'; // input data
   @Input() inputData: any; // label data
   @Output() onEmitSelectedData: EventEmitter<any> = new EventEmitter();
   @ViewChild('inputSearch', { static: false }) inputSearch: ElementRef = {} as ElementRef;
   @ViewChild('dropdown', { static: true }) dropdown: ElementRef = {} as ElementRef;
   @ViewChild('inputBox', { static: true }) inputBox: ElementRef = {} as ElementRef;
+  @Input() autoActiveFirstOption: boolean | undefined; //true || false
+  @Input() autoSelectActiveOption: boolean | undefined; //true || false
+  @Input() hideSingleSelectionIndicator: boolean | undefined; //true || false
+  @Input() disableRipple: boolean | undefined; //true || false
+  panelWidth="auto"
+  // displayWith='displayWithdisplayWith'
 
   showItems: boolean = false; // Show | Hide Filtered Data
   filteredData: any = []; // Filtered Value

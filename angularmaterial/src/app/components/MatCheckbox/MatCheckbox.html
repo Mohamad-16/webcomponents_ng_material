@@ -1,4 +1,12 @@
 <section >
-    <mat-checkbox  color="warn" [disabled]="isDisabled" (change)="checkBoXEvent($event)" > {{text}}</mat-checkbox>
+    <mat-checkbox  color="warn"  (change)="checkBoXEvent($event)"
+    [disabled]="disabled"
+    
+    [checked]="checked"
+    [disableRipple]="disableRipple"
+    [indeterminate]="indeterminate"
+    [labelPosition]="labelPosition"
+    [required]="required"
+    > {{text}}</mat-checkbox>
   
   </section>

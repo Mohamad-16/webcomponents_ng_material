@@ -18,11 +18,9 @@ export class MatBadgeComponent {
 @Input() buttonText:any =""
 @Input() badgeData:any =""
 @Input() badgeColor:any ="" //'primary'- Represents the primary color||'accent': Represents the accent color || 'warn': Represents the warn color||'basic': Represents a basic color, which is usually the default color||'primary-contrast': Represents the contrast color for the primary color ||'accent-contrast': Represents the contrast color for the accent color ||'warn-contrast': Represents the contrast color for the warn color.
-
-
-
-
-
-
- 
+@Input() disabled:boolean | undefined; //true || false
+@Input() hidden:boolean | undefined; //true || false
+@Input() overlap:boolean | undefined; //true || false
+@Input() description:any | undefined;
+@Input() size:any ='medium' //small || medium ||large
 }

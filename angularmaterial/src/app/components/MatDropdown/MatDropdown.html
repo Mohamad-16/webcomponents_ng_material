@@ -1,0 +1,17 @@
+<mat-form-field class="container">
+    <mat-label>{{label}}</mat-label>
+    <mat-select (selectionChange)="onSelect($event)"
+     [disableOptionCentering]="disableOptionCentering"
+     [disableRipple]="disableRipple"
+     [hideSingleSelectionIndicator]="hideSingleSelectionIndicator"
+     [multiple]="multiple"
+     [panelWidth]="panelWidth"
+     [required]="required"
+     [disabled]="disabled"
+     [aria-label]="ariaLabel"
+     >
+        <mat-option *ngIf="placeHolder">{{placeHolder}}</mat-option>
+        <mat-option [value]="item[dataKeyName]"  *ngFor="let item of dataList">
+            {{item[dataKeyName]}}</mat-option>
+    </mat-select>
+</mat-form-field>
