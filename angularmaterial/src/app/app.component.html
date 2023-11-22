@@ -6,28 +6,31 @@
 <MatBadge [badgeposition]="badgeposition" [buttonText]="buttonText" [badgeData]="badgeData" [badgeColor]="badgeColor">
 </MatBadge>
 
-<MatButton text="Click me!" color="warn" type="raised" (onClickEmit)="buttonEvent($event)"></MatButton>
+<MatButton text="Click me!" color="warn" type="raised" [leadingIcon]="'favorite'" [trailingIcon]=""  (onClickEmit)="buttonEvent($event)"></MatButton>
 
 <MatCheckbox (onCheckBoxEmit)="getCheckBoxEvnt($event)" [checked]=false [disableRipple]=false [indeterminate]=false
   [disabled]=false [required]=false [labelPosition]="labelPosition"></MatCheckbox>
 <MatDatePicker (onDateEmit)="getDateEvent($event)"></MatDatePicker>
 <button mat-button (click)="openDialog()">Open dialog</button>
 
+<button mat-raised-button (click)="openBottomSheet()">Open file</button>
+
 <!-- <MatAccordion></MatAccordion> -->
 
 <MatMenu [linksData]="linksData"></MatMenu>
 
-<MatInput (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel"
-  [placeHolder]="inputPlaceHolder" [helpText]="inputHelpText"></MatInput>
+<MatInput (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel" [appearance]="appearance"
+ [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder" [helpText]="inputHelpText"></MatInput>
 <MatInputAddonSuffix (onClickEmit)="getInputAddonSuffixData($event)"></MatInputAddonSuffix>
 <MatInputAddonPrefix (onClickEmit)="getInputAddonPreffixData($event)"></MatInputAddonPrefix>
 <MatIcon></MatIcon>
 <MatDropdown [dataList]="dropdownData" [multiple]="multipleSelect" [disableOptionCentering]="disableOptionCentering"
   [panelWidth]="panelWidth" [disableRipple]="disableRipple" [disabled]="dropdownDisable"
-  [hideSingleSelectionIndicator]="hideSingleSelectionIndicator" [aria-label]="dropDownAriaLabel" dataKeyName="name"
+  [hideSingleSelectionIndicator]="hideSingleSelectionIndicator" label="Navigation" [aria-label]="dropDownAriaLabel" dataKeyName="name" 
+  [appearance]="selectAppear"[floatLabel]="selectFloatLabel"
   (onSelectedData)="showOptions($event)"></MatDropdown>
 
-<MatTextarea (onEmittedFormControl)="getTextAreaData($event)"></MatTextarea>
+<MatTextarea (onEmittedFormControl)="getTextAreaData($event)" [appearance]="appearanceTextArea" [label]="textAreaLabel" [rows]="rows" [floatLabel]="textareaFloat"></MatTextarea>
 
 <MatToggle [toggleText]="toggleText" [color]="color" [checked]="toggleChecked" [disableRipple]="toggleDisableRipple"
   [disabled]="toggleDisabled" [id]="id" [labelPosition]="toggleLabelPosition" [name]="name" [required]="toggleRequired"

@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatDialogComponent } from './components/MatDialog/MatDialog';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { MatBottomSheetComponent } from './components/MatBottomSheet/MatBottomSheet';
 import { ThemePalette } from '@angular/material/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import { MatDrawerMode } from '@angular/material/sidenav';
@@ -13,17 +15,17 @@ import { MatDrawerMode } from '@angular/material/sidenav';
 })
 export class AppComponent {
 
-  constructor(public dialog: MatDialog) { }
+  constructor(public dialog: MatDialog, public _bottomSheet: MatBottomSheet) { }
 
   title = 'angularMaterial';
 
   //MatLoader
-  spinnerColor :ThemePalette= "accent"; //primary || accent || warn
-  spinnerMode:ProgressSpinnerMode = "indeterminate"; //determinate, indeterminate, buffer, query, defaults to 'determinate'
-  spinnerValue:number = 50; //Value of the progress bar
-  strokeWidth:number = 5; //Stroke width of the progress spinner
-  diameter =100;//The diameter of the progress spinner (will set width and height of svg).
- 
+  spinnerColor: ThemePalette = "accent"; //primary || accent || warn
+  spinnerMode: ProgressSpinnerMode = "indeterminate"; //determinate, indeterminate, buffer, query, defaults to 'determinate'
+  spinnerValue: number = 50; //Value of the progress bar
+  strokeWidth: number = 5; //Stroke width of the progress spinner
+  diameter = 100;//The diameter of the progress spinner (will set width and height of svg).
+
 
   //MatTable
 
@@ -31,11 +33,11 @@ export class AppComponent {
     { column1: 'Data A', column2: 'Data 1', column3: 'Entry 1' },
     { column1: 'Data B', column2: 'Data 3', column3: 'Entry 2' },
     { column1: 'Data C', column2: 'Data 2', column3: 'Entry 3' }]
-    fixedLayout = false //true || false ||'Whether to use a fixed table layout. Enabling this option will enforce consistent column widths and optimize rendering sticky styles for native tables. No-op for flex tables.'
-    multiTemplateDataRows = false //true || false
-    contentChanged :any;
-  
-    //MatPagination
+  fixedLayout = false //true || false ||'Whether to use a fixed table layout. Enabling this option will enforce consistent column widths and optimize rendering sticky styles for native tables. No-op for flex tables.'
+  multiTemplateDataRows = false //true || false
+  contentChanged: any;
+
+  //MatPagination
 
   dataLength = 50 //pagination data length
   pageSize = 10 // items per page 
@@ -63,15 +65,15 @@ export class AppComponent {
     },
   ];
 
-  stepperColor : ThemePalette ='accent'  //primary ||accent||warn
+  stepperColor: ThemePalette = 'accent'  //primary ||accent||warn
   //MatSideNav
 
   slideOvertitle = 'Pannel Title'
-  sideNavdisableClose= false //Whether the drawer can be closed with the escape key or by clicking on the backdrop.
-  sideNavmode : MatDrawerMode= 'push' // Mode of the drawer; 'over'|| 'push' || 'side'
+  sideNavdisableClose = false //Whether the drawer can be closed with the escape key or by clicking on the backdrop.
+  sideNavmode: MatDrawerMode = 'push' // Mode of the drawer; 'over'|| 'push' || 'side'
   sideNavOpened = false  // true || false
-  position ='start' // 'start' | 'end'
-  
+  position = 'start' // 'start' | 'end'
+
   //MatMenu
 
   linksData: Array<any> = [
@@ -147,9 +149,11 @@ export class AppComponent {
   dropdownDisable = false //true || false
   hideSingleSelectionIndicator = true //true || false
   disableOptionCentering = false //true || false
-  disableRipple= false //true || false
-  panelWidth='100%';
+  disableRipple = false //true || false
+  panelWidth = '100%';
   dropDownAriaLabel: string = 'Select an option';
+  selectAppear = 'outline';// outline | fill -it defined field outline border
+  selectFloatLabel = 'always';// always | never - restrict the floating label & lable will be on top border
   //AutoComplete
   autoCompleteDataList = [
     { id: 1, name: 'Wade Cooper' },
@@ -177,22 +181,22 @@ export class AppComponent {
       description: 'name',
     },
   ];
-  radioVariant:ThemePalette='primary'; //'primary' | 'accent' | 'warn'
-  radioDisabled !:boolean; //true || false
-  radioLabelPosition :any='before'; //after || before 
-  radioRequired !:boolean; //true || false
-  
+  radioVariant: ThemePalette = 'primary'; //'primary' | 'accent' | 'warn'
+  radioDisabled !: boolean; //true || false
+  radioLabelPosition: any = 'before'; //after || before 
+  radioRequired !: boolean; //true || false
+
   //MatToggle
   color = 'primary' //primary ||accent||warn
   toggleText = 'Toggle'
-toggleChecked = false;
-toggleDisableRipple = false;
-toggleDisabled =false;
-// hideIcon = true;
-id = ''
-toggleLabelPosition : 'before' | 'after' = 'before' //'before' | 'after'
-name='Togle Name';
-toggleRequired = true;
+  toggleChecked = false;
+  toggleDisableRipple = false;
+  toggleDisabled = false;
+  // hideIcon = true;
+  id = ''
+  toggleLabelPosition: 'before' | 'after' = 'before' //'before' | 'after'
+  name = 'Togle Name';
+  toggleRequired = true;
 
 
   //  MatToolBar
@@ -244,7 +248,7 @@ toggleRequired = true;
       },
     ],
   };
-  navColor : ThemePalette ='primary'  //primary ||accent||warn
+  navColor: ThemePalette = 'primary'  //primary ||accent||warn
 
 
   //MatDialog
@@ -257,6 +261,19 @@ toggleRequired = true;
 
     });
   }
+
+  // MatBottomSheet
+  openBottomSheet(): void {
+
+    const bottomSheetRef = this._bottomSheet.open(MatBottomSheetComponent, {
+
+    });
+    bottomSheetRef.instance.linkClicked.subscribe((clickedItem) => {
+      console.log('The Bottom sheet was closed');
+      // Handle the clicked item as needed
+    });
+  }
+
   //MatToggle
 
   getToggleData(event: any) {
@@ -282,8 +299,8 @@ toggleRequired = true;
     console.log(event)
   }
   //MatDropdown
-  showOptions(ev: any) {
-    console.log(ev);
+  showOptions(event: any) {
+    console.log(event);
   }
 
   //MatInput
@@ -291,7 +308,8 @@ toggleRequired = true;
   inputLabel = 'Input label';// It contains a lable text
   inputPlaceHolder = '';// It contains a placeholder text
   inputHelpText = '';// It contains extra details about onInput
-
+  appearance = 'outline';// outline | fill -it defined field outline border
+  inputFloatLabel = 'always';// always | never - restrict the floating label & lable will be on top border
   getInputData(event: any) {
     console.log(event)
 
@@ -307,12 +325,17 @@ toggleRequired = true;
     console.log(event)
 
   }
+
+  //MatTextArea
+  rows ='4'
+  textAreaLabel = 'Feedback';// It contains a lable text
+  appearanceTextArea = 'outline';// outline | fill -it defined field outline border
+  textareaFloat = 'always';// always | never - restrict the floating label & lable will be on top border
   getTextAreaData(event: any) {
     console.log(event)
   }
+
   //MatTab
-
-
   getTabChage(event: Event) {
     console.log('event', event);
   }

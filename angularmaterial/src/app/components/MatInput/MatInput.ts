@@ -19,17 +19,19 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 export class MatInputComponent {
 
 
-  @Input() inputType :string | undefined; // text |  number | email | password -its defines input type
-  @Input() label!: string ; // It contains a lable text
-  @Input() placeHolder!: string ; // It contains a placeholder text
-  @Input() helpText!: string ; // It contains extra details about onInput
+  @Input() inputType: string | undefined; // text |  number | email | password -its defines input type
+  @Input() label!: string; // It contains a lable text
+  @Input() placeHolder!: string; // It contains a placeholder text
+  @Input() helpText!: string; // It contains extra details about onInput
+  @Input() appearance!: any; // It contains the outer border of Inputfield
+  @Input() floatLabel!: any;// It contains the label will be on field border
   // @Output() onInput = new EventEmitter();
   @Output() onClickEmit: EventEmitter<any> = new EventEmitter();
   @Input() value: any = '';
   @Input() isRequired: boolean | undefined;
   @Input() minLength!: any;
   @Input() maxLength!: any
-@Input() readonly : boolean | undefined;
+  @Input() readonly: boolean | undefined;
 
   onValueChange(newValue: any) {
     console.log('this.value', newValue)
