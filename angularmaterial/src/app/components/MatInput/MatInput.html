@@ -1,5 +1,19 @@
-<mat-form-field class="input_container" [appearance]="appearance" [floatLabel]="floatLabel">
-    <mat-label>{{label}}</mat-label>
-    <input matInput type={{inputType}} minlength={{minLength}} maxlength={{maxLength}} placeholder={{placeHolder}}
-        [(ngModel)]="value" (ngModelChange)="onValueChange($event)" [readonly]="readonly">
-</mat-form-field>
+<div class="search-container">
+    <mat-form-field class="input_container" [appearance]="appearance" [floatLabel]="floatLabel">
+        <ng-container *ngIf="leadingIcon">
+            <mat-icon matPrefix aria-hidden=false aria-label="Leading icon">{{leadingIcon}}</mat-icon>
+        </ng-container>
+        <mat-label>{{label}}</mat-label>
+        <input matInput type={{inputType}} minlength={{minLength}} maxlength={{maxLength}} placeholder={{placeHolder}}
+            [(ngModel)]="value" (ngModelChange)="onValueChange($event)" (click)="showOverlayData()"
+            [readonly]="readonly">
+        <ng-container *ngIf="trailingIcon">
+            <mat-icon matSuffix aria-hidden=false aria-label="Trailing icon"
+                (click)="clearSearch()">{{trailingIcon}}</mat-icon>
+        </ng-container>
+    </mat-form-field>
+
+    <div *ngIf="showOverlayVisible && showOverlay" class="overlay">
+        {{overlayContent}}
+    </div>
+</div>

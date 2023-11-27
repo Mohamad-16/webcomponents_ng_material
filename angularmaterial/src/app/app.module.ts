@@ -38,7 +38,7 @@ import { MatNavMenuLeft } from './components/MatNavMenuLeft/MatNavMenuLeft';
 
 import { MatDirection } from './components/MatDirection/MatDirection';
 import { MatBottomSheetComponent } from './components/MatBottomSheet/MatBottomSheet';
-import { MatcardComponent } from './components/matcard/matcard.component';
+import { MatCardComponent } from './components/MatCard/MatCard';
 
 @NgModule({
   declarations: [
@@ -47,7 +47,6 @@ import { MatcardComponent } from './components/matcard/matcard.component';
     AccordionContent,
     AccordionTitle,
     AccordionHeader,
-    MatcardComponent,
   ],
   imports: [
     BrowserModule,
@@ -60,6 +59,7 @@ import { MatcardComponent } from './components/matcard/matcard.component';
     MatAutocompleteComponent,
     MatBadgeComponent,
     MatButtonComponent,
+    MatCardComponent,
     MatCheckboxComponent,
     MatDatePickerComponent,
     MatDialogComponent,

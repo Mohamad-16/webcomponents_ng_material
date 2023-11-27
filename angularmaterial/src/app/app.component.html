@@ -15,12 +15,14 @@
 
 <button mat-raised-button (click)="openBottomSheet()">Open file</button>
 
+<MatCard [text]="cardContent" [cardTitle]="cardTitle" [subTitle]="subTitle" [submitText]="submit" [cancelText]="cancel" [buttonVisible]="buttonVisible"  (onClickEmit)="cardEvent($event)"></MatCard>
 <!-- <MatAccordion></MatAccordion> -->
 
 <MatMenu [linksData]="linksData"></MatMenu>
 
 <MatInput (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel" [appearance]="appearance"
- [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder" [helpText]="inputHelpText"></MatInput>
+ [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder" [helpText]="inputHelpText"
+ [leadingIcon]="'search'" [trailingIcon]="'close'" [showOverlayVisible] = true [overlayContent]="overlayContent"></MatInput>
 <MatInputAddonSuffix (onClickEmit)="getInputAddonSuffixData($event)"></MatInputAddonSuffix>
 <MatInputAddonPrefix (onClickEmit)="getInputAddonPreffixData($event)"></MatInputAddonPrefix>
 <MatIcon></MatIcon>

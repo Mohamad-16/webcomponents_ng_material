@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatcardComponent } from './matcard.component';
+import { MatCardComponent } from './MatCard';
 
-describe('MatcardComponent', () => {
-  let component: MatcardComponent;
-  let fixture: ComponentFixture<MatcardComponent>;
+describe('MatCardComponent', () => {
+  let component: MatCardComponent;
+  let fixture: ComponentFixture<MatCardComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MatcardComponent]
+      declarations: [MatCardComponent]
     });
-    fixture = TestBed.createComponent(MatcardComponent);
+    fixture = TestBed.createComponent(MatCardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -32,10 +32,23 @@ export class MatInputComponent {
   @Input() minLength!: any;
   @Input() maxLength!: any
   @Input() readonly: boolean | undefined;
-
+  @Input() leadingIcon: string | undefined;  // Added input for leading icon
+  @Input() trailingIcon: string | undefined;  // Added input for trailing icon
+  @Input() showOverlay: boolean = false; //overlay click
+  @Input() showOverlayVisible: boolean | undefined; // overlay visibility 
+  @Input() overlayContent: string | undefined;
   onValueChange(newValue: any) {
     console.log('this.value', newValue)
     this.onClickEmit.emit(newValue)
+  }
+  showOverlayData() {
+    this.showOverlay = !this.showOverlay;
+    console.log('DATA:', this.showOverlay);
+
+  }
+  clearSearch() {
+    this.value = '';
+    this.showOverlay = false;
   }
 
 }

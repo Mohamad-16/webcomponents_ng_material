@@ -164,6 +164,17 @@ export class AppComponent {
     { id: 6, name: 'Hellen Schmidt' },
   ];
 
+  //MatCard
+  cardContent = 'Welcome to Davinci!';// contains the main content text
+  cardTitle = 'Davinci Inagoration'; // it contains the card title text
+  subTitle = ''; //it contains the sub-text
+  submit = 'Submit';// button text
+  cancel = 'Cancel'// button text
+  buttonVisible = true;// true | false  it defines the button visiblity
+  cardEvent(event:any){
+    console.log('Card Clicked.',event);
+  }
+
   //Badge
   badgeposition = "above after" //above|| below || before ||after.
   buttonText = "Badge"
@@ -268,6 +279,10 @@ export class AppComponent {
     const bottomSheetRef = this._bottomSheet.open(MatBottomSheetComponent, {
 
     });
+    bottomSheetRef.afterDismissed().subscribe(result=>{
+      console.log('Bottom sheet was closed');
+      
+    })
     bottomSheetRef.instance.linkClicked.subscribe((clickedItem) => {
       console.log('The Bottom sheet was closed');
       // Handle the clicked item as needed
@@ -310,9 +325,9 @@ export class AppComponent {
   inputHelpText = '';// It contains extra details about onInput
   appearance = 'outline';// outline | fill -it defined field outline border
   inputFloatLabel = 'always';// always | never - restrict the floating label & lable will be on top border
+  overlayContent = ''
   getInputData(event: any) {
     console.log(event)
-
   }
 
   //MatInput
