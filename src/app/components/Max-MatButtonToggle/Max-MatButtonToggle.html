@@ -1,0 +1,11 @@
+<mat-button-toggle-group [name]="groupName" aria-label="Font Style" [multiple]="multiple">
+    <mat-button-toggle [disableRipple]="disableRipple" *ngFor="let button of buttons" [value]="button.value"
+        [disabled]="button.disabled" (click)="onButtonClick(button.value)">
+        <ng-container *ngIf="isText">
+            {{ button.label }}
+        </ng-container>
+        <ng-container *ngIf="isIcon">
+            <mat-icon>{{button.icon}}</mat-icon>
+        </ng-container>
+    </mat-button-toggle>
+</mat-button-toggle-group>

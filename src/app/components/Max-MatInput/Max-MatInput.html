@@ -1,0 +1,30 @@
+<mat-form-field class="input_container" [appearance]="appearance" [floatLabel]="floatLabel">
+    <ng-container *ngIf="leadingIcon">
+        <mat-icon matPrefix aria-hidden=false aria-label="Leading icon">
+            {{leadingIcon}} 
+        </mat-icon>
+    </ng-container>
+    <mat-label class="mat-label">{{label}}</mat-label>
+    <input matInput type={{inputType}} minlength={{minLength}} maxlength={{maxLength}} placeholder={{placeHolder}}
+        [(ngModel)]="value" (ngModelChange)="onValueChange($event)" [readonly]="readonly" #inputField="ngModel"
+        (input)="inputField.control.updateValueAndValidity()">
+
+    <ng-container *ngIf="trailingIcon">
+        <mat-icon matSuffix aria-hidden=false aria-label="Trailing icon">
+            {{trailingIcon}}
+        </mat-icon>
+    </ng-container>
+    <div>
+        <button matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch()">
+            <mat-icon class="suffixClose">close</mat-icon>
+        </button>
+    </div>
+    <mat-hint [ngClass]="{'bottom-details': inputErrorMessage && inputField.touched && inputField.value == ''}">
+        <div class="error-container" *ngIf="inputErrorMessage && inputField.touched && inputField.value == ''">
+            <mat-error>
+                {{inputErrorMessage}}
+            </mat-error>
+        </div>
+        <mat-hint class="hintText">{{hint}}</mat-hint>
+    </mat-hint>
+</mat-form-field>

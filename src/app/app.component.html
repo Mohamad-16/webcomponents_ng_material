@@ -1,105 +1,32 @@
-<MatDirection></MatDirection>
+<div style="padding: 1em;">
 
-<MatAutocomplete [dataList]="autoCompleteDataList" (onEmitSelectedData)="autoCompleteEvent($event)"
-  [autoSelectActiveOption]=false [autoActiveFirstOption]=false [hideSingleSelectionIndicator]=false
-  [disableRipple]=false></MatAutocomplete>
-<MatBadge [badgeposition]="badgeposition" [buttonText]="buttonText" [badgeData]="badgeData" [badgeColor]="badgeColor">
-</MatBadge>
+  <Max-MatInput (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel"
+    [appearance]="appearance" [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder" [helpText]="inputHelpText"
+    [hint]="inputHint" [leadingIcon]="'search'" [trailingIcon]="'home'" [inputErrorMessage]="'ERROR MESSAGE'"
+    [isRequired]=true>
+  </Max-MatInput>
+  <br><br><br>
 
-<MatButton text="Click me!" color="warn" type="raised" [leadingIcon]="'favorite'" [trailingIcon]=""  (onClickEmit)="buttonEvent($event)"></MatButton>
+  <Max-MatButtonToggle [groupName]="'fontStyle'" [buttons]="fontStyleOptions" [isIcon]=true [multiple]=false
+    [disableRipple]=false (buttonClick)="onButtonClick($event)">
+  </Max-MatButtonToggle>
+  <br><br><br>
 
-<MatCheckbox (onCheckBoxEmit)="getCheckBoxEvnt($event)" [checked]=false [disableRipple]=false [indeterminate]=false
-  [disabled]=false [required]=false [labelPosition]="labelPosition"></MatCheckbox>
-<MatDatePicker (onDateEmit)="getDateEvent($event)"></MatDatePicker>
-<button mat-button (click)="openDialog()">Open dialog</button>
+  <Max-MatCheckbox (onCheckBoxEmit)="getCheckBoxEvnt($event)" [checked]=true [disableRipple]=false [indeterminate]=false
+    [disabled]=false [required]=false [labelPosition]="labelPosition" checkBoxColor="primary">
+  </Max-MatCheckbox>
 
-<button mat-raised-button (click)="openBottomSheet()">Open file</button>
+  <br><br><br>
 
-<MatCard [text]="cardContent" [cardTitle]="cardTitle" [subTitle]="subTitle" [submitText]="submit" [cancelText]="cancel" [buttonVisible]="buttonVisible"  (onClickEmit)="cardEvent($event)"></MatCard>
-<!-- <MatAccordion></MatAccordion> -->
+  <Max-MatRadio [inputList]="inputData" [variant]="radioVariant" [disabled]="radioDisabled"
+    [labelPosition]="radioLabelPosition" [required]="radioRequired">
+  </Max-MatRadio>
+  <br><br><br>
 
-<MatMenu [linksData]="linksData"></MatMenu>
+  <Max-MatButton text="Click me!" variant="primary" size="lg" [leadingIcon]="'add'" [trailingIcon]="'add'"
+    (onClickEmit)="buttonEvent($event)" [disabled]="false"></Max-MatButton>
+  <br><br><br>
 
-<MatInput (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel" [appearance]="appearance"
- [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder" [helpText]="inputHelpText"
- [leadingIcon]="'search'" [trailingIcon]="'close'" [showOverlayVisible] = true [overlayContent]="overlayContent"></MatInput>
-<MatInputAddonSuffix (onClickEmit)="getInputAddonSuffixData($event)"></MatInputAddonSuffix>
-<MatInputAddonPrefix (onClickEmit)="getInputAddonPreffixData($event)"></MatInputAddonPrefix>
-<MatIcon></MatIcon>
-<MatDropdown [dataList]="dropdownData" [multiple]="multipleSelect" [disableOptionCentering]="disableOptionCentering"
-  [panelWidth]="panelWidth" [disableRipple]="disableRipple" [disabled]="dropdownDisable"
-  [hideSingleSelectionIndicator]="hideSingleSelectionIndicator" label="Navigation" [aria-label]="dropDownAriaLabel" dataKeyName="name" 
-  [appearance]="selectAppear"[floatLabel]="selectFloatLabel"
-  (onSelectedData)="showOptions($event)"></MatDropdown>
-
-<MatTextarea (onEmittedFormControl)="getTextAreaData($event)" [appearance]="appearanceTextArea" [label]="textAreaLabel" [rows]="rows" [floatLabel]="textareaFloat"></MatTextarea>
-
-<MatToggle [toggleText]="toggleText" [color]="color" [checked]="toggleChecked" [disableRipple]="toggleDisableRipple"
-  [disabled]="toggleDisabled" [id]="id" [labelPosition]="toggleLabelPosition" [name]="name" [required]="toggleRequired"
-  (onToggleChange)="getToggleData($event)"></MatToggle>
-
-<MatRadio [inputList]="inputData" [variant]="radioVariant" [disabled]="radioDisabled"
-  [labelPosition]="radioLabelPosition" [required]="radioRequired"></MatRadio>
-
-<MatLoader [color]="spinnerColor" [mode]="spinnerMode" [value]="spinnerValue" [strokeWidth]="strokeWidth"
-  [diameter]="diameter"></MatLoader>
-<MatProgressbar></MatProgressbar>
-
-<MatTab [tabList]="tabs" (changeTab)="getTabChage($event)" [tabVariant]="tabVariant"></MatTab>
-
-<MatStepper [color]="stepperColor"></MatStepper>
-
-<MatTable [columnList]="columnList" [fixedLayout]="fixedLayout" [multiTemplateDataRows]="multiTemplateDataRows"
-  (contentChanged)="contentChanged"></MatTable>
-
-<MatSideNav [slideOvertitle]="slideOvertitle" [disableClose]="sideNavdisableClose" [mode]="sideNavmode"
-  [opened]="sideNavOpened" [position]="position"></MatSideNav>
-<MatPagination (onPageEvent)="getPaginationData($event)" [dataLength]="dataLength" [pageSize]="pageSize"
-  [pageIndex]="pageIndex" [showFirstLastButtons]="showFirstLastButtons"></MatPagination>
-
-<!-- MatAccordion start -->
-<MatAccordion class="block lg:w-1/4" (onEmitData)="getAccordionData($event)">
-  <accordion-item title="Super simple Accordion" [expanded]=true>
-    <ng-template accordionContent>
-      <div class="p-4">
-        A simple and customizable accordion component made with functionalities provided by angular without having
-        to use any 3rd party libraries. Ideal when you want custom basic accordion.
-      </div>
-    </ng-template>
-  </accordion-item>
-
-  <accordion-item title="Super simple Accordion">
-    <ng-template accordionTitle>
-      <div class="flex space-x-2">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
-          <path fill="none" d="M0 0h24v24H0z" />
-          <path
-            d="M11 2.05V13h10.95c-.501 5.053-4.765 9-9.95 9-5.523 0-10-4.477-10-10 0-5.185 3.947-9.449 9-9.95zm2 0A10.003 10.003 0 0 1 21.95 11H13V2.05z" />
-        </svg>
-        <p>Custom Title</p>
-      </div>
-    </ng-template>
-    <ng-template accordionContent>
-      <div class="p-4">
-        This is a simple implementation where the
-        <strong>title part is custom</strong>. The header design and the button remains the same. This is best when
-        you have to make small changes to title.
-      </div>
-    </ng-template>
-  </accordion-item>
-
-  <accordion-item title="Super simple Accordion">
-    <ng-template accordionContent>
-      <div class="p-4">
-        A simple and customizable accordion component made with functionalities provided by angular without having
-        to use any 3rd party libraries. Ideal when you want custom basic accordion.
-      </div>
-
-    </ng-template>
-  </accordion-item>
-
-</MatAccordion>
-
-<MatNavMenuLeft></MatNavMenuLeft>
-
-<MatToolBar [menuList]="menuList" [profileData]="profileData" [color]="navColor"></MatToolBar>
+  <Max-MatChips [removable]="removable" [isCount]="isCount" [fruits]="fruits" [color]="'primary'"
+    [isImage]="isImage"></Max-MatChips>
+</div>

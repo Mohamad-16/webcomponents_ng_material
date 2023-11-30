@@ -1,18 +1,18 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import {MatButtonModule} from '@angular/material/button';
+import { MatButtonModule } from '@angular/material/button';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatAutocompleteComponent } from './components/MatAutocomplete/MatAutocomplete';
 import { MatBadgeComponent } from './components/MatBadge/MatBadge';
-import { MatButtonComponent } from './components/MatButton/MatButton';
+import { MatButtonComponent } from './components/Max-MatButton/Max-MatButton';
 import { CommonModule } from '@angular/common';
-import { MatCheckboxComponent } from './components/MatCheckbox/MatCheckbox';
+import { MatCheckboxComponent } from './components/Max-MatCheckbox/Max-MatCheckbox';
 import { MatDatePickerComponent } from './components/MatDatePicker/MatDatePicker';
 import { MatDialogComponent } from './components/MatDialog/MatDialog';
 import { MatAccordionComponent } from './components/MatAccordion/MatAccordion';
-import { MatInputComponent } from './components/MatInput/MatInput';
+import { MatInputComponent } from './components/Max-MatInput/Max-MatInput';
 import { MatMenuComponent } from './components/MatMenu/MatMenu';
 import { MatIconComponent } from './components/MatIcon/MatIcon';
 import { MatDropdownComponent } from './components/MatDropdown/MatDropdown';
@@ -20,7 +20,7 @@ import { MatTextareaComponent } from './components/MatTextarea/MatTextarea';
 import { MatInputAddonSuffixComponent } from './components/MatInputAddonSuffix/MatInputAddonSuffix';
 import { MatInputAddonPrefixComponent } from './components/MatInputAddonPrefix/MatInputAddonPrefix';
 import { MatToggleComponent } from './components/MatToggle/MatToggle';
-import { MatRadioComponent } from './components/MatRadio/MatRadio';
+import { MatRadioComponent } from './components/Max-MatRadio/Max-MatRadio';
 import { MatLoaderComponent } from './components/MatLoader/MatLoader';
 import { MatProgressbarComponent } from './components/MatProgressbar/MatProgressbar';
 import { MatTab } from './components/MatTab/MatTab';
@@ -39,6 +39,13 @@ import { MatNavMenuLeft } from './components/MatNavMenuLeft/MatNavMenuLeft';
 import { MatDirection } from './components/MatDirection/MatDirection';
 import { MatBottomSheetComponent } from './components/MatBottomSheet/MatBottomSheet';
 import { MatCardComponent } from './components/MatCard/MatCard';
+import { FormsModule } from '@angular/forms';
+import { MaxMatButtonToggleComponent } from './components/Max-MatButtonToggle/Max-MatButtonToggle';
+import { MaxMatChipsComponent } from './components/Max-MatChips/Max-MatChips';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatRadioModule } from '@angular/material/radio';
 
 @NgModule({
   declarations: [
@@ -54,8 +61,12 @@ import { MatCardComponent } from './components/MatCard/MatCard';
     MatButtonModule,
     AppRoutingModule,
     BrowserAnimationsModule,
+    MatChipsModule,
+    MatIconModule,
+    MatFormFieldModule,
+    MatRadioModule,
     MatDirection,
-   
+    
     MatAutocompleteComponent,
     MatBadgeComponent,
     MatButtonComponent,
@@ -64,9 +75,9 @@ import { MatCardComponent } from './components/MatCard/MatCard';
     MatDatePickerComponent,
     MatDialogComponent,
     MatAccordionComponent,
-    MatInputComponent,  
+    MatInputComponent,
     MatBottomSheetComponent,
-    MatInputAddonSuffixComponent, 
+    MatInputAddonSuffixComponent,
     MatInputAddonPrefixComponent,
     MatMenuComponent,
     MatIconComponent,
@@ -82,9 +93,9 @@ import { MatCardComponent } from './components/MatCard/MatCard';
     MatSideNav,
     MatPagination,
     MatToolBar,
-    MatNavMenuLeft
-  
-  
+    MatNavMenuLeft,
+    MaxMatButtonToggleComponent,
+    MaxMatChipsComponent,
   ],
   providers: [],
   bootstrap: [AppComponent]

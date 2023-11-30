@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatInputComponent } from './MatInput';
+import { MatRadioComponent } from './Max-MatRadio';
 
-describe('MatInputComponent', () => {
-  let component: MatInputComponent;
-  let fixture: ComponentFixture<MatInputComponent>;
+describe('MatRadioComponent', () => {
+  let component: MatRadioComponent;
+  let fixture: ComponentFixture<MatRadioComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [MatInputComponent]
+      imports: [MatRadioComponent]
     });
-    fixture = TestBed.createComponent(MatInputComponent);
+    fixture = TestBed.createComponent(MatRadioComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

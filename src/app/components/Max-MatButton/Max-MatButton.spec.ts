@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatButtonComponent } from './MatButton';
+import { MatButtonComponent } from './Max-MatButton';
 
 describe('MatButtonComponent', () => {
   let component: MatButtonComponent;

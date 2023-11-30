@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatCheckboxComponent } from './mat-checkbox.component';
+import { MatCheckboxComponent } from './Max-MatCheckbox';
 
 describe('MatCheckboxComponent', () => {
   let component: MatCheckboxComponent;

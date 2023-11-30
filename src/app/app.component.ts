@@ -7,7 +7,6 @@ import { ThemePalette } from '@angular/material/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import { MatDrawerMode } from '@angular/material/sidenav';
 
-
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -171,8 +170,8 @@ export class AppComponent {
   submit = 'Submit';// button text
   cancel = 'Cancel'// button text
   buttonVisible = true;// true | false  it defines the button visiblity
-  cardEvent(event:any){
-    console.log('Card Clicked.',event);
+  cardEvent(event: any) {
+    console.log('Card Clicked.', event);
   }
 
   //Badge
@@ -209,6 +208,17 @@ export class AppComponent {
   name = 'Togle Name';
   toggleRequired = true;
 
+  //MatChips
+  removable = true;// to remove the chips, true | false
+  isCount = true;// defines count value, true | false 
+  isImage = true;//defines the chip image visibility, true | false
+  fruits = [
+    { name: 'Apple',img:'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 5 },
+    { name: 'Lemon',img:'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 2 },
+    { name: 'Lime', count: 4 },
+    { name: 'Ornage',img:'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 6 },
+    { name: 'Banana', count: 7 },
+  ];
 
   //  MatToolBar
 
@@ -261,7 +271,17 @@ export class AppComponent {
   };
   navColor: ThemePalette = 'primary'  //primary ||accent||warn
 
+  //MatButtonTogglGroup
+  fontStyleOptions = [
+    { value: 'first', label: 'Bold', disabled: true, icon: 'format_align_left' },
+    { value: 'middle', label: 'Italic', disabled: false, icon: 'format_align_center' },
+    { value: 'last', label: 'Underline', disabled: false, icon: 'format_align_right' }
+  ];
 
+  onButtonClick(value: string): void {
+    console.log(`Button Clicked: ${value}`);
+    // Handle the button click event here
+  }
   //MatDialog
   openDialog() {
     const dialogRef = this.dialog.open(MatDialogComponent, {
@@ -279,9 +299,9 @@ export class AppComponent {
     const bottomSheetRef = this._bottomSheet.open(MatBottomSheetComponent, {
 
     });
-    bottomSheetRef.afterDismissed().subscribe(result=>{
+    bottomSheetRef.afterDismissed().subscribe(result => {
       console.log('Bottom sheet was closed');
-      
+
     })
     bottomSheetRef.instance.linkClicked.subscribe((clickedItem) => {
       console.log('The Bottom sheet was closed');
@@ -320,12 +340,12 @@ export class AppComponent {
 
   //MatInput
   inputType = 'email';// text |  number | email | password -its defines input type
-  inputLabel = 'Input label';// It contains a lable text
-  inputPlaceHolder = '';// It contains a placeholder text
+  inputLabel = 'LABEL';// It contains a lable text
+  inputPlaceHolder = 'PLACEHOLDER';// It contains a placeholder text
   inputHelpText = '';// It contains extra details about onInput
   appearance = 'outline';// outline | fill -it defined field outline border
   inputFloatLabel = 'always';// always | never - restrict the floating label & lable will be on top border
-  overlayContent = ''
+  inputHint = 'HINT TEXT'
   getInputData(event: any) {
     console.log(event)
   }
@@ -342,7 +362,7 @@ export class AppComponent {
   }
 
   //MatTextArea
-  rows ='4'
+  rows = '4'
   textAreaLabel = 'Feedback';// It contains a lable text
   appearanceTextArea = 'outline';// outline | fill -it defined field outline border
   textareaFloat = 'always';// always | never - restrict the floating label & lable will be on top border
