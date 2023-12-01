@@ -43,7 +43,5 @@ module.exports = {
       }
     }
   },
-  plugins: [require('@tailwindcss/forms')],
-  darkMode: 'class'
-  // darkMode: ['class', '[data-mode="dark"]'],
+  plugins: [require('@tailwindcss/forms')]
 }

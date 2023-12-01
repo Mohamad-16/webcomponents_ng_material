@@ -18,7 +18,12 @@ export class MatCheckboxComponent {
   @Input() indeterminate: boolean | undefined; // true || false;
   @Input() labelPosition: any; //after || before
   @Input() required: boolean | undefined; // true || false;
-  checkBoXEvent(event: any) {
+  
+  /**
+   * Checks box event
+   * @param event 
+   */
+  checkBoxEvent(event: any) {
     this.onCheckBoxEmit.emit(event);
   }
 }

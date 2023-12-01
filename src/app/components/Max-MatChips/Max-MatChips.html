@@ -1,13 +1,11 @@
-<mat-chip-listbox class="example-chip-list">
-    <mat-chip-listbox aria-label="Fruit selection">
-        <mat-chip-option selected [color]="color" *ngFor="let fruit of fruits" [removable]="removable" (removed)="remove(fruit)">
-            <img *ngIf="isImage" matChipAvatar src={{fruit.img}}
-                alt="Photo of a Shiba Inu" />
-            {{fruit.name}}
-            <span *ngIf="isCount" [ngClass]="{'chipCount': isCount}">
-                {{fruit.count}}
-            </span>
-            <mat-icon matChipRemove *ngIf="removable">close</mat-icon>
-        </mat-chip-option>
-    </mat-chip-listbox>
-</mat-chip-listbox>
+<mat-chip-listbox class="example-chip-list" aria-label="Fruit selection">
+    <mat-chip [color]="color" class="border border-slate-300 !bg-slate-50" *ngFor="let fruit of fruits" [removable]="removable" (removed)="remove(fruit)"
+        (click)="handleClick($event)">
+        <img *ngIf="isImage" class="!w-7 !h-7 !p-0 !text-base" matChipAvatar src={{fruit.img}} alt="Photo of a Shiba Inu" />
+        {{fruit.name}}
+        <span *ngIf="isCount" [ngClass]="[isCount ? 'border bg-slate-200 rounded-md border-slate-200 text-base py-0.5 px-2' : '']">
+            {{fruit.count}}
+        </span>
+        <mat-icon matChipRemove *ngIf="removable">close</mat-icon>
+    </mat-chip>
+</mat-chip-listbox> 

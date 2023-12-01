@@ -18,7 +18,7 @@
 
   <br><br><br>
 
-  <Max-MatRadio [inputList]="inputData" [variant]="radioVariant" [disabled]="radioDisabled"
+  <Max-MatRadio [inputList]="inputData" [variant]="radioVariant" [varient]="'plain'" [disabled]="radioDisabled"
     [labelPosition]="radioLabelPosition" [required]="radioRequired">
   </Max-MatRadio>
   <br><br><br>
@@ -28,5 +28,5 @@
   <br><br><br>
 
   <Max-MatChips [removable]="removable" [isCount]="isCount" [fruits]="fruits" [color]="'primary'"
-    [isImage]="isImage"></Max-MatChips>
+    [isImage]="isImage" (onClickEmit)="chipsEvent($event)"></Max-MatChips>
 </div>

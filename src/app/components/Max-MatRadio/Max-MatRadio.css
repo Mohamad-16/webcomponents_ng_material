@@ -1,45 +1,4 @@
-.container {
-  display       : flex;
-  flex-direction: column;
-  margin        : 15px 0;
-  align-items   : flex-start;
-}
-
-/* .example-radio-button {
-    margin: 5px;
-  }
-*/
-
 /*customized Max-radio*/
-.radioContainer {
-  display    : flex;
-  align-items: center;
-}
-
-.radioInput {
-  height             : 2rem;
-  width              : 2rem;
-  --tw-border-opacity: 1;
-  --tw-text-opacity  : 1;
-  border-color       : rgb(37 99 235 / var(--tw-border-opacity));
-  color              : rgb(79 70 229 / var(--tw-text-opacity));
-}
-
-.radioInput:focus {
-  --tw-ring-opacity: 1;
-  --tw-ring-color  : rgb(99 102 241 / var(--tw-ring-opacity));
-}
-
-.labelStyle {
-  display          : block;
-  margin-left      : 0.75rem;
-  font-size        : 0.875rem;
-  line-height      : 1.25rem;
-  font-weight      : 500;
-  --tw-text-opacity: 1;
-  color            : rgb(55 65 81 / var(--tw-text-opacity));
-}
-
 input[type='radio'] {
   border-radius    : 100%;
   appearance       : none;
@@ -48,9 +7,8 @@ input[type='radio'] {
   vertical-align   : middle;
   background-origin: border-box;
   user-select      : none;
-  height           : 1.5rem;
-  width            : 1.5rem;
-  color            : #eb2588;
+  height           : 1rem;
+  width            : 1rem;
   border           : 1px solid currentColor;
   border-width     : 1px;
   cursor           : pointer;
@@ -59,9 +17,27 @@ input[type='radio'] {
 input[type='radio']:checked {
   background-image   : url('data:image/svg+xml,%3csvg viewBox=\'0 0 16 16\' fill=\'white\' xmlns=\'http://www.w3.org/2000/svg\'%3e%3ccircle cx=\'8\' cy=\'8\' r=\'3\'/%3e%3c/svg%3e');
   border-color       : transparent;
-  background-color   : currentColor;
   background-size    : 100% 100%;
   background-position: center;
   background-repeat  : no-repeat;
   border-radius      : 100%;
+}
+
+::ng-deep .mdc-radio__native-control {
+  opacity: 1 !important;
+  top    : 8px !important;
+  left   : 12px !important;
+}
+
+::ng-deep .mdc-radio__background {
+  display: none !important;
+}
+
+::ng-deep .mat-mdc-radio-button .mdc-radio .mdc-radio__native-control {
+  --mdc-radio-state-layer-size: 25px !important;
+  width                       : var(--mdc-radio-state-layer-size) !important;
+  height                      : var(--mdc-radio-state-layer-size) !important;
+  top                         : calc((var(--mdc-radio-state-layer-size) - var(--mdc-radio-state-layer-size)) / 2);
+  right                       : calc((var(--mdc-radio-state-layer-size) - var(--mdc-radio-state-layer-size)) / 2);
+  left                        : calc((var(--mdc-radio-state-layer-size) - var(--mdc-radio-state-layer-size)) / 2);
 }

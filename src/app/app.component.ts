@@ -191,7 +191,7 @@ export class AppComponent {
       description: 'name',
     },
   ];
-  radioVariant: ThemePalette = 'primary'; //'primary' | 'accent' | 'warn'
+  radioVariant: ThemePalette = 'accent'; //'primary' | 'accent' | 'warn'
   radioDisabled !: boolean; //true || false
   radioLabelPosition: any = 'before'; //after || before 
   radioRequired !: boolean; //true || false
@@ -213,12 +213,15 @@ export class AppComponent {
   isCount = true;// defines count value, true | false 
   isImage = true;//defines the chip image visibility, true | false
   fruits = [
-    { name: 'Apple',img:'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 5 },
-    { name: 'Lemon',img:'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 2 },
-    { name: 'Lime', count: 4 },
-    { name: 'Ornage',img:'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 6 },
-    { name: 'Banana', count: 7 },
+    { name: 'Apple', img: 'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 5 },
+    { name: 'Lemon', img: 'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 2 },
+    { name: 'Lime',img:'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 4 },
+    { name: 'Orange', img: 'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 6 },
+    { name: 'Banana',img:'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 7 },
   ];
+  chipsEvent(event: any) {
+    console.log('Chip clicked', event);
+  }
 
   //  MatToolBar
 

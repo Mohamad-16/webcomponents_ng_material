@@ -1,7 +1,7 @@
 <section>
     <div class="example-button-row">
-        <button mat-button [disabled]="disabled" *ngIf="text || (leadingIcon || trailingIcon)" [disableRipple]="disableRipple"
-            [style.background-color]="color" (click)="handleClick($event)" [ngClass]="{    
+        <button mat-button [disabled]="disabled" *ngIf="text || (leadingIcon || trailingIcon)"
+            [disableRipple]="disableRipple" [style.background-color]="color" (click)="handleClick($event)" [ngClass]="{    
           'mat-mdc-button mat-mdc-raised-button': type === 'raised',
           'mdc-button--outlined mat-mdc-outlined-button': type === 'stroked',
           'mat-mdc-unelevated-button': type === 'flat',
@@ -11,7 +11,7 @@
                 <mat-icon aria-hidden=false aria-label="Leading icon">{{leadingIcon}}</mat-icon>
             </ng-container>
             <ng-container *ngIf="text">
-                <p class="button-text">{{ text }}</p>
+                <p class="my-0 mx-2">{{ text }}</p>
             </ng-container>
             <ng-container *ngIf="trailingIcon">
                 <mat-icon aria-hidden=false aria-label="Trailing icon">{{trailingIcon}}</mat-icon>

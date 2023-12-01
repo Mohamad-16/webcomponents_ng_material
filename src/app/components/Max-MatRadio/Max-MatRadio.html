@@ -1,17 +1,9 @@
-<mat-radio-group aria-labelledby="example-radio-group-label" class="container" [color]="variant"
+<mat-radio-group aria-labelledby="example-radio-group-label" class="flex flex-col my-3.5 mx-0 items-start"
   [labelPosition]="labelPosition" [disabled]="disabled" [required]="required">
-  <mat-radio-button *ngFor="let item of inputList" [value]="item" (change)="getRadioEvent($event)">
+  <mat-radio-button *ngFor="let item of inputList" [value]="item" (change)="getRadioEvent($event)" [ngClass]="[
+  varients[varient]
+  ? varients[varient]
+  : varients['primary']]">
     {{item.description}}
   </mat-radio-button>
 </mat-radio-group>
-
-<div>
-  <div class="radioContainer">
-    <input id="email" [(ngModel)]="selectedItem" name="notification-method" type="radio" checked class="radioInput">
-    <label for="email" class="labelStyle">EmailId</label>
-  </div>
-  <div class="radioContainer">
-    <input id="sms" name="notification-method" type="radio" class="radioInput">
-    <label for="sms" class="labelStyle">Phone(SMS Notifications)</label>
-  </div>
-</div>

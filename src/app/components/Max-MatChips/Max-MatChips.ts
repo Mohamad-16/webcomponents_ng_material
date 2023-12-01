@@ -20,6 +20,18 @@ export class MaxMatChipsComponent {
   @Input() fruits: Array<any> = [];
   @Output() onClickEmit: EventEmitter<any> = new EventEmitter(); // for emit the output event
 
+  /**
+   * Handles click
+   * @param event 
+   */
+  handleClick(event: any) {
+    this.onClickEmit.emit(event);
+  }
+
+  /**
+   * Removes max mat chips component
+   * @param fruit 
+   */
   remove(fruit: { name: string; count: number; }): void {
     const index = this.fruits.indexOf(fruit);
 
