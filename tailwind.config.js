@@ -17,7 +17,7 @@ module.exports = {
           800: '#1e40af',
           900: '#1e3a8a'
         },
-        orbis: {
+        mhc: {
           50: '#EEEDFF',
           100: '#D7D6FF',
           900: '#2A346E'
