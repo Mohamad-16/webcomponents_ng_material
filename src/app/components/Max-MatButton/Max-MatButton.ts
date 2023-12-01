@@ -38,29 +38,29 @@ export class MatButtonComponent {
    * Sizes  of hm button component
   */
   sizes: Sizes = {
-    xs: 'px-3 py-1.5  text-xs',
+    xs: 'px-3 py-1.5 text-xs',
     sm: 'px-3.5 py-2  text-sm',
     md: 'px-4 py-2  text-sm',
     lg: 'px-5 py-2  text-base',
-    xl: 'px-6 py-3  text-base'
+    xl: '!px-6 !py-3  !text-base'
   };
   /**
    * Varients  of hm button component
    */
   variants: Variant = {
-    primary: 'bg-orbis-900  text-white ',
-    secondary: ' text-gray-800 border border-gray-300 bg-white',
-    plain: 'bg-white border-orbis-900 border text-orbis-900',
-    secondary_color: 'bg-hmc-100 text-hmc-700 border-transparent',
-    link_color: 'text-orbis-900 border-transparent dark:border-transparent shadow-none',
-    link_gray:'text-gray-900',
-    link_lightgray:'text-gray-700',
-    danger:'text-white bg-red-700',
+    primary: '!bg-orbis-900 !text-white',
+    secondary: '!text-gray-800 !border !border-gray-300 !bg-white',
+    plain: '!bg-white !border-orbis-900 !border !text-orbis-900',
+    secondary_color: '!bg-hmc-100 !text-hmc-700 !border-transparent',
+    link_color: '!text-orbis-900 !border-transparent dark:border-transparent !shadow-none',
+    link_gray: '!text-gray-900',
+    link_lightgray: '!text-gray-700',
+    danger: '!text-white !bg-red-700',
     transparent: 'text-gray-900 border-transparent dark:border-transparent shadow-none',
-    error:"text-white bg-error-600",
-    success:"text-white bg-success-700"
-    
-  };  
+    error: "text-white bg-error-600",
+    success: "text-white bg-success-700"
+
+  };
 
 }
 

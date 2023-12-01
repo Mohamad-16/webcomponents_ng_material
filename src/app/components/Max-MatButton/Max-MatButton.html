@@ -20,4 +20,4 @@
     </div>
 </section>
 
-<button mat-button color="primary">Primary</button>
+<button mat-button color="primary" [ngClass]="[((variant == 'link_color') || (variant == 'link_gray') || (variant == 'link_lightgray')) ? '' : sizes[size],variants[variant],variant === ('plain') ? 'hover:!bg-gray-50' : '']" >Primary</button>

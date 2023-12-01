@@ -24,7 +24,6 @@ export class MatInputComponent {
   @Input() appearance!: any; // It contains the outer border of Inputfield
   @Input() floatLabel!: any;// It contains the label will be on field border
   // @Output() onInput = new EventEmitter();
-  @Output() onClickEmit: EventEmitter<any> = new EventEmitter();
   @Input() value: any = '';
   @Input() isRequired!: boolean;
   @Input() minLength!: any;
@@ -34,6 +33,7 @@ export class MatInputComponent {
   @Input() trailingIcon: string | undefined;  // Added input for trailing icon
   @Input() hint: string | undefined; //defines hint text
   @Input() inputErrorMessage: string | undefined;
+  @Output() onClickEmit: EventEmitter<any> = new EventEmitter();
   onValueChange(newValue: any) {
     console.log('this.value', newValue)
     this.onClickEmit.emit(newValue)
