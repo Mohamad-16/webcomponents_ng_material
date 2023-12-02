@@ -7,13 +7,13 @@
   </Max-MatInput>
   <br><br><br>
 
-  <Max-MatButtonToggle variant="primary" size="xs" iconSize="lg" iconColor="primary" [buttonGroupData]="buttonGroup"
-    [disableRipple]=false type="leading" (onClick)="onButtonClick($event)">
+  <Max-MatButtonToggle variant="plain" size="xs" iconSize="lg" iconColor="plain" [buttonGroupData]="buttonGroup"
+    [disableRipple]=false type="only" (onClick)="onButtonClick($event)">
   </Max-MatButtonToggle>
   <br><br><br>
 
-  <Max-MatCheckbox (onCheckBoxEmit)="getCheckBoxEvnt($event)" [checked]=true [disableRipple]=false [indeterminate]=false
-    [disabled]=false [required]=false [labelPosition]="labelPosition" checkBoxColor="primary">
+  <Max-MatCheckbox (click)="getCheckBoxEvnt($event)" [inputData]="inputcheckBoxData" [checked]=false [disableRipple]=false [indeterminate]=false
+    [disabled]=false [required]=true [direction]="'column'" [alignment]="'right'" [variant]="'secondary'">
   </Max-MatCheckbox>
 
   <br><br><br>
@@ -23,11 +23,12 @@
   </Max-MatRadio>
   <br><br><br>
 
-  <Max-MatButton text="Click me!" variant="primary" size="sm" [iconLeading]="'add'" [iconTrailing]="'add'"  iconColor="primary"
-    (onClick)="buttonEvent($event)" [disable]="false" [isFullWidth]="false" [isRoundButton]="false" ></Max-MatButton>
+  <Max-MatButton text="Click me!" variant="primary" size="sm" [iconLeading]="'add'" [iconTrailing]="'add'"
+    iconColor="primary" (onClick)="buttonEvent($event)" [disable]="false" [isFullWidth]="false"
+    [isRoundButton]="false"></Max-MatButton>
   <br><br><br>
 
-  <Max-MatChips [removable]="removable" [text]="chipText" [action]="chipAction" [count]="chipCount" size='sm' variant="secondary"
-    [image]="chipImg" (onClick)="chipsEvent($event)"></Max-MatChips>
-    <br> <br>
+  <Max-MatChips [removable]="removable" [text]="chipText" [action]="chipAction" [count]="chipCount" size='sm'
+    variant="secondary" [image]="chipImg" (onClick)="chipsEvent($event)"></Max-MatChips>
+  <br> <br>
 </div>

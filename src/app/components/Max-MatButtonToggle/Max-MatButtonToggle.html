@@ -9,8 +9,9 @@
         class="!relative !flex !items-center !border !font-medium focus:!z-10 focus:!outline-none focus:!ring-1"
         (click)="onButtonClick(i, item)">
         <ng-container *ngIf="item.icon && type != 'false'">
-            <mat-icon [ngClass]="[iconSize ? iconSizes[iconSize]:'!text-sm',iconColor ? iconBg[iconColor]:'!text-white',iconColor === 'plain' ? '!text-gray-600':'!text-white',
-                (i === selectedIndex) ? '!text-white' : '']">
+            <mat-icon [ngClass]="[iconSize ? iconSizes[iconSize]:iconSizes['sm'],iconColor === 'plain' ? '!text-gray-600':iconBg[iconColor],
+                (i === selectedIndex) ? '!text-white' : '',
+                iconColor ? iconBg[iconColor]:iconBg['primary']]">
                 {{item.icon}}</mat-icon>
         </ng-container>
         <ng-container *ngIf="item.text && type != 'only'">

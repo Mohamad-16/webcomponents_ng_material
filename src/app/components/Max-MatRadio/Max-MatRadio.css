@@ -4,7 +4,7 @@ input[type='radio'] {
   appearance       : none;
   padding          : 0;
   display          : inline-block;
-  vertical-align   : middle;
+  /* vertical-align   : middle; */
   background-origin: border-box;
   user-select      : none;
   height           : 1rem;

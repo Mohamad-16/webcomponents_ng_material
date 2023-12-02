@@ -213,7 +213,7 @@ export class AppComponent {
   chipImg = 'https://material.angular.io/assets/img/examples/shiba1.jpg';//defines the chip image
   chipText = 'Banana'
   chipCount = '7'
-  chipAction ='close'
+  chipAction = 'close'
 
   chipsEvent(event: any) {
     console.log('Chip clicked', event);
@@ -322,8 +322,26 @@ export class AppComponent {
   }
 
   //MatCheckbox 
-
-  labelPosition = 'after' //after || before
+  inputcheckBoxData = [
+    {
+      title: 'Label 1',
+      description: 'description',
+      checked: false,
+      indeterminate: false
+    },
+    {
+      title: 'Label 2',
+      description: 'name',
+      checked: true,
+      indeterminate: false
+    },
+    {
+      title: 'Label 3',
+      description: 'status',
+      checked: true,
+      indeterminate: true
+    }
+  ];
   getCheckBoxEvnt(event: any) {
     console.log(event);
   }

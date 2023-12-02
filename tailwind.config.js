@@ -6,7 +6,7 @@ module.exports = {
     extend: {
       colors: {
         hmc: {
-          50: ' ',
+          50: '#eff6ff',
           100: '#dbeafe',
           200: '#bfdbfe',
           300: '#93c5fd',
@@ -38,5 +38,5 @@ module.exports = {
       }
     }
   },
-  plugins: [require("@tailwindcss/forms")]
+  plugins: [require('@tailwindcss/forms')]
 }
