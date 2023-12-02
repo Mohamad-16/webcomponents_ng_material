@@ -210,15 +210,11 @@ export class AppComponent {
 
   //MatChips
   removable = true;// to remove the chips, true | false
-  isCount = true;// defines count value, true | false 
-  isImage = true;//defines the chip image visibility, true | false
-  fruits = [
-    { name: 'Apple', img: 'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 5 },
-    { name: 'Lemon', img: 'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 2 },
-    { name: 'Lime',img:'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 4 },
-    { name: 'Orange', img: 'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 6 },
-    { name: 'Banana',img:'https://material.angular.io/assets/img/examples/shiba1.jpg', count: 7 },
-  ];
+  chipImg = 'https://material.angular.io/assets/img/examples/shiba1.jpg';//defines the chip image
+  chipText = 'Banana'
+  chipCount = '7'
+  chipAction ='close'
+
   chipsEvent(event: any) {
     console.log('Chip clicked', event);
   }
@@ -275,16 +271,15 @@ export class AppComponent {
   navColor: ThemePalette = 'primary'  //primary ||accent||warn
 
   //MatButtonTogglGroup
-  fontStyleOptions = [
-    { value: 'first', label: 'Bold', disabled: true, icon: 'format_align_left' },
-    { value: 'middle', label: 'Italic', disabled: false, icon: 'format_align_center' },
-    { value: 'last', label: 'Underline', disabled: false, icon: 'format_align_right' }
+  buttonGroup = [
+    { value: 'Left', text: 'Bold', disabled: false, icon: 'add' },
+    { value: 'Middle', text: 'Italic', disabled: false, icon: 'add' },
+    { value: 'Right', text: 'Underline', disabled: false, icon: 'add' }
   ];
-
-  onButtonClick(value: string): void {
-    console.log(`Button Clicked: ${value}`);
-    // Handle the button click event here
+  onButtonClick(event: any) {
+    console.log(event);
   }
+
   //MatDialog
   openDialog() {
     const dialogRef = this.dialog.open(MatDialogComponent, {

@@ -8,11 +8,6 @@
   padding: 8px 5px !important;
 }
 
-::ng-deep .mat-icon {
-  padding: 0px;
-  font-size: 20px;
-  text-align: center;
-}
 
 .suffixClose {
   padding        : 0px !important;

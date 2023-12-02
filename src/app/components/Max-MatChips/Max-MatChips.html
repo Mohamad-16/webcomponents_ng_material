@@ -1,11 +1,31 @@
-<mat-chip-listbox class="example-chip-list" aria-label="Fruit selection">
-    <mat-chip [color]="color" class="border border-slate-300 !bg-slate-50" *ngFor="let fruit of fruits" [removable]="removable" (removed)="remove(fruit)"
-        (click)="handleClick($event)">
-        <img *ngIf="isImage" class="!w-7 !h-7 !p-0 !text-base" matChipAvatar src={{fruit.img}} alt="Photo of a Shiba Inu" />
-        {{fruit.name}}
-        <span *ngIf="isCount" [ngClass]="[isCount ? 'border bg-slate-200 rounded-md border-slate-200 text-base py-0.5 px-2' : '']">
-            {{fruit.count}}
-        </span>
-        <mat-icon matChipRemove *ngIf="removable">close</mat-icon>
+<mat-chip-listbox
+    *ngIf="(text && text != '') || (icon && icon.icon) || (action && action.icon) || (image && image?.imageSrc)"
+    class="w-full" aria-label="selection">
+    <mat-chip [ngClass]="[variants[variant] ? variants[variant] : variants['primary'],
+        border ? setBorders[variant] : setBorders['primary'],
+        sizes[size] ? sizes[size] : sizes['sm']]"
+        class="!relative !flex !items-center !h-10 !flex-row !font-medium !rounded-full" [removable]="removable"
+        (removed)="removeChip($event)">
+        <div class="!flex !flex-row !items-center !py-2 !justify-between">
+            <ng-container *ngIf="image && image != ''">
+                <img class="!w-7 !h-7 !p-0 !mr-1 !text-base !rounded-full" src={{image}} alt="Image" />
+            </ng-container>
+            <ng-container *ngIf="text && text != ''">
+                <span class="!px-1"
+                    [ngClass]="[iconVariants[variant] ? iconVariants[variant] : iconVariants['primary']]">
+                    {{text}}
+                </span>
+            </ng-container>
+            <span *ngIf="count && count !=''"
+                [ngClass]="[notifyBackgrounds[variant] ? notifyBackgrounds[variant] : notifyBackgrounds['primary'],count ? '!border !text-center !rounded-md !border-slate-200 !text-sm !py-0 !mx-1 !px-1.5' : '']">
+                {{count}}
+            </span>
+            <ng-container *ngIf="action && action != ''">
+                <mat-icon matChipRemove *ngIf="removable"
+                    [ngClass]="[iconSize[size]? iconSize[size]: iconSize['sm'],iconVariants[variant] ? iconVariants[variant] : iconVariants['primary']]">
+                    {{action}}
+                </mat-icon>
+            </ng-container>
+        </div>
     </mat-chip>
-</mat-chip-listbox> 
+</mat-chip-listbox>

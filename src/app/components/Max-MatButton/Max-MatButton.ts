@@ -27,7 +27,7 @@ export class MatButtonComponent {
   @Input() isRoundButton: Boolean = false;// it's for button shape rounded {ex. true | false}
   @Input() isFullWidth: Boolean = true;// it's for full width button {ex. true | false}
   @Input() disableRipple: boolean = true;// disable the ripple effect
-  @Input() iconColor: string = ''; //icon background color
+  @Input() iconColor: string = ''; //icon color
   @Output() onClick: EventEmitter<any> = new EventEmitter(); // for emit the output event
 
 
@@ -40,21 +40,21 @@ export class MatButtonComponent {
   */
   sizes: Sizes = {
     xs: '!px-3 !py-1.5 !text-xs',
-    sm: '!px-3.5 !py-2  !text-sm',
-    md: '!px-4 !py-2  !text-sm',
-    lg: '!px-5 !py-2  !text-base',
-    xl: '!px-6 !py-3  !text-base'
+    sm: '!px-3.5 !py-2 !text-sm',
+    md: '!px-4 !py-2 !text-sm',
+    lg: '!px-5 !py-2 !text-base',
+    xl: '!px-6 !py-3 !text-base'
   };
 
   /**
    * Varients  of button component
    */
   variants: Variant = {
-    primary: '!bg-mhc-900 !text-white',
+    primary: '!bg-hmc-900 !text-white',
     secondary: '!text-gray-800 !border !border-gray-300 !bg-white',
-    plain: '!bg-white !border-mhc-900 !border !text-mhc-900',
+    plain: '!bg-white !border-hmc-900 !border !text-hmc-900',
     secondary_color: '!bg-hmc-100 !text-hmc-700 !border-transparent',
-    link_color: '!text-mhc-900 !border-transparent dark:border-transparent !shadow-none',
+    link_color: '!text-hmc-900 !border-transparent dark:border-transparent !shadow-none',
     link_gray: '!text-gray-900',
     link_lightgray: '!text-gray-700',
     danger: '!text-white !bg-red-700',

@@ -7,8 +7,8 @@
   </Max-MatInput>
   <br><br><br>
 
-  <Max-MatButtonToggle [groupName]="'fontStyle'" [buttons]="fontStyleOptions" [isIcon]=true [multiple]=false
-    [disableRipple]=false (buttonClick)="onButtonClick($event)">
+  <Max-MatButtonToggle variant="primary" size="xs" iconSize="lg" iconColor="primary" [buttonGroupData]="buttonGroup"
+    [disableRipple]=false type="leading" (onClick)="onButtonClick($event)">
   </Max-MatButtonToggle>
   <br><br><br>
 
@@ -23,10 +23,11 @@
   </Max-MatRadio>
   <br><br><br>
 
-  <Max-MatButton text="Click me!" variant="primary" size="xl" [iconLeading]="'add'" [iconTrailing]="'add'" iconColor="primary"
+  <Max-MatButton text="Click me!" variant="primary" size="sm" [iconLeading]="'add'" [iconTrailing]="'add'"  iconColor="primary"
     (onClick)="buttonEvent($event)" [disable]="false" [isFullWidth]="false" [isRoundButton]="false" ></Max-MatButton>
   <br><br><br>
 
-  <Max-MatChips [removable]="removable" [isCount]="isCount" [fruits]="fruits" [color]="'primary'"
-    [isImage]="isImage" (onClickEmit)="chipsEvent($event)"></Max-MatChips>
+  <Max-MatChips [removable]="removable" [text]="chipText" [action]="chipAction" [count]="chipCount" size='sm' variant="secondary"
+    [image]="chipImg" (onClick)="chipsEvent($event)"></Max-MatChips>
+    <br> <br>
 </div>
