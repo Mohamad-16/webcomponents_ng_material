@@ -8,8 +8,8 @@ import { CommonModule } from '@angular/common';
  * @title Menu with icons
  */
 @Component({
-  selector: 'MatMenu',
-  templateUrl: 'MatMenu.html',
+  selector: 'Max-MatMenu',
+  templateUrl: 'Max-MatMenu.html',
   standalone: true,
   imports: [MatButtonModule, MatMenuModule, MatIconModule,CommonModule],
 })

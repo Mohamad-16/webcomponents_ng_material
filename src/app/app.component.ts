@@ -102,15 +102,15 @@ export class AppComponent {
     {
       name: 'My Account',
       routerLink: '',
-      icon: 'iconamoon:profile-fill',
+      icon: 'radio_button_unchecked',
       current: false,
-      count: '52',
+      count: '5',
       content: 'In your Google Account, you can see and manage your info, activity, security options, and privacy preferences to make Google work better for you.'
     },
     {
       name: 'Company',
       routerLink: '',
-      icon: 'mdi:company',
+      icon: 'radio_button_unchecked',
       current: false,
       count: '4',
       content: 'Personal info. To edit the info that you use on Google services, like your name and photo, sign in to your account. You can also choose what ...'
@@ -118,18 +118,18 @@ export class AppComponent {
     {
       name: 'Team Members',
       routerLink: '',
-      icon: 'fa:users',
+      icon: 'radio_button_unchecked',
       current: true,
-      count: '12',
+      count: '2',
       content: 'In your Google Account, you can see and manage your info, activity, security options, and privacy preferences to make Google work better for you.'
 
     },
     {
       name: 'Billing',
       routerLink: '',
-      icon: 'medical-icon:i-billing',
+      icon: 'radio_button_unchecked',
       current: false,
-      count: '20',
+      count: '7',
       content: 'Personal info. To edit the info that you use on Google services, like your name and photo, sign in to your account. You can also choose what ...'
 
     },
@@ -184,17 +184,13 @@ export class AppComponent {
   inputData = [
     {
       title: 'title',
-      description: 'description',
+      description: 'Label 1'
     },
     {
       title: 'name',
-      description: 'name',
+      description: 'Label 2'
     },
   ];
-  radioVariant: ThemePalette = 'accent'; //'primary' | 'accent' | 'warn'
-  radioDisabled !: boolean; //true || false
-  radioLabelPosition: any = 'before'; //after || before 
-  radioRequired !: boolean; //true || false
 
   //MatToggle
   color = 'primary' //primary ||accent||warn
@@ -361,7 +357,12 @@ export class AppComponent {
   inputHelpText = '';// It contains extra details about onInput
   appearance = 'outline';// outline | fill -it defined field outline border
   inputFloatLabel = 'always';// always | never - restrict the floating label & lable will be on top border
-  inputHint = 'HINT TEXT'
+  inputHint = 'HINT TEXT';
+  dropdownOptions =[
+    {value:'Mister',label:'Mr.'},
+    {value:'Miss',label:'Miss.'},
+    {value:'Misses',label:'Mrs.'},
+  ]
   getInputData(event: any) {
     console.log(event)
   }

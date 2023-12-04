@@ -137,7 +137,7 @@ $md-error: (
 );
 
 $my-primary: mat.define-palette($md-primary, 500);
-$my-accent: mat.define-palette($md-accent, A200, A100, A400);
+$my-accent: mat.define-palette($md-accent, 800, A200, A100, A400);
 
 // The "warn" palette is optional and defaults to red if not specified.
 $my-warn: mat.define-palette($md-error,500);

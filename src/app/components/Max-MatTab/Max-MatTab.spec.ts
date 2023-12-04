@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatTab } from './MatTab';
+import { MatTab } from './Max-MatTab';
 
 describe('MatTab', () => {
   let component: MatTab;

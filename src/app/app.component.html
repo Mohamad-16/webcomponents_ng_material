@@ -3,7 +3,7 @@
   <Max-MatInput (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel"
     [appearance]="appearance" [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder" [helpText]="inputHelpText"
     [hint]="inputHint" [leadingIcon]="'search'" [trailingIcon]="'home'" [inputErrorMessage]="'ERROR MESSAGE'"
-    [isRequired]=true>
+    [isRequired]=true  [showInlineDropdown]="true" [dropdownData]="dropdownOptions">
   </Max-MatInput>
   <br><br><br>
 
@@ -13,13 +13,13 @@
   <br><br><br>
 
   <Max-MatCheckbox (click)="getCheckBoxEvnt($event)" [inputData]="inputcheckBoxData" [checked]=false [disableRipple]=false [indeterminate]=false
-    [disabled]=false [required]=true [direction]="'column'" [alignment]="'right'" [variant]="'secondary'">
+    [disable]=false [required]=true [direction]="'row'" [alignment]="'left'" [variant]="'primary'">
   </Max-MatCheckbox>
 
   <br><br><br>
 
-  <Max-MatRadio [inputList]="inputData" [variant]="radioVariant" [varient]="'plain'" [disabled]="radioDisabled"
-    [labelPosition]="radioLabelPosition" [required]="radioRequired">
+  <Max-MatRadio [inputList]="inputData" [variant]="'primary'" [disable]="false"
+    [direction]="'row'" [required]="true">
   </Max-MatRadio>
   <br><br><br>
 
@@ -31,4 +31,12 @@
   <Max-MatChips [removable]="removable" [text]="chipText" [action]="chipAction" [count]="chipCount" size='sm'
     variant="secondary" [image]="chipImg" (onClick)="chipsEvent($event)"></Max-MatChips>
   <br> <br>
+
+  <Max-MatTab [tabList]="tabs" [tabIcon]="true" (changeTab)="getTabChage($event)" [tabVariant]="tabVariant"></Max-MatTab>
+
+  <br> <br>
+
+  <Max-MatMenu [linksData]="linksData"></Max-MatMenu>
+  <br><br>
+  <!-- <Max-MatDatePicker (onDateEmit)="getDateEvent($event)"></Max-MatDatePicker> -->
 </div>

@@ -1,8 +1,5 @@
 <button mat-button [disabled]="disable" *ngIf="text || (iconLeading || iconTrailing)" [disableRipple]="disableRipple"
-    [ngClass]="[((variant == 'link_color') || (variant == 'link_gray') || (variant == 'link_lightgray')) ? '' : sizes[size], 
-                variants[variant], isFullWidth ? '!w-full !justify-center': '',
-                isRoundButton ? '!rounded-full' : '!rounded-md',
-            variant === ('plain') ? 'hover:!bg-gray-50' : '']"
+    [ngClass]="[((variant == 'link_color') || (variant == 'link_gray') || (variant == 'link_lightgray')) ? '' : sizes[size],variants[variant], isFullWidth ? '!w-full !justify-center' : '',isRoundButton ? '!rounded-full' : '!rounded-md',variant === ('plain') ? 'hover:!bg-gray-50' : '']"
     class="dark:!bg-darkhmc-800 dark:!text-darkhmc-300 dark:hover:!text-darkhmc-100 dark:!border dark:!border-darkhmc-600 !flex !h-full !capitalize !items-center !cursor-pointer !font-medium focus:!outline-none disabled:!opacity-60 disabled:!pointer-events-none"
     (click)="handleClick($event)">
 

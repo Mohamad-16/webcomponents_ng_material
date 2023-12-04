@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatMenuComponent } from './MatMenu';
+import { MatMenuComponent } from './Max-MatMenu';
 
 describe('MatMenuComponent', () => {
   let component: MatMenuComponent;

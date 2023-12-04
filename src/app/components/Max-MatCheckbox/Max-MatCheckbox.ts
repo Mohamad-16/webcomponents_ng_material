@@ -14,7 +14,7 @@ export class MatCheckboxComponent {
   @Input() alignment!: string; //alignment : 'right | left'
   @Input() inputData: Array<any> = []; //for getting the checkbox data
   @Input() variant: string = 'primary';// primary | secondary | plain
-  @Input() disabled: boolean | undefined; // true || false;
+  @Input() disable: boolean | undefined; // true || false;
   @Input() checked: boolean = false; // true || false;
   @Input() disableRipple: boolean | undefined; // true || false;
   @Input() indeterminate: boolean = false; // true || false;

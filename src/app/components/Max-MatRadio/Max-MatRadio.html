@@ -1,9 +1,16 @@
-<mat-radio-group aria-labelledby="example-radio-group-label" class="flex flex-col my-3.5 mx-0 items-start"
-  [labelPosition]="labelPosition" [disabled]="disabled" [required]="required">
-  <mat-radio-button *ngFor="let item of inputList" [value]="item" (change)="getRadioEvent($event)" [ngClass]="[
-  varients[varient]
-  ? varients[varient]
-  : varients['primary']]">
-    {{item.description}}
-  </mat-radio-button>
+<mat-radio-group aria-labelledby="example-radio-group-label"
+  [ngClass]="direction == 'row' ? '!flex !mx-3' : '!flex !flex-col !my-4'" [required]="required">
+  <div class="mdc-form-field mdc-form-field--align-end !mt-3 !px-2" *ngFor="let item of inputList"
+    (change)="getRadioEvent($event)">
+    <div class="mdc-radio" matRipple [matRippleTrigger]="trigger">
+      <div class="mat-mdc-radio-touch-target"></div>
+      <input type="radio" class="mdc-radio__native-control !opacity-100 !w-6 !h-6 !rounded-full !ring-transparent"
+        [ngClass]="[variants[variant] ? variants[variant] : variants['primary'], disable ? '!border-slate-500 !opacity-50' :'']"
+        [name]="uniqueIdentifier" [disabled]="disable" [value]="item" #trigger>
+      <div class="mdc-radio__background !hidden"></div>
+    </div>
+    <mat-label class="!ml-3 !text-base" [ngClass]="[disable?'!opacity-50' :'!opacity-100']">
+      {{item.description}}
+    </mat-label>
+  </div>
 </mat-radio-group>

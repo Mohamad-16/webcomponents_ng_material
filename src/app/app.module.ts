@@ -9,11 +9,11 @@ import { MatBadgeComponent } from './components/MatBadge/MatBadge';
 import { MatButtonComponent } from './components/Max-MatButton/Max-MatButton';
 import { CommonModule } from '@angular/common';
 import { MatCheckboxComponent } from './components/Max-MatCheckbox/Max-MatCheckbox';
-import { MatDatePickerComponent } from './components/MatDatePicker/MatDatePicker';
+import { MatDatePickerComponent } from './components/Max-MatDatePicker/Max-MatDatePicker';
 import { MatDialogComponent } from './components/MatDialog/MatDialog';
 import { MatAccordionComponent } from './components/MatAccordion/MatAccordion';
 import { MatInputComponent } from './components/Max-MatInput/Max-MatInput';
-import { MatMenuComponent } from './components/MatMenu/MatMenu';
+import { MatMenuComponent } from './components/Max-MatMenu/Max-MatMenu';
 import { MatIconComponent } from './components/MatIcon/MatIcon';
 import { MatDropdownComponent } from './components/MatDropdown/MatDropdown';
 import { MatTextareaComponent } from './components/MatTextarea/MatTextarea';
@@ -23,7 +23,7 @@ import { MatToggleComponent } from './components/MatToggle/MatToggle';
 import { MatRadioComponent } from './components/Max-MatRadio/Max-MatRadio';
 import { MatLoaderComponent } from './components/MatLoader/MatLoader';
 import { MatProgressbarComponent } from './components/MatProgressbar/MatProgressbar';
-import { MatTab } from './components/MatTab/MatTab';
+import { MatTab } from './components/Max-MatTab/Max-MatTab';
 import { MatStepper } from './components/MatStepper/MatStepper';
 import { MatTable } from './components/MatTable/MatTable';
 import { MatSideNav } from './components/MatSideNav/MatSideNav';
@@ -46,7 +46,11 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatRadioModule } from '@angular/material/radio';
-
+import { MatRippleModule } from '@angular/material/core';
+import { MatSelectModule } from '@angular/material/select';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatListModule } from '@angular/material/list';
+import { MatDividerModule } from '@angular/material/divider';
 @NgModule({
   declarations: [
     AppComponent,
@@ -61,12 +65,17 @@ import { MatRadioModule } from '@angular/material/radio';
     MatButtonModule,
     AppRoutingModule,
     BrowserAnimationsModule,
+    MatRippleModule,
     MatChipsModule,
     MatIconModule,
     MatFormFieldModule,
     MatRadioModule,
     MatDirection,
-    
+    MatSelectModule,
+    MatBadgeModule,
+    MatListModule,
+    MatDividerModule,
+
     MatAutocompleteComponent,
     MatBadgeComponent,
     MatButtonComponent,

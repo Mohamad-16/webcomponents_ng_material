@@ -1,0 +1,11 @@
+<mat-form-field class="container">
+  <mat-label>{{labelText}}</mat-label>
+  <mat-date-range-input [formGroup]="datePicker" [rangePicker]="rangePicker" [comparisonStart]="datePicker.value.start"
+    [comparisonEnd]="datePicker.value.end">
+    <input matStartDate placeholder="Start date" formControlName="start">
+    <input matEndDate placeholder="End date" formControlName="end">
+  </mat-date-range-input>
+  <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+  <mat-datepicker-toggle matIconSuffix [for]="rangePicker"></mat-datepicker-toggle>
+  <mat-date-range-picker #rangePicker></mat-date-range-picker>
+</mat-form-field>

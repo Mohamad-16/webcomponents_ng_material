@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatDatePickerComponent } from './MatDatePicker';
+import { MatDatePickerComponent } from './Max-MatDatePicker';
 
 describe('MatDatePickerComponent', () => {
   let component: MatDatePickerComponent;
