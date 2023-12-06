@@ -1,11 +1,16 @@
-<mat-form-field class="container">
-  <mat-label>{{labelText}}</mat-label>
-  <mat-date-range-input [formGroup]="datePicker" [rangePicker]="rangePicker" [comparisonStart]="datePicker.value.start"
-    [comparisonEnd]="datePicker.value.end">
-    <input matStartDate placeholder="Start date" formControlName="start">
-    <input matEndDate placeholder="End date" formControlName="end">
-  </mat-date-range-input>
-  <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
-  <mat-datepicker-toggle matIconSuffix [for]="rangePicker"></mat-datepicker-toggle>
-  <mat-date-range-picker #rangePicker></mat-date-range-picker>
-</mat-form-field>
+<div [formGroup]="myForm">
+  <mat-form-field appearance="outline" floatLabel="always" class="!w-full">
+    <mat-label>Date</mat-label>
+    <div class="!flex !items-center">
+      <input matInput class="!ring-transparent !appearance-none !pr-4 !pt-2" [matDatepicker]="dp"
+        placeholder="Select Date" formControlName="theDate" />
+      <mat-icon matIconSuffix (click)="clearInput()"
+        class="!p-0 !text-sm !flex !items-center !justify-center !w-8 md:!w-6 !bg-gray-400 !border-[0.2px] !border-transparent !rounded-full">
+        close
+      </mat-icon>
+      <mat-datepicker-toggle matIconSuffix [for]="dp"></mat-datepicker-toggle>
+      <mat-datepicker #dp></mat-datepicker>
+    </div>
+    <mat-hint class="!text-xs !relative !text-gray-500 !p-0 !z-50 !left-[-16px]">DD MMM YYYY</mat-hint>
+  </mat-form-field>
+</div>

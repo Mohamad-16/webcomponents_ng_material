@@ -18,13 +18,12 @@ $md-primary: (
   A200: #ffffff,
   A400: #ffd2e0,
   A700: #ffb8cf,
-  contrast: (
-    50: #000000,
+  contrast: (50: #000000,
     100: #000000,
     200: #000000,
     300: #000000,
     400: #000000,
-    500: #000000,  
+    500: #000000,
     600: #000000,
     700: #ffffff,
     800: #ffffff,
@@ -51,8 +50,7 @@ $md-accent: (
   A200: #edf4ff,
   A400: #bad4ff,
   A700: #a1c4ff,
-  contrast: (
-    50: #000000,
+  contrast: (50: #000000,
     100: #000000,
     200: #000000,
     300: #000000,
@@ -85,8 +83,7 @@ $md-warn: (
   A200: #ffe3d4,
   A400: #ffc3a1,
   A700: #ffb287,
-  contrast: (
-    50: #000000,
+  contrast: (50: #000000,
     100: #000000,
     200: #000000,
     300: #000000,
@@ -118,8 +115,7 @@ $md-error: (
   A200: #ffa4a4,
   A400: #ff7171,
   A700: #ff5858,
-  contrast: (
-    50: #000000,
+  contrast: (50: #000000,
     100: #000000,
     200: #000000,
     300: #ffffff,
@@ -140,17 +136,13 @@ $my-primary: mat.define-palette($md-primary, 500);
 $my-accent: mat.define-palette($md-accent, 800, A200, A100, A400);
 
 // The "warn" palette is optional and defaults to red if not specified.
-$my-warn: mat.define-palette($md-error,500);
+$my-warn: mat.define-palette($md-error, 500);
 
-$my-theme: mat.define-light-theme(
-  (
-    color: (
-      primary: $my-primary,
-      accent: $my-accent,
-      warn: $my-warn,
-    ),
-  )
-);
+$my-theme: mat.define-light-theme((color: (primary: $my-primary,
+        accent: $my-accent,
+        warn: $my-warn,
+      ),
+    ));
 
 @include mat.all-component-themes($my-theme);
 // @include mat.core-theme($my-theme);
@@ -160,8 +152,6 @@ $my-theme: mat.define-light-theme(
 
 /* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
 
 // $selectedTheme: 'purple-green'; // Default theme
@@ -169,15 +159,15 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 // @mixin purple-green-theme {
 //     @import '/~@angular/material/prebuilt-themes/purple-green.css';
 //   }
-  
+
 //   @mixin indigo-pink-theme {
 //     @import '~@angular/material/prebuilt-themes/indigo-pink.css';
 //   }
-  
+
 //   @mixin deeppurple-amber-theme {
 //     @import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
 //   }
-  
+
 //     @if $selectedTheme == 'purple-green' {
 //       @include purple-green-theme;
 //     } @else if $selectedTheme == 'indigo-pink' {
@@ -185,6 +175,16 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 //     } @else if $selectedTheme == 'deeppurple-grey' {
 //       @include deeppurple-amber-theme;
 //     }
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
