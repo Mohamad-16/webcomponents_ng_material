@@ -1,46 +1,46 @@
 <div style="padding: 1em;">
 
-  <MaxMatInput (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel"
+  <MaxInputBox (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel"
     [appearance]="appearance" [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder"
-    [hint]="inputHint" [leadingIcon]="'search'" [trailingIcon]="'home'" [inputErrorMessage]="'ERROR MESSAGE'"
-    [isRequired]="true" [showInlineDropdown]="true" [showPlaceholder]="true" [dropdownData]="dropdownOptions">
-  </MaxMatInput>
+    [hint]="inputHint" [leadingIcon]="'add'" [trailingIcon]="'local_post_office'" [inputErrorMessage]="'ERROR MESSAGE'"
+    [isRequired]="true" [closeIcon]="'close'" [showPlaceholder]="true">
+  </MaxInputBox>
   <br><br><br>
 
-  <Max-MatButtonToggle variant="plain" size="xs" iconSize="lg" iconColor="plain" [buttonGroupData]="buttonGroup"
+  <MaxGroupButton variant="plain" size="xs" iconSize="lg" iconColor="plain" [buttonGroupData]="buttonGroup"
     [disableRipple]=false type="only" (onClick)="onButtonClick($event)">
-  </Max-MatButtonToggle>
+  </MaxGroupButton>
   <br><br><br>
 
-  <Max-MatCheckbox (click)="getCheckBoxEvnt($event)" [inputData]="inputcheckBoxData" [checked]=false
+  <MaxCheckbox (click)="getCheckBoxEvnt($event)" [inputData]="inputcheckBoxData" [checked]=false
     [disableRipple]=false [indeterminate]=false [disable]=false [required]=true [direction]="'row'" [alignment]="'left'"
     [variant]="'primary'">
-  </Max-MatCheckbox>
+  </MaxCheckbox>
 
   <br><br><br>
 
-  <Max-MatRadio [inputList]="inputData" [variant]="'primary'" [disable]="false" [direction]="'row'" [required]="true">
-  </Max-MatRadio>
+  <MaxRadio [inputList]="inputData" [variant]="'primary'" [disable]="false" [direction]="'row'" [required]="true">
+  </MaxRadio>
   <br><br><br>
 
-  <Max-MatButton text="Click me!" variant="primary" size="sm" [iconLeading]="'add'" [iconTrailing]="'add'"
+  <MaxButton text="Click me!" variant="primary" size="sm" [iconLeading]="'add'" [iconTrailing]="'add'"
     iconColor="primary" (onClick)="buttonEvent($event)" [disable]="false" [isFullWidth]="false"
-    [isRoundButton]="false"></Max-MatButton>
+    [isRoundButton]="false"></MaxButton>
   <br><br><br>
 
-  <Max-MatChips [removable]="removable" [text]="chipText" [action]="chipAction" [count]="chipCount" size='sm'
-    variant="secondary" [image]="chipImg" (onClick)="chipsEvent($event)"></Max-MatChips>
+  <MaxBadge [removable]="removable" [text]="chipText" [action]="chipAction" [count]="chipCount" size='sm'
+    variant="secondary" [image]="chipImg" (onClick)="chipsEvent($event)"></MaxBadge>
   <br> <br>
 
-  <Max-MatTab [tabList]="tabs" [tabIcon]="true" (changeTab)="getTabChage($event)"
-    [tabVariant]="tabVariant"></Max-MatTab>
+  <MaxTab [tabList]="tabs" [tabIcon]="true" (changeTab)="getTabChage($event)"
+    [tabVariant]="tabVariant"></MaxTab>
 
   <br> <br>
 
-  <Max-MatMenu [linksData]="linksData" text="Label" menuType="Export type" [menuIconLead]="'settings'"
-    [menuIconTrail]="'keyboard_arrow_right'"></Max-MatMenu>
+  <MaxMenu [linksData]="linksData" text="Label" menuType="Export type" [menuIconLead]="'settings'"
+    [menuIconTrail]="'keyboard_arrow_right'" [disabled]="false"></MaxMenu>
   <br><br>
 
-  <Max-MatDatePicker (onDateEmit)="getDateEvent($event)"></Max-MatDatePicker>
+  <MaxDatePicker (onDateEmit)="getDateEvent($event)"></MaxDatePicker>
   <br><br>
 </div>

@@ -216,7 +216,7 @@ export class AppComponent {
   name = 'Togle Name';
   toggleRequired = true;
 
-  //MatChips
+  //MaxBadge
   removable = true;// to remove the chips, true | false
   chipImg = 'https://material.angular.io/assets/img/examples/shiba1.jpg';//defines the chip image
   chipText = 'Banana'
@@ -353,7 +353,7 @@ export class AppComponent {
   getCheckBoxEvnt(event: any) {
     console.log(event);
   }
-  //MatDatePicker
+  //MaxDatePicker
   getDateEvent(event: any) {
     console.log(event)
   }
@@ -362,23 +362,18 @@ export class AppComponent {
     console.log(event);
   }
 
-  //MatInput
+  //MaxInputBox
   inputType = 'text';// text |  number | email | password -its defines input type
   inputLabel = 'LABEL';// It contains a lable text
   inputPlaceHolder = 'PLACEHOLDER';// It contains a placeholder text
   appearance = 'outline';// outline | fill -it defined field outline border
   inputFloatLabel = 'always';// always | never - restrict the floating label & lable will be on top border
   inputHint = 'HINT TEXT';
-  dropdownOptions =[
-    {value:'Mister',label:'Mr.'},
-    {value:'Miss',label:'Miss.'},
-    {value:'Misses',label:'Mrs.'},
-  ]
   getInputData(event: any) {
     console.log(event)
   }
 
-  //MatInput
+  //MaxInputBox
   getInputAddonSuffixData(event: any) {
     console.log(event)
 
@@ -398,7 +393,7 @@ export class AppComponent {
     console.log(event)
   }
 
-  //MatTab
+  //MaxTab
   getTabChage(event: Event) {
     console.log('event', event);
   }

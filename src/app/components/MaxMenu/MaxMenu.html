@@ -1,0 +1,17 @@
+<button mat-button [matMenuTriggerFor]="menu" [disabled]="disabled" [color]="'primary'" aria-label="Example icon-button with a menu"
+    class="!flex !items-center !justify-center !w-[150px]" (click)="handleMenuClick($event)">
+    <div class="!flex !items-center p-3 rounded-md">
+        <mat-icon *ngIf="menuIconLead && menuIconLead !== ''" class="!px-1 !w-max">{{menuIconLead}}</mat-icon>
+        <span *ngIf="text && text !== ''" class="!mx-1">{{text}}</span>
+        <mat-icon *ngIf="menuIconTrail && menuIconTrail !== ''" class="!pl-6 !w-max">{{menuIconTrail}}</mat-icon>
+    </div>
+</button>
+
+<mat-menu #menu="matMenu" class="!relative !top-6 !left-52 !p-1 !w-[200px]">
+    <span class="!ml-[16px]">{{menuType}}</span>
+    <button mat-menu-item *ngFor="let item of linksData" class="!flex !items-center !justify-between !flex-row-reverse"
+        (click)="handleMenuItemClick(item)">
+        <span>{{item.label}}</span>
+        <mat-icon class="!mr-[2px]">{{item.icon}}</mat-icon>
+    </button>
+</mat-menu>

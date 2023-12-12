@@ -6,24 +6,24 @@ import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatAutocompleteComponent } from './components/MatAutocomplete/MatAutocomplete';
 import { MatBadgeComponent } from './components/MatBadge/MatBadge';
-import { MatButtonComponent } from './components/Max-MatButton/Max-MatButton';
+import { MaxButton } from './components/MaxButton/MaxButton';
 import { CommonModule } from '@angular/common';
-import { MatCheckboxComponent } from './components/Max-MatCheckbox/Max-MatCheckbox';
-import { MatDatePickerComponent } from './components/Max-MatDatePicker/Max-MatDatePicker';
+import { MaxCheckbox } from './components/MaxCheckbox/MaxCheckbox';
+import { MaxDatePicker } from './components/MaxDatePicker/MaxDatePicker';
 import { MatDialogComponent } from './components/MatDialog/MatDialog';
 import { MatAccordionComponent } from './components/MatAccordion/MatAccordion';
 
-import { MatMenuComponent } from './components/Max-MatMenu/Max-MatMenu';
+import { MaxMenu } from './components/MaxMenu/MaxMenu';
 import { MatIconComponent } from './components/MatIcon/MatIcon';
 import { MatDropdownComponent } from './components/MatDropdown/MatDropdown';
 import { MatTextareaComponent } from './components/MatTextarea/MatTextarea';
 import { MatInputAddonSuffixComponent } from './components/MatInputAddonSuffix/MatInputAddonSuffix';
 import { MatInputAddonPrefixComponent } from './components/MatInputAddonPrefix/MatInputAddonPrefix';
 import { MatToggleComponent } from './components/MatToggle/MatToggle';
-import { MatRadioComponent } from './components/Max-MatRadio/Max-MatRadio';
+import { MaxRadio } from './components/MaxRadio/MaxRadio';
 import { MatLoaderComponent } from './components/MatLoader/MatLoader';
 import { MatProgressbarComponent } from './components/MatProgressbar/MatProgressbar';
-import { MatTab } from './components/Max-MatTab/Max-MatTab';
+import { MaxTab } from './components/MaxTab/MaxTab';
 import { MatStepper } from './components/MatStepper/MatStepper';
 import { MatTable } from './components/MatTable/MatTable';
 import { MatSideNav } from './components/MatSideNav/MatSideNav';
@@ -40,8 +40,8 @@ import { MatDirection } from './components/MatDirection/MatDirection';
 import { MatBottomSheetComponent } from './components/MatBottomSheet/MatBottomSheet';
 import { MatCardComponent } from './components/MatCard/MatCard';
 import { FormsModule } from '@angular/forms';
-import { MaxMatButtonToggleComponent } from './components/Max-MatButtonToggle/Max-MatButtonToggle';
-import { MaxMatChipsComponent } from './components/Max-MatChips/Max-MatChips';
+import { MaxGroupButton } from './components/MaxGroupButton/MaxGroupButton';
+import { MaxBadge } from './components/MaxBadge/MaxBadge';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -52,9 +52,11 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { MatListModule } from '@angular/material/list';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatMenuModule } from '@angular/material/menu';
-import { MaxMatTimePickerComponent } from './components/Max-MatTimePicker/Max-MatTimePicker';
 import { MatTabsModule } from '@angular/material/tabs';
-import { MaxMatInput } from './components/MaxMatInput/MaxMatInput';
+import { MaxInputBox } from './components/MaxInputBox/MaxInputBox';
+import { MaxTimePicker } from './components/MaxTimePicker/MaxTimePicker';
+import { MatInputModule } from '@angular/material/input';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 @NgModule({
   declarations: [
     AppComponent,
@@ -81,27 +83,29 @@ import { MaxMatInput } from './components/MaxMatInput/MaxMatInput';
     MatDividerModule,
     MatMenuModule,
     MatTabsModule,
+    MatInputModule,
+    MatDatepickerModule,
 
     MatAutocompleteComponent,
     MatBadgeComponent,
-    MatButtonComponent,
+    MaxGroupButton,
     MatCardComponent,
-    MatCheckboxComponent,
-    MatDatePickerComponent,
+    MaxCheckbox,
+    MaxDatePicker,
     MatDialogComponent,
     MatAccordionComponent,
-    MaxMatInput,
+    MaxInputBox,
     MatBottomSheetComponent,
     MatInputAddonSuffixComponent,
     MatInputAddonPrefixComponent,
-    MatMenuComponent,
+    MaxMenu,
     MatIconComponent,
     MatDropdownComponent,
     MatTextareaComponent,
     MatToggleComponent,
-    MatRadioComponent,
+    MaxRadio,
     MatLoaderComponent,
-    MatTab,
+    MaxTab,
     MatProgressbarComponent,
     MatStepper,
     MatTable,
@@ -109,9 +113,9 @@ import { MaxMatInput } from './components/MaxMatInput/MaxMatInput';
     MatPagination,
     MatToolBar,
     MatNavMenuLeft,
-    MaxMatButtonToggleComponent,
-    MaxMatChipsComponent,
-    MaxMatTimePickerComponent
+    MaxButton,
+    MaxBadge,
+    MaxTimePicker
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [],
