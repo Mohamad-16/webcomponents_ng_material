@@ -78,26 +78,38 @@ export class AppComponent {
   linksData: Array<any> = [
     {
       href: "/account-settings",
-      label: "Redial",
-      icon: "dialpad",
+      label: "PDF",
+      icon: "keyboard_arrow_right",
       content: "K - > T",
     },
     {
       href: "/support",
-      label: "Check voice mail",
-      icon: "voicemail",
+      label: "CVR",
+      icon: "keyboard_arrow_right",
       content: "K - > A",
     },
     {
       href: "/license",
-      label: "notifications",
-      icon: "notifications_off",
+      label: "PNG",
+      icon: "keyboard_arrow_right",
       content: "K - > B",
-    }
+    },
+    {
+      href: "/license",
+      label: "Template",
+      icon: "keyboard_arrow_right",
+      content: "K - > B",
+    },
+    {
+      href: "/license",
+      label: "Format",
+      icon: "keyboard_arrow_right",
+      content: "K - > B",
+    },
 
   ];
   //MatTabs
-  tabVariant = 'accent'  //primary ||accent||warn
+  tabVariant = 'primary'  //primary ||accent||warn
   tabs = [
     {
       name: 'My Account',
@@ -178,7 +190,7 @@ export class AppComponent {
   badgeposition = "above after" //above|| below || before ||after.
   buttonText = "Badge"
   badgeData = "3"
-  badgeColor = "accent" //'primary'- Represents the primary color||'accent': Represents the accent color || 'warn': Represents the warn color||'basic': Represents a basic color, which is usually the default color||'primary-contrast': Represents the contrast color for the primary color ||'accent-contrast': Represents the contrast color for the accent color ||'warn-contrast': Represents the contrast color for the warn color.
+  badgeColor = "primary" //'primary'- Represents the primary color||'accent': Represents the accent color || 'warn': Represents the warn color||'basic': Represents a basic color, which is usually the default color||'primary-contrast': Represents the contrast color for the primary color ||'accent-contrast': Represents the contrast color for the accent color ||'warn-contrast': Represents the contrast color for the warn color.
   //MatRadio
   direction = 'row' //row || column
   inputData = [
@@ -351,10 +363,9 @@ export class AppComponent {
   }
 
   //MatInput
-  inputType = 'email';// text |  number | email | password -its defines input type
+  inputType = 'text';// text |  number | email | password -its defines input type
   inputLabel = 'LABEL';// It contains a lable text
   inputPlaceHolder = 'PLACEHOLDER';// It contains a placeholder text
-  inputHelpText = '';// It contains extra details about onInput
   appearance = 'outline';// outline | fill -it defined field outline border
   inputFloatLabel = 'always';// always | never - restrict the floating label & lable will be on top border
   inputHint = 'HINT TEXT';

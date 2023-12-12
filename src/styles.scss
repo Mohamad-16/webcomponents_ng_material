@@ -4,20 +4,20 @@
 @include mat.core();
 
 $md-primary: (
-  50: #ffe9f3,
-  100: #ffc9e1,
-  200: #ffa5ce,
-  300: #ff81ba,
-  400: #ff66ab,
-  500: #ff4b9c,
-  600: #ff4494,
-  700: #ff3b8a,
-  800: #ff3380,
-  900: #ff236e,
+  50: #819dc3,
+  100: #698bb7,
+  200: #5278aa,
+  300: #3a659e,
+  400: #215391,
+  500: #004084,
+  600: #003672,
+  700: #002d60,
+  800: #00244f,
+  900: #001b3f,
   A100: #ffffff,
   A200: #ffffff,
-  A400: #ffd2e0,
-  A700: #ffb8cf,
+  A400: #e5ebf3,
+  A700: #cbd7e7,
   contrast: (50: #000000,
     100: #000000,
     200: #000000,
@@ -188,3 +188,9 @@ body {
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+*,
+::before,
+::after {
+  border-style: none;
+}

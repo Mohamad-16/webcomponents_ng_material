@@ -1,9 +1,9 @@
 <div style="padding: 1em;">
 
   <Max-MatInput (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel"
-    [appearance]="appearance" [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder" [helpText]="inputHelpText"
+    [appearance]="appearance" [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder"
     [hint]="inputHint" [leadingIcon]="'search'" [trailingIcon]="'home'" [inputErrorMessage]="'ERROR MESSAGE'"
-    [isRequired]=true  [showInlineDropdown]="true" [dropdownData]="dropdownOptions">
+    [isRequired]=true [showInlineDropdown]="true" [showPlaceholder]="true" [dropdownData]="dropdownOptions">
   </Max-MatInput>
   <br><br><br>
 
@@ -12,14 +12,14 @@
   </Max-MatButtonToggle>
   <br><br><br>
 
-  <Max-MatCheckbox (click)="getCheckBoxEvnt($event)" [inputData]="inputcheckBoxData" [checked]=false [disableRipple]=false [indeterminate]=false
-    [disable]=false [required]=true [direction]="'row'" [alignment]="'left'" [variant]="'primary'">
+  <Max-MatCheckbox (click)="getCheckBoxEvnt($event)" [inputData]="inputcheckBoxData" [checked]=false
+    [disableRipple]=false [indeterminate]=false [disable]=false [required]=true [direction]="'row'" [alignment]="'left'"
+    [variant]="'primary'">
   </Max-MatCheckbox>
 
   <br><br><br>
 
-  <Max-MatRadio [inputList]="inputData" [variant]="'primary'" [disable]="false"
-    [direction]="'row'" [required]="true">
+  <Max-MatRadio [inputList]="inputData" [variant]="'primary'" [disable]="false" [direction]="'row'" [required]="true">
   </Max-MatRadio>
   <br><br><br>
 
@@ -32,11 +32,15 @@
     variant="secondary" [image]="chipImg" (onClick)="chipsEvent($event)"></Max-MatChips>
   <br> <br>
 
-  <Max-MatTab [tabList]="tabs" [tabIcon]="true" (changeTab)="getTabChage($event)" [tabVariant]="tabVariant"></Max-MatTab>
+  <Max-MatTab [tabList]="tabs" [tabIcon]="true" (changeTab)="getTabChage($event)"
+    [tabVariant]="tabVariant"></Max-MatTab>
 
   <br> <br>
 
-  <Max-MatMenu [linksData]="linksData"></Max-MatMenu>
+  <Max-MatMenu [linksData]="linksData" text="Label" menuType="Export type" [menuIconLead]="'settings'"
+    [menuIconTrail]="'keyboard_arrow_right'"></Max-MatMenu>
   <br><br>
+
   <Max-MatDatePicker (onDateEmit)="getDateEvent($event)"></Max-MatDatePicker>
+  <br><br>
 </div>

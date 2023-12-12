@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -22,6 +22,7 @@ import * as _moment from 'moment';
 import { default as _rollupMoment } from 'moment';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
+import { CommonModule } from '@angular/common';
 
 const moment = _rollupMoment || _moment;
 
@@ -42,8 +43,8 @@ export const MY_FORMATS = {
 /** @title Date range picker comparison ranges */
 @Component({
   selector: 'Max-MatDatePicker',
-  templateUrl: 'Max-MatDatePicker.html',
-  styleUrls: ['Max-MatDatepicker.css'],
+  templateUrl: './Max-MatDatePicker.html',
+  styleUrls: ['./Max-MatDatepicker.css'],
   providers: [
     // `MomentDateAdapter` can be automatically provided by importing `MomentDateModule` in your
     // application's root module. We provide it at the component level here, due to limitations of
@@ -63,10 +64,12 @@ export const MY_FORMATS = {
     MatNativeDateModule,
     FormsModule,
     ReactiveFormsModule,
-    MatIconModule
+    MatIconModule,
+    CommonModule
   ],
 })
 export class MatDatePickerComponent implements OnInit {
+  @Input() datepickerErrorMessage: string | undefined;
   @Output() selectedDateEmitter: EventEmitter<any> = new EventEmitter<any>();
 
   ngOnInit(): void {

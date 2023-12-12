@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, ViewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { CommonModule, NgIf } from '@angular/common';
@@ -34,8 +34,9 @@ export class MatInputComponent {
   @Input() trailingIcon: string | undefined; // Added input for trailing icon
   @Input() hint: string | undefined; // defines hint text
   @Input() inputErrorMessage: string | undefined;
+  @Input() showPlaceholder!: boolean;
   @Output() onClickEmit: EventEmitter<any> = new EventEmitter();
-  selection  = 'Foo';
+  inputName: string = 'inputFieldName';
   /**
    * Determines whether value change on
    * @param newValue
@@ -46,11 +47,16 @@ export class MatInputComponent {
   }
 
   /**
-   * Toggles dropdown
+   * Determines whether input click on
+   * @param event 
    */
-  toggleDropdown() {
-    this.showInlineDropdown = !this.showInlineDropdown;
+  onInputClick(event: Event) {
+    if (this.showInlineDropdown) {
+      event.stopPropagation();
+    }
+    this.showPlaceholder = false;
   }
+
 
   // Additional method to handle click on an inline dropdown option
   onSelectOption(option: any) {
@@ -62,13 +68,19 @@ export class MatInputComponent {
    * Determines whether click outside on
    */
   onClickOutside() {
+    this.showPlaceholder = true;
     this.showInlineDropdown = false;
   }
 
   /**
    * Clears search
    */
-  clearSearch() {
+  clearSearch(event: any) {
+    if (this.showInlineDropdown) {
+      event.stopPropagation();
+    }
     this.value = '';
+    this.showPlaceholder = true;
   }
+
 }

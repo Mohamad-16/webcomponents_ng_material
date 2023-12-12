@@ -1,7 +1,7 @@
-import {Component, Input} from '@angular/core';
-import {MatIconModule} from '@angular/material/icon';
-import {MatMenuModule} from '@angular/material/menu';
-import {MatButtonModule} from '@angular/material/button';
+import { Component, Input, ViewChild } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
 
 /**
@@ -9,28 +9,29 @@ import { CommonModule } from '@angular/common';
  */
 @Component({
   selector: 'Max-MatMenu',
-  templateUrl: 'Max-MatMenu.html',
+  templateUrl: './Max-MatMenu.html',
+  styleUrls:['./Max-MatMenu.css'],
   standalone: true,
-  imports: [MatButtonModule, MatMenuModule, MatIconModule,CommonModule],
+  imports: [MatButtonModule, MatMenuModule, MatIconModule, CommonModule],
 })
 export class MatMenuComponent {
 
   isOpen: boolean = false;
-  // @Input() sourceImageAvatar:any={}
-  // @Input() menuPosition: string = '' // It contains menu position
-  // @Input() menuSizes: string = '' // It contains menu sizes
-  // @Input() menuIconSizes: string = '' // It contains menu iconSizes
-  // @Input() menucontainerWidthData: string = '' // It contains menuContainerWidthData
-  // @Input() menuVariants: string = '' //It contains menu variants
-  // @Input() menuIconColor: string = '' // It conatins menu IconColor
+  @Input() text: string = 'More Menu';
+  @Input() menuIconLead: string = 'menu';
+  @Input() menuIconTrail: string = '';
+  @Input() menuType: string = 'Menu list';
+  @Input() linksData: Array<any> = [];
+  @Input() profile: any = {};
 
-  @Input() linksData: Array<any> = [  ];
-  @Input() profile: any = {}
+  constructor() { }
 
-
-  openMenu() {
-    this.isOpen = !this.isOpen;
-    console.log('this.isOpen', this.isOpen);   
+  handleMenuClick(event: Event): void {
+    console.log('Menu clicked', event);
+    event.stopPropagation(); // Prevent the click event from propagating to the button
   }
 
+  handleMenuItemClick(item: any) {
+    console.log('Clicked on menu item:', item);
+  }
 }

@@ -10,8 +10,8 @@ import { CommonModule } from '@angular/common';
  */
 @Component({
   selector: 'Max-MatButton',
-  templateUrl: 'Max-MatButton.html',
-  styleUrls: ['Max-MatButton.css'],
+  templateUrl: './Max-MatButton.html',
+  styleUrls: ['./Max-MatButton.css'],
   standalone: true,
   imports: [CommonModule, MatButtonModule, MatDividerModule, MatIconModule],
 })

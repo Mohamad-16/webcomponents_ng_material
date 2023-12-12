@@ -1,17 +1,15 @@
 <mat-button-toggle-group *ngIf="buttonGroupData.length != 0" aria-label="Font Style">
     <mat-button-toggle [disableRipple]="disableRipple" *ngFor="let item of buttonGroupData ; let i = index"
-        [value]="item.value" [disabled]="item.disabled" [ngClass]="[sizes[size],variants[variant],variant === 'plain'
-        ? 'hover:!bg-gray-50'
-        : 'hover:!text-white',
+        [value]="item.value" [disabled]="item.disabled" [ngClass]="[sizes[size],variants[variant],
         i === 0 ? '!rounded-l-md rtl:!rounded-l-[0] rtl:!rounded-r-md' : '',
         i === buttonGroupData.length - 1 ? 'rtl:!rounded-l-md rtl:!rounded-r-[0] !rounded-r-md' : '',
         (i === selectedIndex) ? '!bg-hmc-900' : variants[variant], type ? '!px-0 !pt-0' : '']"
         class="!relative !flex !items-center !border !font-medium focus:!z-10 focus:!outline-none focus:!ring-1"
         (click)="onButtonClick(i, item)">
         <ng-container *ngIf="item.icon && type != 'false'">
-            <mat-icon [ngClass]="[iconSize ? iconSizes[iconSize]:iconSizes['sm'],iconColor === 'plain' ? '!text-gray-600':iconBg[iconColor],
+            <mat-icon [ngClass]="[iconSize ? iconSizes[iconSize] : iconSizes['sm'],iconColor === 'plain' ? '!text-gray-600' : iconBg[iconColor],
                 (i === selectedIndex) ? '!text-white' : '',
-                iconColor ? iconBg[iconColor]:iconBg['primary']]">
+                iconColor ? iconBg[iconColor] : iconBg['primary']]">
                 {{item.icon}}</mat-icon>
         </ng-container>
         <ng-container *ngIf="item.text && type != 'only'">

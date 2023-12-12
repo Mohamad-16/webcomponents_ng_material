@@ -1,21 +1,17 @@
-<div class="block sm:hidden">
-  
-</div>
-<mat-tab-group [color]="tabVariant" (selectedTabChange)="tabChanges($event)">
-  <ng-container>
-    <mat-tab *ngFor="let tab of tabList">
-      <ng-template *ngIf="tabIcon" mat-tab-label>
-        <mat-icon class="!w-8 !mr-1">{{tab.icon}}</mat-icon>
-        <span>
-          {{tab.name}}
-        </span>
-        <span class="!ml-5">
-          <span matBadge={{tab.count}} matBadgeColor="accent" matBadgeOverlap="true"></span>
-        </span>
-      </ng-template>
-      <ng-container *ngIf="tab.content">
-        {{tab.content}}
-      </ng-container>
-    </mat-tab>
-  </ng-container>
+<mat-tab-group [color]="tabVariant" [ngClass]="{'!flex !flex-row': tabDirection}"
+  (selectedTabChange)="tabChanges($event)">
+  <mat-tab *ngFor="let tab of tabList"> 
+    <ng-template *ngIf="tabIcon" mat-tab-label>
+      <mat-icon class="!w-8 !mr-1">{{tab.icon}}</mat-icon>
+      <span>
+        {{tab.name}}
+      </span>
+      <span class="!ml-5">
+        <span matBadge={{tab.count}} matBadgeColor="accent" matBadgeOverlap="true"></span>
+      </span>
+    </ng-template>
+    <ng-container *ngIf="tab.content">
+      {{tab.content}}
+    </ng-container>
+  </mat-tab>
 </mat-tab-group>

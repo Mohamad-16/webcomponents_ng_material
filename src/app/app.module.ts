@@ -51,6 +51,9 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatListModule } from '@angular/material/list';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatMenuModule } from '@angular/material/menu';
+import { MaxMatTimePickerComponent } from './components/Max-MatTimePicker/Max-MatTimePicker';
+import { MatTabsModule } from '@angular/material/tabs';
 @NgModule({
   declarations: [
     AppComponent,
@@ -75,6 +78,8 @@ import { MatDividerModule } from '@angular/material/divider';
     MatBadgeModule,
     MatListModule,
     MatDividerModule,
+    MatMenuModule,
+    MatTabsModule,
 
     MatAutocompleteComponent,
     MatBadgeComponent,
@@ -105,6 +110,7 @@ import { MatDividerModule } from '@angular/material/divider';
     MatNavMenuLeft,
     MaxMatButtonToggleComponent,
     MaxMatChipsComponent,
+    MaxMatTimePickerComponent
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [],

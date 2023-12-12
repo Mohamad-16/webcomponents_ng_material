@@ -7,7 +7,7 @@
       '!pl-2': direction === 'row','!mb-2': directionsType[direction] !== 'row'}">
         <div class="!flex !items-center">
           <mat-checkbox class="!rounded !border-gray-800 !text-hmc-600 focus:!ring-hmc-600"
-            [ngClass]="[variants[variant] ? variants[variant] : variants['primary']]" [color]="variant"
+            [ngClass]="[variants[variant] ? variants[variant] : variants['primary']]"
             (click)="checkBoxEvent($event)" [disabled]="disable" [checked]="item.checked || checked"
             [disableRipple]="disableRipple" [indeterminate]="item.indeterminate || indeterminate" [required]="required">
           </mat-checkbox>

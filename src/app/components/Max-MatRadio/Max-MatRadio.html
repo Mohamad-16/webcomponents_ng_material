@@ -4,7 +4,7 @@
     (change)="getRadioEvent($event)">
     <div class="mdc-radio" matRipple [matRippleTrigger]="trigger">
       <div class="mat-mdc-radio-touch-target"></div>
-      <input type="radio" class="mdc-radio__native-control !opacity-100 !w-6 !h-6 !rounded-full !ring-transparent"
+      <input type="radio" class="mdc-radio__native-control !cursor-pointer !opacity-100 !w-6 !h-6 !rounded-full !ring-transparent"
         [ngClass]="[variants[variant] ? variants[variant] : variants['primary'], disable ? '!border-slate-500 !opacity-50' :'']"
         [name]="uniqueIdentifier" [disabled]="disable" [value]="item" #trigger>
       <div class="mdc-radio__background !hidden"></div>

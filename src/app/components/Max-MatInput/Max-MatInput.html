@@ -1,45 +1,4 @@
-<!-- <mat-form-field class="!w-full" [appearance]="appearance" [floatLabel]="floatLabel">
-    <mat-label class="!text-lg !text-black">{{label}}</mat-label>
-    <div class="flex">
-        <div class="!flex !items-center !p-0 !w-full">
-            <ng-container *ngIf="leadingIcon">
-                <mat-icon matPrefix aria-hidden=false aria-label="Leading icon">
-                    {{leadingIcon}}
-                </mat-icon>
-            </ng-container>
-            <input matInput class="!ring-transparent !appearance-none" type={{inputType}} minlength={{minLength}}
-                maxlength={{maxLength}} placeholder={{placeHolder}} [(ngModel)]="value"
-                (ngModelChange)="onValueChange($event)" [readonly]="readonly" #inputField="ngModel"
-                (input)="inputField.control.updateValueAndValidity()">
-
-            <ng-container *ngIf="trailingIcon">
-                <mat-icon matSuffix aria-hidden=false aria-label="Trailing icon">
-                    {{trailingIcon}}
-                </mat-icon>
-            </ng-container>
-            <div>
-                <button matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch()">
-                    <mat-icon
-                        class="!p-0 !text-sm !flex !items-center !justify-center !bg-gray-400 !border-[0.2px] !border-transparent !rounded-full">close</mat-icon>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <mat-hint class="!p-0"
-        [ngClass]="{'!flex !flex-col': inputErrorMessage && inputField.touched && inputField.value == ''}">
-        <div class="!mt-1.5 !top-0 !left-4 !text-sm !w-full !p-0 !absolute"
-            *ngIf="inputErrorMessage && inputField.touched && inputField.value == ''">
-            <mat-error
-                class="!absolute !top-[100%] !left-[59px] !-translate-x-1/2 !-translate-y-1/2 !mt-1.5 !text-xs !min-w-[160px] !text-red-600">
-                {{inputErrorMessage}}
-            </mat-error>
-        </div>
-        <mat-hint class="!text-xs !relative !text-gray-500 !p-0 !z-50 !left-[-16px]">{{hint}}</mat-hint>
-    </mat-hint>
-</mat-form-field> -->
-
-<mat-form-field class="!w-full" [appearance]="appearance">
+<mat-form-field class="!w-full" [ngClass]="{'!border-red-500': inputField.invalid && (inputField.dirty || inputField.touched)}" [appearance]="appearance" [floatLabel]="floatLabel">
     <mat-label class="!text-lg !text-black">{{label}}</mat-label>
     <div class="flex">
         <div class="!flex !items-center !w-full !p-0 !relative">
@@ -49,24 +8,24 @@
                 </mat-icon>
             </ng-container>
             <ng-container *ngIf="showInlineDropdown">
-                <mat-select name="ampm" class="!w-max !px-2" [(value)]="selection">
-                    <mat-option class="!w-40 !px-3" value="Foo">Foo</mat-option>
-                    <mat-option class="!w-40 !px-3" value=  "Zoo">Zoo</mat-option>
+                <mat-select name="ampm" class="!w-max !px-2">
+                    <mat-option class="!w-40 !px-3" *ngFor="let option of dropdownData" [value]="option.value">
+                        {{ option.label }}
+                    </mat-option>
                 </mat-select>
             </ng-container>
             <!-- Input field -->
-            <input matInput class="!ring-transparent !appearance-none pr-12" type={{inputType}} minlength={{minLength}}
-                maxlength={{maxLength}} placeholder={{placeHolder}} [(ngModel)]="value"
-                (ngModelChange)="onValueChange($event)" [readonly]="readonly" #inputField="ngModel"
-                (input)="inputField.control.updateValueAndValidity()">
-
+            <input matInput class="!ring-transparent !pr-4 !h-[50px]" type={{inputType}} minlength={{minLength}}
+                maxlength={{maxLength}} [placeholder]="showPlaceholder ? placeHolder : ''" [(ngModel)]="value"
+                (ngModelChange)="onValueChange($event)" [readonly]="readonly" #inputField="ngModel" [name]="inputName"
+                (input)="inputField.control.updateValueAndValidity()" (click)="onInputClick($event)">
             <ng-container *ngIf="trailingIcon">
                 <mat-icon matSuffix aria-hidden=false aria-label="Trailing icon">
                     {{trailingIcon}}
                 </mat-icon>
             </ng-container>
             <div>
-                <button matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch()">
+                <button matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch($event)">
                     <mat-icon
                         class="!p-0 !text-sm !flex !items-center !justify-center !bg-gray-400 !border-[0.2px] !border-transparent !rounded-full">
                         close
@@ -80,7 +39,7 @@
         <div class="!mt-1.5 !top-0 !left-4 !text-sm !w-full !p-0 !absolute"
             *ngIf="inputErrorMessage && inputField.touched && inputField.value == ''">
             <mat-error
-                class="!absolute !top-[100%] !left-[59px] !-translate-x-1/2 !-translate-y-1/2 !mt-1.5 !text-xs !min-w-[160px] !text-red-600">
+                class="!absolute !top-[100%] !left-[61px] !-translate-x-1/2 !-translate-y-1/2 !mt-1.5 !text-xs !min-w-[160px] !text-red-600">
                 {{inputErrorMessage}}
             </mat-error>
         </div>

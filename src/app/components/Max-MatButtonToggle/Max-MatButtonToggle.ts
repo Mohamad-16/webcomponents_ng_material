@@ -38,8 +38,8 @@ export class MaxMatButtonToggleComponent {
    */
   variants: Variant = {
     primary: "!bg-hmc-800 !text-white !border !border-hmc-300 hover:!bg-hmc-700 focus:!border-hmc-500 focus:!outline-none focus:!ring-1 focus:!ring-hmc-500",
-    secondary: "!bg-hmc-100 !text-hmc-800 !border !border-gray-100 hover:!bg-hmc-300 focus:!border-hmc-500 focus:!outline-none focus:!ring-1 focus:!ring-hmc-500",
-    plain: "!bg-gray-100 !text-hmc-700 !border !border-gray-300 hover:!bg-gray-50 focus:!border-gray-500 focus:!outline-none focus:!ring-1 focus:!ring-gray-500",
+    secondary: "!bg-hmc-100 !text-hmc-800 !border !border-gray-100 focus:!border-hmc-500 focus:!outline-none focus:!ring-1 focus:!ring-hmc-500",
+    plain: "!bg-gray-100 !text-hmc-700 !border !border-gray-300 focus:!border-gray-500 focus:!outline-none focus:!ring-1 focus:!ring-gray-500",
   };
 
   /**

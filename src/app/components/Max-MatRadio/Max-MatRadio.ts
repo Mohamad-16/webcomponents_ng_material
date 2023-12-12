@@ -9,8 +9,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
  */
 @Component({
   selector: 'Max-MatRadio',
-  templateUrl: 'Max-MatRadio.html',
-  styleUrls: ['Max-MatRadio.css'],
+  templateUrl: './Max-MatRadio.html',
+  styleUrls: ['./Max-MatRadio.css'],
   standalone: true,
   imports: [MatRadioModule, FormsModule, NgFor, CommonModule, MatFormFieldModule, MatRippleModule],
 })
