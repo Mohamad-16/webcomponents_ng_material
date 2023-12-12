@@ -41,6 +41,6 @@
     [menuIconTrail]="'keyboard_arrow_right'" [disabled]="false"></MaxMenu>
   <br><br>
 
-  <MaxDatePicker (onDateEmit)="getDateEvent($event)"></MaxDatePicker>
+  <MaxDatePicker (onDateEmit)="getDateEvent($event)" [isRequired]="true" [appearance]="'outline'" [label]="'Date'" [floatLabel]="'always'" [placeholder]="'Select Date'" [hint]="'DD MMM YYYY'" [errorMessage]="'ERROR MESSAGE'" [closeIcon]="'close'"></MaxDatePicker>
   <br><br>
 </div>

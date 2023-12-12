@@ -32,7 +32,6 @@ export class MaxInputBox implements OnInit, ControlValueAccessor {
   @Input() helpText!: string; // It contains extra details about onInput
   @Input() appearance!: any; // It contains the outer border of Inputfield
   @Input() floatLabel!: any; // It contains the label will be on field border
-  @Input() dropdownData: Array<any> = []; // inline dropdown data
   @Input() value: any = '';
   @Input() isRequired!: boolean;
   @Input() minLength!: any;
@@ -74,7 +73,7 @@ export class MaxInputBox implements OnInit, ControlValueAccessor {
   }
 
   onBlurChange(events: any) {
-    if (this.value === '') {
+    if (this.value === '' && this.isRequired) {
       this.formFieldColor = 'warn'; // Set to 'warn' color when the value is empty
     } else {
       this.formFieldColor = 'accent'; // Set back to 'accent' color if needed

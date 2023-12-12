@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -63,29 +63,29 @@ export const MY_FORMATS = {
     MatInputModule,
     MatNativeDateModule,
     FormsModule,
-    ReactiveFormsModule,
     MatIconModule,
     CommonModule
   ],
 })
 export class MaxDatePicker implements OnInit {
-  @Input() datepickerErrorMessage: string | undefined;
+  @Input() appearance!: any; // It contains the outer border of Inputfield
+  @Input() floatLabel!: any; // It contains the label will be on field border
+  @Input() errorMessage: string = 'Error';// defineserror message
+  @Input() label: string = 'Date';// defineserror message
+  @Input() closeIcon: string = 'close';// defines the clear icon
+  @Input() hint!: string; // defines hint text
+  @Input() placeholder!: string;
+  @Input() isRequired!: boolean;
   @Output() selectedDateEmitter: EventEmitter<any> = new EventEmitter<any>();
+  selectedDate: any;
 
   ngOnInit(): void {
-    this.myForm.get('theDate')?.valueChanges.subscribe((selectedDate) => {
-      console.log('Selected Date:', selectedDate);
-      this.selectedDateEmitter.emit(selectedDate);
-    });
+    this.selectedDate = moment();
   }
 
   clearInput(): void {
-    this.myForm.patchValue({ theDate: null });
+    this.selectedDate = null;
+    this.selectedDateEmitter.emit(this.selectedDate);
   }
-
-  myForm = new FormGroup({
-    theDate: new FormControl(moment())
-  });
-  dateControl = new FormControl(moment());
 
 }

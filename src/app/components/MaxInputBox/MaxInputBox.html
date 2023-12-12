@@ -12,7 +12,7 @@
                 type={{inputType}} minlength={{minLength}} maxlength={{maxLength}}
                 [placeholder]="showPlaceholder ? placeHolder : ''" [(ngModel)]="value" [required]="isRequired"
                 (ngModelChange)="onValueChange($event)" [readonly]="readonly" #inputField="ngModel" [name]="inputName"
-                (input)="inputField.control.updateValueAndValidity()" (click)="onInputClick($event)"
+                (click)="onInputClick($event)"
                 (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)" (focus)="onFocusChange($event)">
             <ng-container *ngIf="trailingIcon">
                 <mat-icon matSuffix aria-hidden=false aria-label="Trailing icon">
@@ -31,13 +31,10 @@
     </div>
 </mat-form-field>
 
-<div class="!p-0" [ngClass]="{'!flex !flex-col': inputErrorMessage && inputField.touched && inputField.value == ''}">
-    <div class="!mt-1.5 !p-0" *ngIf="inputErrorMessage && inputField.touched && inputField.value == ''">
-        <mat-error
-            class="!absolute !top-[88px] !left-[93px] !-translate-x-1/2 !-translate-y-1/2 !mt-1.5 !text-xs !min-w-[160px] !text-red-600">
+<div class="!flex !flex-col !items-start">
+        <mat-error *ngIf="inputField.touched && inputField.value == ''&& isRequired"
+            class="!relative !top-[-16px] !left-[77px] !-translate-x-1/2 !-translate-y-1/2 !mt-1.5 !text-xs !min-w-[160px] !text-red-600">
             {{inputErrorMessage}}
         </mat-error>
-    </div>
-    <mat-hint class="!text-xs !relative !text-gray-500 !p-0 !z-50 !left-[0px]"
-        [ngClass]="[(inputErrorMessage && inputField.touched && inputField.value == '') ? '!bottom-[12px]' : '!bottom-[22px]']">{{hint}}</mat-hint>
+    <mat-hint class="!text-xs !relative !text-gray-500 !p-0 !z-50 !left-[0px] !top-[-25px]">{{hint}}</mat-hint>
 </div>
