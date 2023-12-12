@@ -49,7 +49,7 @@ export class MaxMatInput implements OnInit, ControlValueAccessor {
   @Output() onFocus = new EventEmitter();
   @Output() onBlur = new EventEmitter();
   inputName: string = 'inputFieldName';
-
+  selectedValue!: string;
   onChange: (newValue: Object | string) => void = () => { };
   onTouch: (newValue: Object | string) => void = () => { };
 
@@ -72,7 +72,7 @@ export class MaxMatInput implements OnInit, ControlValueAccessor {
   onKeyupChange(events: any) {
     this.onKeyup.emit(events);
   }
-  
+
   onBlurChange(events: any) {
     if (this.value === '') {
       this.formFieldColor = 'warn'; // Se t to 'warn' color when the value is empty
