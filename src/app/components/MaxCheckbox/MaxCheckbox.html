@@ -1,16 +1,15 @@
 <ng-container *ngIf="inputData && inputData.length > 0; else emptyCheckbox">
   <div class="!relative !flex" [ngClass]="
   directionsType[direction] === 'column' ? 'flex-col' : 'flex-row'">
-    <ng-container *ngFor="let item of inputData">
+    <ng-container *ngFor="let item of inputData; let i = index">
       <div class="!relative !flex !items-center" [ngClass]="{
       '!flex-row-reverse': directionsType[direction] === 'row' && alignmentsType[alignment] === 'right',
       '!pl-2': direction === 'row','!mb-2': directionsType[direction] !== 'row'}">
         <div class="!flex !items-center">
-          <mat-checkbox class="!rounded"
-            [color]="variant"
-            (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)" (focus)="onFocusChange($event)"
-            [(ngModel)]="value" (ngModelChange)="checkBoxEvent($event)" [disabled]="disable" [checked]="item.checked || checked"
-            [disableRipple]="disableRipple" [indeterminate]="item.indeterminate || indeterminate" [required]="required">
+          <mat-checkbox class="!rounded" [color]="variant" (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)"
+            (focus)="onFocusChange($event)" [(ngModel)]="checkboxesState[i]" (ngModelChange)="checkBoxEvent(i, $event)"
+            [disabled]="disable" [checked]="checkboxesState[i]" [disableRipple]="disableRipple"
+            [indeterminate]="item.indeterminate || indeterminate" [required]="required">
           </mat-checkbox>
         </div>
         <div class="!mx-1.5 !text-sm" *ngIf="item.title">

@@ -31,27 +31,22 @@ export class MaxCheckbox implements ControlValueAccessor {
   @Output() onFocus = new EventEmitter();
   @Output() onBlur = new EventEmitter();
   value: any;
+  checkboxesState: boolean[] = [];
 
   onChange: (newValue: Object | string) => void = () => { };
   onTouch: (newValue: Object | string) => void = () => { };
   /**
    * Directions type of mat checkbox component
    */
-  directionsType: IdirectionsType = {
-    row: 'row',
-    column: 'column',
-  };
+  directionsType: IdirectionsType = {row: 'row',column: 'column'};
 
   /**
    * Alignments type of mat checkbox component
    */
-  alignmentsType: IalignmentType = {
-    right: 'right',
-    left: 'left',
-  };
+  alignmentsType: IalignmentType = {right: 'right',left: 'left'};
 
   writeValue(value: any) {
-    this.value = value;
+    this.checkboxesState = value; 
   }
 
   registerOnChange(fn: any): void {
@@ -81,13 +76,9 @@ export class MaxCheckbox implements ControlValueAccessor {
    * Checks box event
    * @param event 
    */
-  checkBoxEvent(event: any) {
-    if (event === undefined) {
-      this.onChange(this.value);
-    } else {
-      this.onChange(event);
-      this.value = event;
-    }
+  checkBoxEvent(index: number, event: any) {
+    this.checkboxesState[index] = event.checked;
+    this.onChange(this.checkboxesState);
   }
 }
 interface IdirectionsType {
