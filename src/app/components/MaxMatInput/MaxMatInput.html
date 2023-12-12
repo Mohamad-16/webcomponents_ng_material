@@ -1,4 +1,4 @@
-<mat-form-field class="!w-full" [ngClass]="{'!border-red-500': inputField.invalid && (inputField.dirty || inputField.touched)}" [appearance]="appearance" [floatLabel]="floatLabel">
+<mat-form-field class="!w-full" [appearance]="appearance" [floatLabel]="floatLabel" [color]="formFieldColor">
     <mat-label class="!text-lg !text-black">{{label}}</mat-label>
     <div class="flex">
         <div class="!flex !items-center !w-full !p-0 !relative">
@@ -7,18 +7,20 @@
                     {{leadingIcon}}
                 </mat-icon>
             </ng-container>
-            <ng-container *ngIf="showInlineDropdown">
+            <!-- <ng-container *ngIf="showInlineDropdown">
                 <mat-select name="ampm" class="!w-max !px-2">
                     <mat-option class="!w-40 !px-3" *ngFor="let option of dropdownData" [value]="option.value">
                         {{ option.label }}
                     </mat-option>
                 </mat-select>
-            </ng-container>
+            </ng-container> -->
             <!-- Input field -->
-            <input matInput class="!ring-transparent !pr-4 !h-[50px]" type={{inputType}} minlength={{minLength}}
-                maxlength={{maxLength}} [placeholder]="showPlaceholder ? placeHolder : ''" [(ngModel)]="value"
-                (ngModelChange)="onValueChange($event)" [readonly]="readonly" #inputField="ngModel" [name]="inputName"
-                (input)="inputField.control.updateValueAndValidity()" (click)="onInputClick($event)">
+            <input matInput class="!ring-transparent !appearance-none !pr-4 !h-[50px]" type={{inputType}}
+                minlength={{minLength}} maxlength={{maxLength}} [placeholder]="showPlaceholder ? placeHolder : ''"
+                [(ngModel)]="value" [required]="isRequired" (ngModelChange)="onValueChange($event)"
+                [readonly]="readonly" #inputField="ngModel" [name]="inputName"
+                (input)="inputField.control.updateValueAndValidity()" (click)="onInputClick($event)"
+                (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)" (focus)="onFocusChange($event)">
             <ng-container *ngIf="trailingIcon">
                 <mat-icon matSuffix aria-hidden=false aria-label="Trailing icon">
                     {{trailingIcon}}

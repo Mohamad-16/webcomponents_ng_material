@@ -9,7 +9,3 @@
 ::ng-deep div.mat-mdc-select-panel {
   width: max-content !important;
 }
-
-.mat-form-field .invalid {
-  border: 1px solid red !important;
-}

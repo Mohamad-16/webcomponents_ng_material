@@ -1,6 +1,6 @@
 <button mat-button [disabled]="disable" *ngIf="text || (iconLeading || iconTrailing)" [disableRipple]="disableRipple"
     [ngClass]="[((variant == 'link_color') || (variant == 'link_gray') || (variant == 'link_lightgray')) ? '' : sizes[size],variants[variant], isFullWidth ? '!w-full !justify-center' : '',isRoundButton ? '!rounded-full' : '!rounded-md',variant === ('plain') ? 'hover:!bg-gray-50' : '']"
-    class="dark:!bg-darkhmc-800 dark:!text-darkhmc-300 dark:hover:!text-darkhmc-100 dark:!border dark:!border-darkhmc-600 !flex !h-full !capitalize !items-center !cursor-pointer !font-medium focus:!outline-none disabled:!opacity-60 disabled:!pointer-events-none"
+    class="!flex !h-full !capitalize !items-center !cursor-pointer !font-medium focus:!outline-none disabled:!opacity-60 disabled:!pointer-events-none"
     (click)="handleClick($event)">
 
     <div class="!flex !flex-row !items-center">
@@ -17,7 +17,7 @@
                 {{ text }}
             </p>
         </ng-container>
-        <div *ngIf="iconTrailing" [ngClass]="[text && !(iconTrailing) ? prefixIconPlacement[size] : '!flex !items-center !justify-center !align-middle',
+        <div *ngIf="iconTrailing" [ngClass]="[text && !(iconTrailing) ? (prefixIconPlacement[size] ? prefixIconPlacement[size] : prefixIconPlacement['md']) : '!flex !items-center !justify-center !align-middle',
             iconBg[variant]]">
             <mat-icon aria-hidden=false aria-label="Trailing icon"
                 [ngClass]="[fontWeight ? !fontWeight : '!font-medium',textSize ? !textSize : '!text-base',iconColor ? iconBg[iconColor] : '!text-white']">

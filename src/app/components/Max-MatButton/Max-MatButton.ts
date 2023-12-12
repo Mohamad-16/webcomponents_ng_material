@@ -16,7 +16,7 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule, MatButtonModule, MatDividerModule, MatIconModule],
 })
 export class MatButtonComponent {
-  @Input() text: string = "";
+  @Input() text: string = ""; 
   @Input() size: string = 'md'; // xs | sm | md | lg | xl
   @Input() variant: string = 'primary'; // primary | secondary | plain
   @Input() iconLeading: string = '';  // icon before text

@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatInputComponent } from './Max-MatInput';
+import { MaxMatInput } from './MaxMatInput';
 
-describe('MatInputComponent', () => {
-  let component: MatInputComponent;
-  let fixture: ComponentFixture<MatInputComponent>;
+describe('MaxMatInput', () => {
+  let component: MaxMatInput;
+  let fixture: ComponentFixture<MaxMatInput>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [MatInputComponent]
+      imports: [MaxMatInput]
     });
-    fixture = TestBed.createComponent(MatInputComponent);
+    fixture = TestBed.createComponent(MaxMatInput);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

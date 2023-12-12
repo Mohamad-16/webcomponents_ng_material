@@ -12,7 +12,7 @@ import { MatCheckboxComponent } from './components/Max-MatCheckbox/Max-MatCheckb
 import { MatDatePickerComponent } from './components/Max-MatDatePicker/Max-MatDatePicker';
 import { MatDialogComponent } from './components/MatDialog/MatDialog';
 import { MatAccordionComponent } from './components/MatAccordion/MatAccordion';
-import { MatInputComponent } from './components/Max-MatInput/Max-MatInput';
+
 import { MatMenuComponent } from './components/Max-MatMenu/Max-MatMenu';
 import { MatIconComponent } from './components/MatIcon/MatIcon';
 import { MatDropdownComponent } from './components/MatDropdown/MatDropdown';
@@ -54,6 +54,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatMenuModule } from '@angular/material/menu';
 import { MaxMatTimePickerComponent } from './components/Max-MatTimePicker/Max-MatTimePicker';
 import { MatTabsModule } from '@angular/material/tabs';
+import { MaxMatInput } from './components/MaxMatInput/MaxMatInput';
 @NgModule({
   declarations: [
     AppComponent,
@@ -89,7 +90,7 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatDatePickerComponent,
     MatDialogComponent,
     MatAccordionComponent,
-    MatInputComponent,
+    MaxMatInput,
     MatBottomSheetComponent,
     MatInputAddonSuffixComponent,
     MatInputAddonPrefixComponent,

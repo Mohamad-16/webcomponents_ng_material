@@ -1,10 +1,10 @@
 <div style="padding: 1em;">
 
-  <Max-MatInput (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel"
+  <MaxMatInput (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel"
     [appearance]="appearance" [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder"
     [hint]="inputHint" [leadingIcon]="'search'" [trailingIcon]="'home'" [inputErrorMessage]="'ERROR MESSAGE'"
-    [isRequired]=true [showInlineDropdown]="true" [showPlaceholder]="true" [dropdownData]="dropdownOptions">
-  </Max-MatInput>
+    [isRequired]="true" [showInlineDropdown]="true" [showPlaceholder]="true" [dropdownData]="dropdownOptions">
+  </MaxMatInput>
   <br><br><br>
 
   <Max-MatButtonToggle variant="plain" size="xs" iconSize="lg" iconColor="plain" [buttonGroupData]="buttonGroup"
