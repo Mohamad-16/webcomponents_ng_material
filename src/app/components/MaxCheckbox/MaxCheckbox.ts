@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, forwardRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -17,7 +17,7 @@ import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/f
     }
   ]
 })
-export class MaxCheckbox implements ControlValueAccessor {
+export class MaxCheckbox implements OnInit, ControlValueAccessor {
   @Input() direction!: string; // direction : 'row | 'column'
   @Input() alignment!: string; //alignment : 'right | left'
   @Input() inputData: Array<any> = []; //for getting the checkbox data
@@ -35,18 +35,23 @@ export class MaxCheckbox implements ControlValueAccessor {
 
   onChange: (newValue: Object | string) => void = () => { };
   onTouch: (newValue: Object | string) => void = () => { };
+
+  ngOnInit(): void {
+    this.checkboxesState = this.inputData.map((item) => item.checked || false);
+  }
+  
   /**
    * Directions type of mat checkbox component
    */
-  directionsType: IdirectionsType = {row: 'row',column: 'column'};
+  directionsType: IdirectionsType = { row: 'row', column: 'column' };
 
   /**
    * Alignments type of mat checkbox component
    */
-  alignmentsType: IalignmentType = {right: 'right',left: 'left'};
+  alignmentsType: IalignmentType = { right: 'right', left: 'left' };
 
   writeValue(value: any) {
-    this.checkboxesState = value; 
+    this.checkboxesState = value;
   }
 
   registerOnChange(fn: any): void {

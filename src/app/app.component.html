@@ -1,9 +1,9 @@
 <div style="padding: 1em;">
 
   <MaxInputBox (onClickEmit)="getInputData($event)" [inputType]="inputType" [readonly]=false [label]="inputLabel"
-    [appearance]="appearance" [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder"
-    [hint]="inputHint" [leadingIcon]="'add'" [trailingIcon]="'local_post_office'" [inputErrorMessage]="'ERROR MESSAGE'"
-    [isRequired]="true" [closeIcon]="'close'" [showPlaceholder]="true">
+    [appearance]="appearance" [floatLabel]="inputFloatLabel" [placeHolder]="inputPlaceHolder" [hint]="inputHint"
+    [leadingIcon]="'add'" [trailingIcon]="'local_post_office'" [inputErrorMessage]="'ERROR MESSAGE'" [isRequired]="true"
+    [closeIcon]="'close'" [showPlaceholder]="true">
   </MaxInputBox>
   <br><br><br>
 
@@ -12,8 +12,8 @@
   </MaxGroupButton>
   <br><br><br>
 
-  <MaxCheckbox (click)="getCheckBoxEvnt($event)" [inputData]="inputcheckBoxData" [checked]=false
-    [disableRipple]=false [indeterminate]=false [disable]=false [required]=true [direction]="'row'" [alignment]="'left'"
+  <MaxCheckbox (click)="getCheckBoxEvnt($event)" [inputData]="inputcheckBoxData" [checked]=false [disableRipple]=false
+    [indeterminate]=false [disable]=false [required]=true [direction]="'row'" [alignment]="'left'"
     [variant]="'primary'">
   </MaxCheckbox>
 
@@ -24,16 +24,15 @@
   <br><br><br>
 
   <MaxButton text="Click me!" variant="primary" size="sm" [iconLeading]="'add'" [iconTrailing]="'add'"
-    iconColor="primary" (onClick)="buttonEvent($event)" [disable]="false" [isFullWidth]="false"
-    [isRoundButton]="false"></MaxButton>
+    iconColor="primary" (onClick)="buttonEvent($event)" [disable]="false" [isFullWidth]="false" [isRoundButton]="false">
+  </MaxButton>
   <br><br><br>
 
   <MaxBadge [removable]="removable" [text]="chipText" [action]="chipAction" [count]="chipCount" size='sm'
     variant="secondary" [image]="chipImg" (onClick)="chipsEvent($event)"></MaxBadge>
   <br> <br>
 
-  <MaxTab [tabList]="tabs" [tabIcon]="true" (changeTab)="getTabChage($event)"
-    [tabVariant]="tabVariant"></MaxTab>
+  <MaxTab [tabList]="tabs" [tabIcon]="true" (changeTab)="getTabChage($event)" [tabVariant]="tabVariant"></MaxTab>
 
   <br> <br>
 
@@ -41,6 +40,11 @@
     [menuIconTrail]="'keyboard_arrow_right'" [disabled]="false"></MaxMenu>
   <br><br>
 
-  <MaxDatePicker (onDateEmit)="getDateEvent($event)" [isRequired]="true" [appearance]="'outline'" [label]="'Date'" [floatLabel]="'always'" [placeholder]="'Select Date'" [hint]="'DD MMM YYYY'" [errorMessage]="'ERROR MESSAGE'" [closeIcon]="'close'"></MaxDatePicker>
+  <MaxDatePicker (onDateEmit)="getDateEvent($event)" [isRequired]="true" [appearance]="'outline'" [label]="'Date'"
+    [floatLabel]="'always'" [placeholder]="'Select Date'" [hint]="'DD MMM YYYY'" [errorMessage]="'ERROR MESSAGE'"
+    [closeIcon]="'close'"></MaxDatePicker>
   <br><br>
+
+  <MaxTimePicker [selectedTime]="selectedTime" [label]="'LABEL'" [hint]="'HINT TEXT'" [errorMessage]="'ERROR MESSAGE'" [isRequired]="true" [appearance]="'outline'" [floatLabel]="'always'" (timeSelected)="onTimeSelected($event)"></MaxTimePicker>
+  <br>
 </div>

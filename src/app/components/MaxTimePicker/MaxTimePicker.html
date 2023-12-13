@@ -1,1 +1,18 @@
-<p>max-mat-time-picker works!</p>
+<mat-form-field [appearance]="appearance" [floatLabel]="floatLabel">
+    <mat-label class="!text-lg">{{label}}</mat-label>
+    <div class="flex flex-row items-center">
+        <input #timeInput matInput class="!ring-transparent !pr-4 !h-[50px]" type="time" [(ngModel)]="value" [disabled]="disabled" (change)="onTimeChange($event)"
+            [required]="isRequired" #inputField="ngModel" />
+        <button mat-button *ngIf="value !== undefined" matSuffix mat-icon-button aria-label="Clear" (click)="clearTime()">
+            <mat-icon>clear</mat-icon>
+        </button>
+        <mat-icon class="!w-8 !h-8">access_time</mat-icon>
+    </div>
+</mat-form-field>
+<div class="!flex !flex-col !items-start">
+    <mat-error *ngIf="inputField.touched && isRequired"
+        class="!relative !top-[-16px] !left-[77px] !-translate-x-1/2 !-translate-y-1/2 !mt-1.5 !text-xs !min-w-[160px] !text-red-600">
+        {{errorMessage}}
+    </mat-error>
+    <mat-hint class="!text-xs !relative !text-gray-500 !p-0 !z-50 !left-[0px] !top-[-25px]">{{hint}}</mat-hint>
+</div>

@@ -384,6 +384,14 @@ export class AppComponent {
 
   }
 
+  //MaxTimePicker
+  selectedTime: Date | undefined;
+
+  onTimeSelected(time: Date): void {
+    this.selectedTime = time;
+    console.log('Selected Time:', this.selectedTime);
+  }
+
   //MatTextArea
   rows = '4'
   textAreaLabel = 'Feedback';// It contains a lable text

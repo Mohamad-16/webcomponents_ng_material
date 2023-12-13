@@ -1,6 +1,6 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, forwardRef } from '@angular/core';
 import { NgFor, CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatRippleModule, ThemePalette } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -13,8 +13,15 @@ import { MatFormFieldModule } from '@angular/material/form-field';
   styleUrls: ['./MaxRadio.css'],
   standalone: true,
   imports: [MatRadioModule, FormsModule, NgFor, CommonModule, MatFormFieldModule, MatRippleModule],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => MaxRadio),
+      multi: true
+    }
+  ]
 })
-export class MaxRadio {
+export class MaxRadio implements ControlValueAccessor {
   @Input() direction: string = 'column';
   @Input() inputList: Array<any> = [];
   @Input() disable: boolean = false; //true || false
@@ -23,17 +30,51 @@ export class MaxRadio {
   @Input() disableRipple: boolean | undefined; // true || false;
   @Input() variant: string = 'primary'; // primary | secondary | plain 
   @Input() uniqueIdentifier: string = 'radio';
+  @Input() value: any;
   @Output() onSelect: EventEmitter<any> = new EventEmitter();
+  @Output() onKeyup = new EventEmitter();
+  @Output() onFocus = new EventEmitter();
+  @Output() onBlur = new EventEmitter();
   trigger!: HTMLElement;
+  selectedValue: any;
+
+  onChange: (newValue: Object | string) => void = () => { };
+  onTouch: (newValue: Object | string) => void = () => { };
+
+
+  writeValue(value: any) {
+    this.value = value;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouch = fn;
+  }
+
+  onKeyupChange(events: any) {
+    this.onKeyup.emit(events);
+  }
+
+  onBlurChange(events: any) {
+    if (this.onTouch) {
+      this.onTouch(events)
+    }
+    this.onBlur.emit(events);
+  } 
+
+  onFocusChange(events: any) {
+    this.onFocus.emit(events)
+  }
+
 
   /**
    * Variants  of mat radio component
    */
   variants: Variant = {
-    primary: '!text-hmc-700 !border !border-hmc-700 focus:!border-2 focus:!border-hmc-200 dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:focus:ring-slate-600',
-    secondary: '!text-gray-700 !border !border-gray-700 focus:!border-2 focus:!border-gray-200 dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:focus:ring-slate-600',
-    plain: '!text-hmc-500 hover:!text-gray-500 focus:!border-2 focus:!border-hmc-200 dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:focus:ring-slate-600',
-    secondary_color: '!text-green-300 !border-transparent focus:!border-2 focus:!border-green-200  dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:focus:ring-slate-600',
+    primary: '!text-hmc-700',
   };
 
   /**
@@ -41,6 +82,7 @@ export class MaxRadio {
    * @param event 
    */
   getRadioEvent(event: any) {
+    this.onChange(event.value);
     this.onSelect.emit(event);
     console.log('Radio Selected', this.onSelect);
   }
@@ -50,8 +92,4 @@ export class MaxRadio {
 
 interface Variant {
   [key: string]: string;
-  primary: string;
-  secondary: string;
-  plain: string;
-  secondary_color: string;
 }
