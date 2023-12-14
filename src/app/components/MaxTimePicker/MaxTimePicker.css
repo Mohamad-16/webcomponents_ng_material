@@ -1,0 +1,12 @@
+input[type="radio"]:checked+div {
+    @apply text-[white];
+    @apply bg-sky-400;
+}
+
+input[type="radio"]+span {
+    @apply opacity-60;
+}
+
+input[type="radio"]:checked+span {
+    @apply opacity-100;
+}

@@ -1,18 +1,78 @@
-<mat-form-field [appearance]="appearance" [floatLabel]="floatLabel">
-    <mat-label class="!text-lg">{{label}}</mat-label>
-    <div class="flex flex-row items-center">
-        <input #timeInput matInput class="!ring-transparent !pr-4 !h-[50px]" type="time" [(ngModel)]="value" [disabled]="disabled" (change)="onTimeChange($event)"
-            [required]="isRequired" #inputField="ngModel" />
-        <button mat-button *ngIf="value !== undefined" matSuffix mat-icon-button aria-label="Clear" (click)="clearTime()">
-            <mat-icon>clear</mat-icon>
-        </button>
-        <mat-icon class="!w-8 !h-8">access_time</mat-icon>
+<mat-form-field class="!w-full" [appearance]="appearance" [floatLabel]="floatLabel" [color]="formFieldColor">
+    <mat-label class="text-lg">{{label}}</mat-label>
+    <div class="flex flex-col    items-center w-full h-[50px] justify-between">
+        <div class="flex items-center w-full h-[50px]">
+            <input #timeInput matInput class="!ring-transparent !pr-4 !h-[50px]" type="time" [disabled]="disabled"
+                [value]="formatTime()" [required]="isRequired" [(ngModel)]="value" #inputField="ngModel"
+                (click)="toggleTimeSelectedSection(!showTimeSelectedSection)" (keyup)="onKeyupChange($event)"
+                (blur)="onBlurChange($event)" (focus)="onFocusChange($event)" />
+            <button matSuffix mat-icon-button aria-label="Clear" (click)="clearTime()">
+                <mat-icon
+                    class="!p-0 !text-sm !flex !items-center !justify-center !bg-gray-300 !border-[0.2px] !border-transparent !rounded-full">{{closeIcon}}</mat-icon>
+            </button>
+            <mat-icon class="!w-8 !h-8 !p-1"
+                (click)="toggleTimeSelectedSection(!showTimeSelectedSection)">access_time</mat-icon>
+        </div>
+        <div class="mt-8" *ngIf="showTimeSelectedSection">
+            <section (click)="stopPropagation($event)"
+                class="time-picker flex flex-col h-[350px] w-[250px] rounded relative left-4 bg-white box-border select-none">
+                <header
+                    class="flex items-center justify-center h-[85px] rounded-t rounded-r rounded-b-none rounded-l-none bg-sky-600 text-white">
+                    <div class="time-hhmm flex justify-center items-center text-[50px] font-semibold leading-[60px]">
+                        <label class="cursor-pointer">
+                            <input type="radio" class="hidden checked:opacity-100" name="hhmm" value="hh"
+                                [(ngModel)]="hhmm" />
+                            <span [innerText]="hour"></span>
+                        </label>
+                        <span>:</span>
+                        <label class="cursor-pointer">
+                            <input type="radio" class="hidden checked:opacity-100" name="hhmm" value="mm"
+                                [(ngModel)]="hhmm" />
+                            <span [innerText]="minute"></span>
+                        </label>
+                    </div>
+                    <div class="time-ampm flex flex-col text-[21px] font-semibold leading-[24px]">
+                        <label class="px-2.5 cursor-pointer">
+                            <input type="radio" class="hidden checked:opacity-100" name="ampm" value="am"
+                                [(ngModel)]="ampm" />
+                            <span>AM</span>
+                        </label>
+                        <label class="px-2.5 cursor-pointer">
+                            <input type="radio" class="hidden checked:opacity-100" name="ampm" value="pm"
+                                [(ngModel)]="ampm" />
+                            <span>PM</span>
+                        </label>
+                    </div>
+                </header>
+                <article class="flex-1 flex">
+                    <div
+                        class="time-dial relative w-[200px] h-[200px] m-auto rounded-[50%]  bg-slate-100 text-lg font-medium leading-8 before:content-[''] before:absolute before:w-[9px] before:h-[9px] before:top-[50%] before:left-[50%] before:translate-x-[-50%] before:translate-y-[-50%] before:rounded-[50%] before:bg-sky-400">
+                        <label class="absolute" *ngFor="let item of dial" [ngStyle]="item">
+                            <input type="radio" class="hidden" name="time" [value]="item[hhmm]"
+                                [ngModel]="hhmm === 'hh' ? hour : minute" (ngModelChange)="timeChange($event)" />
+                            <div class="h-8 w-8 rounded-[50%] text-center cursor-pointer hover:bg-sky-500 active:bg-sky-400"
+                                [innerText]="item[hhmm]"></div>
+                        </label>
+                        <div class="hand absolute h-[69px] w-[3px] top-[15.5%] left-[49%] origin-bottom bg-sky-400"
+                            [style.transform]="rotateHand()"></div>
+                    </div>
+                </article>
+                <footer class="flex justify-end items-center h-[50px] border-t border-t-sky-400">
+                    <button
+                        class="h-9 mr-4 px-2.5 py-0 rounded border-none bg-transparent text-base font-semibold leading-5 uppercase cursor-pointer bg-opacity-100 hover:bg-opacity-70"
+                        (click)="cancel()">Cancel</button>
+                    <button
+                        class="h-9 mr-4 px-2.5 py-0 rounded border-none bg-transparent text-base font-semibold leading-5 uppercase cursor-pointer bg-opacity-100 hover:bg-opacity-70"
+                        (click)="ok()">Ok</button>
+                </footer>
+            </section>
+        </div>
     </div>
 </mat-form-field>
-<div class="!flex !flex-col !items-start">
-    <mat-error *ngIf="inputField.touched && isRequired"
-        class="!relative !top-[-16px] !left-[77px] !-translate-x-1/2 !-translate-y-1/2 !mt-1.5 !text-xs !min-w-[160px] !text-red-600">
+<div class="flex flex-col items-start">
+    <mat-error *ngIf="inputField.touched && !selectedTime && isRequired"
+        class="relative top-[-16px] left-[77px] -translate-x-1/2 -translate-y-1/2 mt-1.5 text-xs min-w-[160px] text-red-600">
         {{errorMessage}}
     </mat-error>
-    <mat-hint class="!text-xs !relative !text-gray-500 !p-0 !z-50 !left-[0px] !top-[-25px]">{{hint}}</mat-hint>
+    <mat-hint class="text-xs relative text-gray-500 p-0 z-50 left-[0px] top-[-25px]">{{hint}}</mat-hint>
 </div>

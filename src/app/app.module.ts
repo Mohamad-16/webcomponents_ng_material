@@ -57,6 +57,7 @@ import { MaxInputBox } from './components/MaxInputBox/MaxInputBox';
 import { MaxTimePicker } from './components/MaxTimePicker/MaxTimePicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatDialogModule } from '@angular/material/dialog';
 @NgModule({
   declarations: [
     AppComponent,
@@ -85,7 +86,9 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
     MatTabsModule,
     MatInputModule,
     MatDatepickerModule,
+    MatDialogModule,
     FormsModule,
+
     MatAutocompleteComponent,
     MatBadgeComponent,
     MatCardComponent,
