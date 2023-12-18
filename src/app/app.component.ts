@@ -212,7 +212,7 @@ export class AppComponent {
   toggleDisabled = false;
   // hideIcon = true;
   id = ''
-  toggleLabelPosition: 'before' | 'after' = 'before' //'before' | 'after'
+  toggleLabelPosition: 'before' | 'after' = 'after' //'before' | 'after'
   name = 'Togle Name';
   toggleRequired = true;
 
@@ -359,7 +359,10 @@ export class AppComponent {
   }
   //MatDropdown
   showOptions(event: any) {
-    console.log(event);
+    console.log(event,"drop");
+  }
+  onToggle(event: any){
+    console.log(event,'toggle');
   }
 
   //MaxInputBox

@@ -1,5 +1,7 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+import { CommonModule } from '@angular/common';
+
 
 /**
  * @title Basic slide-toggles
@@ -8,30 +10,42 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
   selector: 'MatToggle',
   templateUrl: 'MatToggle.html',
   standalone: true,
-  imports: [MatSlideToggleModule],
+  imports: [MatSlideToggleModule,CommonModule],
 })
-export class MatToggleComponent {
-@Output() onToggleChange:EventEmitter<any> = new EventEmitter()
-@Input() toggleText:any =''
-isChecked: boolean = false;
-@Input() color! :string //primary ||accent||warn
-@Input() checked !: boolean ;
-@Input() disableRipple !: boolean
-@Input() disabled !: boolean ;
-// @Input() hideIcon !: boolean;
-@Input() id !: string ;
-@Input() labelPosition !: 'before' | 'after'
-@Input() name !: string | null ;
-@Input() required !: boolean ;
-@Output() toggleChange !: EventEmitter<void>
-@Output() change!: EventEmitter< any >
 
 
-onToggle() {
-  this.isChecked = !this.isChecked;
-  console.log(' this.isChecked', this.isChecked);
-  this.onToggleChange.emit(this.isChecked);
-}
+export class MatToggleComponent implements OnInit {
+  @Output() onToggleChange: EventEmitter<boolean> = new EventEmitter<boolean>();
+  
+  isChecked: boolean = false;
+  @Input() variant = 'primary';
+  @Input() toggleTitle = '';
+  @Input() SubToggleTitle = '';
+
+  constructor() { }
+
+  ngOnInit(): void { }
+
+  /**
+   * Determines whether toggle on
+   */
+  onToggle() {
+    this.isChecked = !this.isChecked;
+    console.log(' this.isChecked', this.isChecked);
+    this.onToggleChange.emit(this.isChecked);
+  }
+
+  variantData:any={
+    "primary":
+      {
+        "toggle":"bg-gray-200  dark:peer-focus:ring-blue-800  peer dark:bg-darkhmc-700  peer-checked:after:border-white  after:bg-white after:border-gray-300  dark:border-darkhmc-600 peer-checked:!bg-hmc-900",
+        "toggleTitle":"text-gray-700",
+        "toggleSubTitle":"text-gray-500",
+      }
+    
+  }
+
+  
 }
 
 
