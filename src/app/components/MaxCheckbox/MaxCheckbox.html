@@ -1,25 +1,46 @@
-<ng-container *ngIf="inputData && inputData.length > 0; else emptyCheckbox">
-  <div class="!relative !flex" [ngClass]="
-  directionsType[direction] === 'column' ? 'flex-col' : 'flex-row'">
-    <ng-container *ngFor="let item of inputData; let i = index">
-      <div class="!relative !flex !items-center" [ngClass]="{
-      '!flex-row-reverse': directionsType[direction] === 'row' && alignmentsType[alignment] === 'right',
-      '!pl-2': direction === 'row','!mb-2': directionsType[direction] !== 'row'}">
-        <div class="!flex !items-center">
-          <mat-checkbox class="!rounded" [color]="variant" (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)"
-            (focus)="onFocusChange($event)" [(ngModel)]="checkboxesState[i]" (ngModelChange)="checkBoxEvent(i, $event)"
-            [disabled]="disable" [checked]="checkboxesState[i]" [disableRipple]="disableRipple"
-            [indeterminate]="item.indeterminate || indeterminate" [required]="required">
-          </mat-checkbox>
+<div class="space-y-5">
+  <div class="relative flex" [ngClass]="
+          directionsType[direction] === 'column' ? 'flex-col' : 'flex-row'">
+    <ng-container *ngIf="inputData && inputData.length > 0; else emptyCheckbox">
+      <ng-container *ngFor="let item of inputData;let i = index">
+        <div class="relative flex items-start" [ngClass]="{
+              'flex-row-reverse':
+                directionsType[direction] === 'row' &&
+                alignmentsType[alignment] === 'right',
+              'pl-2': direction === 'row',
+              'mb-2': directionsType[direction] !== 'row'
+            }">
+          <div class="flex h-5 items-center">
+            <input aria-describedby="comments-description" (ngModelChange)="checkBoxEvent(i, $event)"
+              name="{{ item.title }}" type="checkbox" (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)"
+              (focus)="onFocusChange($event)" [(ngModel)]="checkboxesState[i]"
+              (ngModelChange)="checkBoxEvent(i, $event)" [disabled]="disable" [checked]="checkboxesState[i]"
+              [ngClass]="[varients[variant] ? varients[variant] : varients['primary']]"
+              class="h-4 w-4 rounded text-hmc-600" />
+          </div>
+          <div class="ml-3 text-sm flex flex-col">
+            <label *ngIf="item.title" class="font-medium text-gray-700">{{item.title}}</label>
+            <ng-template [ngIf]="item.description" id="comments-description" class="text-gray-500">
+              {{ item?.description }}
+            </ng-template>
+          </div>
         </div>
-        <div class="!mx-1.5 !text-sm" *ngIf="item.title">
-          <mat-label>{{item.title}}</mat-label>
-        </div>
-      </div>
+      </ng-container>
     </ng-container>
   </div>
-</ng-container>
-
-<ng-template #emptyCheckbox>
-
-</ng-template>
+  <ng-template #emptyCheckbox>
+    <div class="space-y-5">
+      <div [ngClass]="{'flex-row-reverse':alignmentsType[alignment] === 'right'}"
+        class="relative flex justify-center items-center">
+        <div class="h-6">
+          <input name="checkbox" type="checkbox" [ngClass]="[varients[variant]]"
+            class="h-4 w-4 rounded border-gray-700 text-hmc-600 focus:ring-hmc-600" />
+        </div>
+        <div class="ml-3 text-sm leading-6 flex flex-col">
+          <label *ngIf="label" class="font-medium text-gray-700">{{label}}</label>
+          <p *ngIf="description" class="text-gray-500">{{ description }}</p>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</div>

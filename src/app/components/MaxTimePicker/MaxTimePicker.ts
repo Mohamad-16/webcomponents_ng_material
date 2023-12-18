@@ -6,7 +6,6 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { ThemePalette } from '@angular/material/core';
-
 @Component({
   selector: 'MaxTimePicker',
   standalone: true,
@@ -134,7 +133,6 @@ export class MaxTimePicker implements AfterViewInit, ControlValueAccessor {
   formatTime(): string {
     const hh = +this.hour + (this.ampm === 'pm' ? 12 : 0);
     const formattedTime = `${String(hh).padStart(2, '0')}:${this.minute}`;
-    console.log("Time format:", formattedTime);
     return formattedTime;
   }
 

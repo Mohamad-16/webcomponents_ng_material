@@ -1,6 +1,6 @@
 <mat-radio-group aria-labelledby="example-radio-group-label"
   [ngClass]="direction == 'row' ? '!flex !mx-3' : '!flex !flex-col !my-4'" [required]="required">
-  <div class="mdc-form-field mdc-form-field--align-end !mt-3 !px-2" *ngFor="let item of inputList"
+  <div class="mdc-form-field mdc-form-field--align-end !mt-3 !px-2 flex items-center" *ngFor="let item of inputList"
     (ngModelChange)="getRadioEvent($event)">
     <div class="mdc-radio" matRipple [matRippleTrigger]="trigger">
       <div class="mat-mdc-radio-touch-target"></div>

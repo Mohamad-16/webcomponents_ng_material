@@ -1,6 +1,6 @@
 <mat-form-field class="!w-full" [appearance]="appearance" [floatLabel]="floatLabel" [color]="formFieldColor">
     <mat-label class="text-lg">{{label}}</mat-label>
-    <div class="flex flex-col    items-center w-full h-[50px] justify-between">
+    <div class="flex flex-col items-center w-full h-[50px] justify-between">
         <div class="flex items-center w-full h-[50px]">
             <input #timeInput matInput class="!ring-transparent !pr-4 !h-[50px]" type="time" [disabled]="disabled"
                 [value]="formatTime()" [required]="isRequired" [(ngModel)]="value" #inputField="ngModel"
@@ -76,3 +76,12 @@
     </mat-error>
     <mat-hint class="text-xs relative text-gray-500 p-0 z-50 left-[0px] top-[-25px]">{{hint}}</mat-hint>
 </div>
+
+
+<br />
+<!-- <mat-form-field appearance="outline" floatLabel="always">
+    <mat-label>Time</mat-label>
+    <div class="flex items-center justify-between">
+        <input class="!relative !z-50 !h-[34px] !ring-transparent" type="time" matInput name="week" min="09:00" max="18:00" />
+    </div>
+</mat-form-field> -->
