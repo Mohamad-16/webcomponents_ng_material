@@ -1,11 +1,10 @@
 <mat-radio-group aria-labelledby="example-radio-group-label"
   [ngClass]="direction == 'row' ? '!flex !mx-3' : '!flex !flex-col !my-4'" [required]="required">
-  <div class="mdc-form-field mdc-form-field--align-end !mt-3 !px-2 flex items-center" *ngFor="let item of inputList"
-    (ngModelChange)="getRadioEvent($event)">
+  <div class="mdc-form-field mdc-form-field--align-end !mt-3 !px-2 flex items-center" *ngFor="let item of inputList">
     <div class="mdc-radio" matRipple [matRippleTrigger]="trigger">
       <div class="mat-mdc-radio-touch-target"></div>
       <input type="radio"
-        class="mdc-radio__native-control !cursor-pointer !opacity-100 !w-7 !h-7 !rounded-full !ring-transparent"
+        class="mdc-radio__native-control !cursor-pointer !opacity-100 !w-6 !h-6 !rounded-full !ring-transparent"
         [ngClass]="{
           '!bg-hmc-500': variant === 'primary' && item === selectedValue,
           '!bg-pink-500': variant === 'accent' && item === selectedValue,
@@ -13,7 +12,7 @@
           '!border-slate-500 !opacity-50': disable,
           '!opacity-100': !disable
         }" (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)" (focus)="onFocusChange($event)"
-        [name]="uniqueIdentifier" [disabled]="disable" [value]="item" [(ngModel)]="selectedValue" #trigger>
+        [name]="uniqueIdentifier" [disabled]="disable" [value]="item" (ngModelChange)="getRadioEvent($event)" [(ngModel)]="selectedValue" #trigger>
       <div class="mdc-radio__background !hidden"></div>
     </div>
     <mat-label class="!ml-3 !text-base" [ngClass]="[disable?'!opacity-50' :'!opacity-100']">

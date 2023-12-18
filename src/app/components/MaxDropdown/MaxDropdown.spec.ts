@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatDropdownComponent } from './MatDropdown';
+import { MaxDropdown } from './MaxDropdown';
 
-describe('MatDropdownComponent', () => {
-  let component: MatDropdownComponent;
-  let fixture: ComponentFixture<MatDropdownComponent>;
+describe('MaxDropdown', () => {
+  let component: MaxDropdown;
+  let fixture: ComponentFixture<MaxDropdown>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [MatDropdownComponent]
+      imports: [MaxDropdown]
     });
-    fixture = TestBed.createComponent(MatDropdownComponent);
+    fixture = TestBed.createComponent(MaxDropdown);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

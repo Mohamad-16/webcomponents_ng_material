@@ -10,13 +10,13 @@ import { MatOptionSelectionChange } from '@angular/material/core';
 
 /** @title Simple form field */
 @Component({
-  selector: 'MatDropdown',
-  templateUrl: 'MatDropdown.html',
-  styleUrls: ['MatDropdown.css'],
+  selector: 'MaxDropdown',
+  templateUrl: 'MaxDropdown.html',
+  styleUrls: ['MaxDropdown.css'],
   standalone: true,
   imports: [MatFormFieldModule, MatInputModule, MatSelectModule, CommonModule, FormsModule, MatIconModule],
 })
-export class MatDropdownComponent implements OnInit {
+export class MaxDropdown implements OnInit {
 
 
   @Input() label: string = ''; // for label name

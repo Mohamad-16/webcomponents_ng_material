@@ -79,31 +79,31 @@ export class AppComponent {
     {
       href: "/account-settings",
       label: "PDF",
-      icon: "keyboard_arrow_right",
+      icon: "",
       content: "K - > T",
     },
     {
       href: "/support",
       label: "CVR",
-      icon: "keyboard_arrow_right",
+      icon: "",
       content: "K - > A",
     },
     {
       href: "/license",
       label: "PNG",
-      icon: "keyboard_arrow_right",
+      icon: "",
       content: "K - > B",
     },
     {
       href: "/license",
       label: "Template",
-      icon: "keyboard_arrow_right",
+      icon: "",
       content: "K - > B",
     },
     {
       href: "/license",
       label: "Format",
-      icon: "keyboard_arrow_right",
+      icon: "",
       content: "K - > B",
     },
 
@@ -147,7 +147,7 @@ export class AppComponent {
     },
   ];
 
-  // MatDropdown data
+  // MaxDropdown data
   dropdownData = ([
     { name: 'Home', icon: '', routerLink: '#', current: true },
     { name: 'Trending', icon: '', routerLink: '#', current: false },
@@ -204,7 +204,7 @@ export class AppComponent {
     },
   ];
 
-  //MatToggle
+  //MaxToggle
   color = 'primary' //primary ||accent||warn
   toggleText = 'Toggle'
   toggleChecked = false;
@@ -315,7 +315,7 @@ export class AppComponent {
     });
   }
 
-  //MatToggle
+  //MaxToggle
 
   getToggleData(event: any) {
     console.log(event)
@@ -357,7 +357,7 @@ export class AppComponent {
   getDateEvent(event: any) {
     console.log(event)
   }
-  //MatDropdown
+  //MaxDropdown
   showOptions(event: any) {
     console.log(event,"drop");
   }

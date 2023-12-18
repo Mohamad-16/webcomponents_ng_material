@@ -12,9 +12,8 @@
   </MaxGroupButton>
   <br><br><br>
 
-  <MaxCheckbox (click)="getCheckBoxEvnt($event)" [inputData]="inputcheckBoxData" [checked]=false [disableRipple]=false
-    [indeterminate]=false [disable]=false [required]=true [direction]="'row'" [alignment]="'left'"
-    [variant]="'primary'">
+  <MaxCheckbox (click)="getCheckBoxEvnt($event)" [inputData]="inputcheckBoxData" [checked]=false [indeterminate]=false
+    [disable]=false [required]=true [direction]="'row'" [alignment]="'left'" [variant]="'primary'">
   </MaxCheckbox>
 
   <br><br><br>
@@ -36,8 +35,7 @@
 
   <br> <br>
 
-  <MaxMenu [linksData]="linksData" text="Label" menuType="Export type" [menuIconLead]="'settings'"
-    [menuIconTrail]="'keyboard_arrow_right'" [disabled]="false"></MaxMenu>
+  <MaxMenu [linksData]="linksData" menuType="Export type" text="" menuIconLead="" [isMultiple]="true" menuIconTrail="filter_list" [disabled]="false"></MaxMenu>
   <br><br>
 
   <MaxDatePicker (onDateEmit)="getDateEvent($event)" [isRequired]="true" [appearance]="'outline'" [label]="'Date'"
@@ -45,17 +43,18 @@
     [closeIcon]="'close'"></MaxDatePicker>
   <br><br>
 
-  <MaxTimePicker [label]="'LABEL'" [hint]="'HINT TEXT'" [closeIcon]="'close'" [errorMessage]="'ERROR MESSAGE'" [isRequired]="true" [appearance]="'outline'" [floatLabel]="'always'" (timeSelected)="onTimeSelected($event)"></MaxTimePicker>
+  <MaxTimePicker [label]="'LABEL'" [hint]="'HINT TEXT'" [closeIcon]="'close'" [errorMessage]="'ERROR MESSAGE'"
+    [isRequired]="true" [appearance]="'outline'" [floatLabel]="'always'" (timeSelected)="onTimeSelected($event)">
+  </MaxTimePicker>
   <br>
- <MatToggle variant="primary" toggleTitle="Toogle" SubToggleTitle="" (onToggleChange)="onToggle($event)"></MatToggle>
-
+  <MaxToggle variant="primary" toggleTitle="Toogle" SubToggleTitle="" (onToggleChange)="onToggle($event)"></MaxToggle>
   <br>
   <br>
+  <MaxDropdown label="LABEL" [appearance]="appearance" [dataList]="dropdownData" [multiple]="multipleSelect"
+    [disableOptionCentering]="disableOptionCentering" [floatLabel]="selectFloatLabel" [panelWidth]="panelWidth"
+    [disableRipple]="disableRipple" [disabled]="dropdownDisable"
+    [hideSingleSelectionIndicator]="hideSingleSelectionIndicator" [aria-label]="dropDownAriaLabel" dataKeyName="name"
+    (onSelectedData)="showOptions($event)">
+  </MaxDropdown>
 
-
-  <MatDropdown label="LABEL" [appearance]="appearance"  [dataList]="dropdownData" [multiple]="multipleSelect" [disableOptionCentering]="disableOptionCentering" [floatLabel]="selectFloatLabel"
-  [panelWidth]="panelWidth" [disableRipple]="disableRipple" [disabled]="dropdownDisable"
-  [hideSingleSelectionIndicator]="hideSingleSelectionIndicator" [aria-label]="dropDownAriaLabel" dataKeyName="name"
-  (onSelectedData)="showOptions($event)"></MatDropdown>
-  
 </div>

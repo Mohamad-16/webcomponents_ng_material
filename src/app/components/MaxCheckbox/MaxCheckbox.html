@@ -11,12 +11,12 @@
               'mb-2': directionsType[direction] !== 'row'
             }">
           <div class="flex h-5 items-center">
-            <input aria-describedby="comments-description" (ngModelChange)="checkBoxEvent(i, $event)"
+            <input aria-describedby="comments-description"
               name="{{ item.title }}" type="checkbox" (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)"
               (focus)="onFocusChange($event)" [(ngModel)]="checkboxesState[i]"
               (ngModelChange)="checkBoxEvent(i, $event)" [disabled]="disable" [checked]="checkboxesState[i]"
               [ngClass]="[varients[variant] ? varients[variant] : varients['primary']]"
-              class="h-4 w-4 rounded text-hmc-600" />
+              class="h-4 w-4 rounded text-hmc-600 borderStyle !cursor-pointer !ring-transparent" />
           </div>
           <div class="ml-3 text-sm flex flex-col">
             <label *ngIf="item.title" class="font-medium text-gray-700">{{item.title}}</label>

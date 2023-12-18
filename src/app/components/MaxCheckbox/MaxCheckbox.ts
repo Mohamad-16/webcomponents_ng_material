@@ -64,10 +64,10 @@ export class MaxCheckbox implements OnInit, ControlValueAccessor {
   };
 
   varients: Variant = {
-    primary: 'text-grey-100 border dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:focus:bg-slate-600 dark:focus:ring-slate-600',
-    secondary: 'text-hmc-700 border dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:focus:bg-slate-600 dark:focus:ring-slate-600',
-    plain: 'bg-white text-gray-400 border hover:text-gray-500 dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:focus:bg-slate-600 dark:text-darkhmc-300 dark:focus:ring-slate-600',
-    secondary_color: 'text-green-300 border dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:focus:bg-slate-600 dark:focus:ring-slate-600',
+    primary: '!text-grey-100 !border',
+    secondary: '!text-hmc-700 !border ',
+    plain: '!bg-white !text-gray-400 !border hover:!text-gray-500',
+    secondary_color: '!text-green-300 !border',
   }
 
   writeValue(value: any) {

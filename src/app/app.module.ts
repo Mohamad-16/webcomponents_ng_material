@@ -15,11 +15,11 @@ import { MatAccordionComponent } from './components/MatAccordion/MatAccordion';
 
 import { MaxMenu } from './components/MaxMenu/MaxMenu';
 import { MatIconComponent } from './components/MatIcon/MatIcon';
-import { MatDropdownComponent } from './components/MatDropdown/MatDropdown';
+import { MaxDropdown } from './components/MaxDropdown/MaxDropdown';
 import { MatTextareaComponent } from './components/MatTextarea/MatTextarea';
 import { MatInputAddonSuffixComponent } from './components/MatInputAddonSuffix/MatInputAddonSuffix';
 import { MatInputAddonPrefixComponent } from './components/MatInputAddonPrefix/MatInputAddonPrefix';
-import { MatToggleComponent } from './components/MatToggle/MatToggle';
+import { MaxToggle } from './components/MaxToggle/MaxToggle';
 import { MaxRadio } from './components/MaxRadio/MaxRadio';
 import { MatLoaderComponent } from './components/MatLoader/MatLoader';
 import { MatProgressbarComponent } from './components/MatProgressbar/MatProgressbar';
@@ -58,6 +58,7 @@ import { MaxTimePicker } from './components/MaxTimePicker/MaxTimePicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 @NgModule({
   declarations: [
     AppComponent,
@@ -88,6 +89,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     MatDatepickerModule,
     MatDialogModule,
     FormsModule,
+    MatCheckboxModule,
 
     MatAutocompleteComponent,
     MatBadgeComponent,
@@ -98,9 +100,9 @@ import { MatDialogModule } from '@angular/material/dialog';
     MatInputAddonSuffixComponent,
     MatInputAddonPrefixComponent,
     MatIconComponent,
-    MatDropdownComponent,
+    MaxDropdown,
     MatTextareaComponent,
-    MatToggleComponent,
+    MaxToggle,
     MatLoaderComponent,
     MatProgressbarComponent,
     MatStepper,

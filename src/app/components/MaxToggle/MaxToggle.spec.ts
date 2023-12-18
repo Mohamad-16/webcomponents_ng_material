@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatToggleComponent } from './MatToggle';
+import { MaxToggle } from './MaxToggle';
 
-describe('MatToggleComponent', () => {
-  let component: MatToggleComponent;
-  let fixture: ComponentFixture<MatToggleComponent>;
+describe('MaxToggle', () => {
+  let component: MaxToggle;
+  let fixture: ComponentFixture<MaxToggle>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [MatToggleComponent]
+      imports: [MaxToggle]
     });
-    fixture = TestBed.createComponent(MatToggleComponent);
+    fixture = TestBed.createComponent(MaxToggle);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
