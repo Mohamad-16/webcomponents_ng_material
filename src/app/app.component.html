@@ -47,4 +47,15 @@
 
   <MaxTimePicker [label]="'LABEL'" [hint]="'HINT TEXT'" [closeIcon]="'close'" [errorMessage]="'ERROR MESSAGE'" [isRequired]="true" [appearance]="'outline'" [floatLabel]="'always'" (timeSelected)="onTimeSelected($event)"></MaxTimePicker>
   <br>
+ <MatToggle variant="primary" toggleTitle="Toogle" SubToggleTitle="" (onToggleChange)="onToggle($event)"></MatToggle>
+
+  <br>
+  <br>
+
+
+  <MatDropdown label="LABEL" [appearance]="appearance"  [dataList]="dropdownData" [multiple]="multipleSelect" [disableOptionCentering]="disableOptionCentering" [floatLabel]="selectFloatLabel"
+  [panelWidth]="panelWidth" [disableRipple]="disableRipple" [disabled]="dropdownDisable"
+  [hideSingleSelectionIndicator]="hideSingleSelectionIndicator" [aria-label]="dropDownAriaLabel" dataKeyName="name"
+  (onSelectedData)="showOptions($event)"></MatDropdown>
+  
 </div>

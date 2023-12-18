@@ -39,6 +39,7 @@ export class MatDropdownComponent implements OnInit {
   @Input() required !: boolean;
   @Input('aria-label')
   @Input('aria-label') ariaLabel: string = '';
+  selectedValue: any ;
   // typeaheadDebounceInterval=3000 //Time to wait in milliseconds after the last keystroke before moving focus to an item.
   // optionSelectionChanges: Observable<MatOptionSelectionChange> | undefined
   ngOnInit(): void {
@@ -55,6 +56,13 @@ export class MatDropdownComponent implements OnInit {
     else {
       this.isCreated = false;
     }
+  }
+  clearSelection(event: any) 
+  {
+    this.selectedValue = null;
+    this.onSelectedData.emit(event);
+    event.stopPropagation();
+    
   }
 
 
