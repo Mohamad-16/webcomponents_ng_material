@@ -32,8 +32,8 @@ export class MaxTab {
    * Tabs changes
    * @param event 
    */
-  tabChanges(event: MatTabChangeEvent) {
-    console.log(event)
+  tabChanges(event:MatTabChangeEvent) {
+    this.onSelectTabs.emit(event);
   }
 
 }

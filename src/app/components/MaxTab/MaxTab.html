@@ -1,12 +1,12 @@
 <mat-tab-group [color]="tabVariant" [ngClass]="{'!flex !flex-row': tabDirection}"
-  (selectedTabChange)="tabChanges($event)">
-  <mat-tab *ngFor="let tab of tabList"> 
-    <ng-template *ngIf="tabIcon" mat-tab-label>
-      <mat-icon class="!w-8 !mr-1">{{tab.icon}}</mat-icon>
+(selectedTabChange)="tabChanges($event)">
+  <mat-tab *ngFor="let tab of tabList; let i=index"> 
+    <ng-template mat-tab-label>
+      <mat-icon *ngIf="tab.icon" class="!w-8 !mr-1">{{tab.icon}}</mat-icon>
       <span>
         {{tab.name}}
       </span>
-      <span class="!ml-5">
+      <span *ngIf="tab.count" class="!ml-5">
         <span matBadge={{tab.count}} matBadgeColor="accent" matBadgeOverlap="true"></span>
       </span>
     </ng-template>

@@ -114,34 +114,34 @@ export class AppComponent {
     {
       name: 'My Account',
       routerLink: '',
-      icon: 'radio_button_unchecked',
+      icon: '',
       current: false,
-      count: '5',
+      count: '',
       content: 'In your Google Account, you can see and manage your info, activity, security options, and privacy preferences to make Google work better for you.'
     },
     {
       name: 'Company',
       routerLink: '',
-      icon: 'radio_button_unchecked',
+      icon: '',
       current: false,
-      count: '4',
+      count: '',
       content: 'Personal info. To edit the info that you use on Google services, like your name and photo, sign in to your account. You can also choose what ...'
     },
     {
       name: 'Team Members',
       routerLink: '',
-      icon: 'radio_button_unchecked',
+      icon: '',
       current: true,
-      count: '2',
+      count: '',
       content: 'In your Google Account, you can see and manage your info, activity, security options, and privacy preferences to make Google work better for you.'
 
     },
     {
       name: 'Billing',
       routerLink: '',
-      icon: 'radio_button_unchecked',
+      icon: '',
       current: false,
-      count: '7',
+      count: '',
       content: 'Personal info. To edit the info that you use on Google services, like your name and photo, sign in to your account. You can also choose what ...'
 
     },
@@ -405,7 +405,7 @@ export class AppComponent {
   }
 
   //MaxTab
-  getTabChage(event: Event) {
+  getTabChange(event: Event) {
     console.log('event', event);
   }
 

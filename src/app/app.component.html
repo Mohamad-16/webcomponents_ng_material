@@ -31,9 +31,9 @@
     variant="secondary" [image]="chipImg" (onClick)="chipsEvent($event)"></MaxBadge>
   <br> <br>
 
-  <MaxTab [tabList]="tabs" [tabIcon]="true" (changeTab)="getTabChage($event)" [tabVariant]="tabVariant"></MaxTab>
+  <MaxTab [tabList]="tabs" [tabIcon]="true" (onSelectTabs)="getTabChange($event)" [tabVariant]="tabVariant"></MaxTab>
 
-  <br> <br>
+  <br><br>
 
   <MaxMenu [linksData]="linksData" menuType="Export type" text="" menuIconLead="" [isMultiple]="true" menuIconTrail="filter_list" [disabled]="false"></MaxMenu>
   <br><br>
