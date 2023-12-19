@@ -76,16 +76,27 @@ export class MaxDatePicker implements OnInit {
   @Input() hint!: string; // defines hint text
   @Input() placeholder!: string;
   @Input() isRequired!: boolean;
-  @Output() selectedDateEmitter: EventEmitter<any> = new EventEmitter<any>();
-  selectedDate: any;
+  @Output() onSelectedDate: EventEmitter<any> = new EventEmitter<any>();
+  @Output() onClick: EventEmitter<any> = new EventEmitter<any>();
+  @Input() selectedDate: any;
 
   ngOnInit(): void {
-    this.selectedDate = moment();
+    // Initialize with current date if not provided
+    this.selectedDate = this.selectedDate || moment();
   }
 
-  clearInput(): void {
+  handleDateChange(): void {
+    if (!moment(this.selectedDate, 'DD MMM YYYY', true).isValid()) {
+      console.error('Invalid date format. Please enter the date in DD MMM YYYY format.');
+      return;
+    }
+
+    this.onSelectedDate.emit(this.selectedDate);
+  }
+
+  clearInput(event:any): void {
     this.selectedDate = null;
-    this.selectedDateEmitter.emit(this.selectedDate);
+    this.onClick.emit(event);
   }
 
 }

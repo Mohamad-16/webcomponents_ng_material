@@ -357,6 +357,9 @@ export class AppComponent {
   getDateEvent(event: any) {
     console.log(event)
   }
+  clearInput(event:any){
+    console.log(event);
+  }
   //MaxDropdown
   showOptions(event: any) {
     console.log(event,"drop");

@@ -3,8 +3,9 @@
     <mat-label>{{label}}</mat-label>
     <div class="!flex !items-center">
       <input matInput class="!ring-transparent !appearance-none !pr-4 !pt-2" [matDatepicker]="dp"
-        [placeholder]="placeholder" [(ngModel)]="selectedDate" [required]="isRequired" #selectedDateInput="ngModel"/>
-      <mat-icon matIconSuffix (click)="clearInput()"
+        [placeholder]="placeholder" [(ngModel)]="selectedDate" [required]="isRequired"
+        (ngModelChange)="handleDateChange()" #selectedDateInput="ngModel" />
+      <mat-icon matIconSuffix (click)="clearInput($event)"
         class="!p-0 !text-sm !flex !items-center !cursor-pointer !justify-center !w-8 md:!w-6 !bg-gray-300 !border-[0.2px] !border-transparent !rounded-full">
         {{closeIcon}}
       </mat-icon>
