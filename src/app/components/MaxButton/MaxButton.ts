@@ -17,8 +17,9 @@ import { CommonModule } from '@angular/common';
 })
 export class MaxButton {
   @Input() text: string = ""; 
+  @Input() type: string = "";// 
   @Input() size: string = 'md'; // xs | sm | md | lg | xl
-  @Input() variant: string = 'primary'; // primary | secondary | plain
+  @Input() variant: string = 'primary'; // primary | accent | warn
   @Input() iconLeading: string = '';  // icon before text
   @Input() iconTrailing: string = '';  // icon after text
   @Input() fontWeight: string = '';
@@ -47,23 +48,6 @@ export class MaxButton {
   };
 
   /**
-   * Varients  of button component
-   */
-  variants: Variant = {
-    primary: '!bg-hmc-900 !text-white',
-    secondary: '!text-gray-800 !border !border-gray-300 !bg-white',
-    plain: '!bg-white !border-hmc-900 !border !text-hmc-900',
-    secondary_color: '!bg-hmc-100 !text-hmc-700 !border-transparent',
-    link_color: '!text-hmc-900 !border-transparent dark:border-transparent !shadow-none',
-    link_gray: '!text-gray-900',
-    link_lightgray: '!text-gray-700',
-    danger: '!text-white !bg-red-700',
-    transparent: '!text-gray-900 !border-transparent !dark:border-transparent !shadow-none',
-    error: "!text-white !bg-error-600",
-    success: "!text-white !bg-success-700"
-  };
-
-  /**
    * Prefix icon placement of button component
    */
   prefixIconPlacement: prefixIconPlace = {
@@ -88,20 +72,9 @@ export class MaxButton {
    */
   iconBg: iconBg = {
     primary: '!text-white',
-    secondary: '!text-gray-800',
-    plain: '!text-gray-700',
-    transparent: '!text-gray-700',
-    error: "!text-white",
-    success: "!text-white"
+    accent: '!text-gray-800',
+    warn: '!text-gray-700'
   };
-}
-
-interface Variant {
-  [key: string]: string,
-  primary: string,
-  secondary: string,
-  plain: string,
-  secondary_color: string
 }
 
 interface Sizes {
@@ -131,6 +104,6 @@ interface suffixIconPlace {
 interface iconBg {
   [key: string]: string,
   primary: string,
-  secondary: string,
-  plain: string
+  accent: string,
+  warn: string
 }
