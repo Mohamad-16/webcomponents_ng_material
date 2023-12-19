@@ -109,7 +109,7 @@ export class AppComponent {
 
   ];
   //MatTabs
-  tabVariant = 'primary'  //primary ||accent||warn
+  tabVariant = 'warn'  //primary ||accent||warn
   tabs = [
     {
       name: 'My Account',
