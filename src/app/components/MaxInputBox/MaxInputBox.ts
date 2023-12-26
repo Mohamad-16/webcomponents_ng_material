@@ -1,11 +1,4 @@
 import { Component, Input, Output, EventEmitter, OnInit, ViewChild, forwardRef } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { CommonModule, NgIf } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatSelectModule } from '@angular/material/select';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ThemePalette } from '@angular/material/core';
 /**
@@ -15,8 +8,6 @@ import { ThemePalette } from '@angular/material/core';
   selector: 'MaxInputBox',
   templateUrl: './MaxInputBox.html',
   styleUrls: ['./MaxInputBox.css'],
-  standalone: true,
-  imports: [CommonModule, MatFormFieldModule, FormsModule, MatInputModule, NgIf, MatButtonModule, MatIconModule, MatSelectModule],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -28,10 +19,10 @@ import { ThemePalette } from '@angular/material/core';
 export class MaxInputBox implements OnInit, ControlValueAccessor {
   @Input() inputType: string | undefined; // text |  number | email | password -its defines input type
   @Input() label!: string; // It contains a label text
+  @Input() labelSize!: string;// defines label size
   @Input() placeHolder!: string; // It contains a placeholder text
-  @Input() helpText!: string; // It contains extra details about onInput
-  @Input() appearance!: any; // It contains the outer border of Inputfield
-  @Input() floatLabel!: any; // It contains the label will be on field border
+  @Input() appearance: any; // It contains the outer border of Inputfield
+  @Input() floatLabel: any; // It contains the label will be on field border
   @Input() value: any = '';
   @Input() isRequired!: boolean;
   @Input() minLength!: any;
@@ -40,13 +31,14 @@ export class MaxInputBox implements OnInit, ControlValueAccessor {
   @Input() leadingIcon: string | undefined; // Added input for leading icon
   @Input() trailingIcon: string | undefined; // Added input for trailing icon
   @Input() hint: string | undefined; // defines hint text
-  @Input() closeIcon : string ='close';// defines the clear icon
+  @Input() closeIcon: string = 'close';// defines the clear icon
   @Input() inputErrorMessage: string | undefined;
   @Input() showPlaceholder!: boolean;
   @Output() onClickEmit: EventEmitter<any> = new EventEmitter();
   @Output() onKeyup = new EventEmitter();
   @Output() onFocus = new EventEmitter();
   @Output() onBlur = new EventEmitter();
+  @Input() variant: ThemePalette;
   inputName: string = 'inputFieldName';
 
   onChange: (newValue: Object | string) => void = () => { };
@@ -55,7 +47,6 @@ export class MaxInputBox implements OnInit, ControlValueAccessor {
   ngOnInit(): void {
   }
 
-  formFieldColor: ThemePalette = 'accent';
   writeValue(value: any) {
     this.value = value;
   }
@@ -74,9 +65,9 @@ export class MaxInputBox implements OnInit, ControlValueAccessor {
 
   onBlurChange(events: any) {
     if (this.value === '' && this.isRequired) {
-      this.formFieldColor = 'warn'; // Set to 'warn' color when the value is empty
+      this.variant = 'warn'; // Set to 'warn' color when the value is empty
     } else {
-      this.formFieldColor = 'accent'; // Set back to 'accent' color if needed
+      this.variant = 'accent'; // Set back to 'accent' color if needed
     }
     if (this.onTouch) {
       this.onTouch(events)

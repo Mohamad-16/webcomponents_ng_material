@@ -1,19 +1,2 @@
-<div class="flex space-x-2">
-  <div>
-    <label class="relative inline-flex items-center cursor-pointer">
-
-      <input type="checkbox" value="" class="sr-only peer" />
-      <div (click)="onToggle()"
-        class="w-11 h-6 peer-focus:outline-none peer-focus:ring-4 peer-checked:after:translate-x-full rounded-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:border after:rounded-full after:h-5 after:w-5 after:transition-all"
-        [ngClass]="variantData['primary']['toggle']"></div>
-    </label>
-  </div>
-  <div *ngIf="toggleTitle && toggleTitle != ''">
-    <div [ngClass]="variantData['primary']['toggleTitle']">
-      {{toggleTitle}}
-    </div>
-    <div *ngIf="SubToggleTitle && SubToggleTitle != ''" [ngClass]="variantData['primary']['toggleSubTitle']">
-      {{SubToggleTitle}}
-    </div>
-  </div>
-</div>
+<mat-slide-toggle [color]="variant ? variant : 'primary'" [checked]="checked" [disabled]="disabled"
+  (click)="onToggle()">{{toggleTitle}}</mat-slide-toggle>

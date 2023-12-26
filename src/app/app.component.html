@@ -13,7 +13,7 @@
   <br><br><br>
 
   <MaxCheckbox (click)="getCheckBoxEvnt($event)" [inputData]="inputcheckBoxData" [checked]=false [indeterminate]=false
-    [disable]=false [required]=true [direction]="'row'" [alignment]="'left'" [variant]="'primary'">
+    [disable]=false [required]=true [direction]="'column'" [alignment]="'left'" [variant]="'primary'">
   </MaxCheckbox>
 
   <br><br><br>
@@ -23,7 +23,7 @@
   <br><br><br>
 
   <MaxButton text="Click me!" variant="primary" size="sm" [iconLeading]="'add'" [iconTrailing]="'add'"
-    iconColor="primary" type="Outline" (onClick)="buttonEvent($event)" [disable]="false" [isFullWidth]="false" [isRoundButton]="false">
+    iconColor="primary" type="Flat" (onClick)="buttonEvent($event)" [disable]="false">
   </MaxButton>
   <br><br><br>
 
@@ -35,26 +35,55 @@
 
   <br><br>
 
-  <MaxMenu [linksData]="linksData" menuType="Export type" text="" menuIconLead="" [isMultiple]="true" menuIconTrail="filter_list" [disabled]="false"></MaxMenu>
+  <MaxMenu [linksData]="linksData" menuType="Export type" text="" menuIconLead="" [isMultiple]="false"
+    menuIconTrail="filter_list" [disabled]="false"></MaxMenu>
   <br><br>
 
-  <MaxDatePicker (onSelectedDate)="getDateEvent($event)" (onClick)="clearInput($event)" [isRequired]="true" [appearance]="'outline'" [label]="'Date'"
-    [floatLabel]="'always'" [placeholder]="'Select Date'" [hint]="'DD MMM YYYY'" [errorMessage]="'ERROR MESSAGE'"
-    [closeIcon]="'close'"></MaxDatePicker>
+  <MaxDatePicker (onSelectedDate)="getDateEvent($event)" (onClick)="clearInput($event)" [isRequired]="true"
+    [appearance]="'outline'" [label]="'Date'" [floatLabel]="'always'" [placeholder]="'Select Date'"
+    [hint]="'DD MMM YYYY'" [errorMessage]="'ERROR MESSAGE'" [closeIcon]="'close'"></MaxDatePicker>
   <br><br>
 
   <MaxTimePicker [label]="'LABEL'" [hint]="'HINT TEXT'" [closeIcon]="'close'" [errorMessage]="'ERROR MESSAGE'"
     [isRequired]="true" [appearance]="'outline'" [floatLabel]="'always'" (timeSelected)="onTimeSelected($event)">
   </MaxTimePicker>
   <br>
-  <MaxToggle variant="primary" toggleTitle="Toogle" SubToggleTitle="" (onToggleChange)="onToggle($event)"></MaxToggle>
+  <MaxToggle variant="accent" toggleTitle="Toogle" SubToggleTitle="" (onToggleChange)="onToggle($event)"></MaxToggle>
   <br>
   <br>
   <MaxDropdown label="LABEL" [appearance]="appearance" [dataList]="dropdownData" [multiple]="multipleSelect"
-    [disableOptionCentering]="disableOptionCentering" [floatLabel]="selectFloatLabel" [panelWidth]="panelWidth"
-    [disableRipple]="disableRipple" [disabled]="dropdownDisable"
-    [hideSingleSelectionIndicator]="hideSingleSelectionIndicator" [aria-label]="dropDownAriaLabel" dataKeyName="name"
+    [disableOptionCentering]="disableOptionCentering" [floatLabel]="selectFloatLabel" [disableRipple]="disableRipple"
+    [disabled]="dropdownDisable" [aria-label]="dropDownAriaLabel" dataKeyName="name"
     (onSelectedData)="showOptions($event)">
   </MaxDropdown>
 
+
+  <br><br>
+  <!--ButtonMenu -->
+  <MaxButton text="" (click)="togglePopup()" iconTrailing="filter_list" iconLeading=""
+    class="flex-row shrink-0 justify-start items-center" variant="primary" type="Secondary" size="sm">
+  </MaxButton>
+  <br><br>
+
+  <div *ngIf="isPopupVisible"
+    class="gap-[4px] absolute top-[85px] z-50 flex flex-row min-w-[34px] min-h-[36px] lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-center pl-[8px] pr-[6px] pt-[8px] pb-[8px]">
+    <div
+      class="w-max h-max lt-sm:h-fit shrink-0 justify-start items-start bg-[#ffffffff] border border-transparent rounded-lg">
+      <div class="shrink-0 justify-start items-start box-border">
+        <div class="shrink-0 justify-start items-start box-border">
+          <div class="shrink-0 justify-start items-start p-2.5">
+            <div *ngFor="let item of linksData" (click)="$event.stopPropagation()" class="py-2">
+              <mat-checkbox *ngIf="isMultiple">{{item.label}}</mat-checkbox>
+              <mat-icon *ngIf="item.icon" class="!mr-[2px]">{{item.icon}}</mat-icon>
+            </div>
+            <div *ngIf="isMultiple" class="menu-buttons flex">
+              <button class="p-4" color="primary" mat-raised-button (click)="handleSubmitClick($event)">Apply</button>
+              <button class="p-4 ml-2" color="primary" mat-stroked-button
+                (click)="handleResetClick($event)">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

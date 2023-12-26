@@ -1,40 +1,38 @@
-<mat-form-field class="!w-full" [appearance]="appearance" [floatLabel]="floatLabel" [color]="formFieldColor">
-    <mat-label class="!text-lg">{{label}}</mat-label>
-    <div class="flex">
-        <div class="!flex !items-center !w-full !p-0 !relative">
+<mat-form-field [appearance]="appearance" [floatLabel]="floatLabel">
+    <mat-label [ngClass]="[labelSize ? labelSize : '!text-lg']">{{label}}</mat-label>
+    <div class="flex items-center justify-between">
+        <div class="flex items-center w-full p-1.5 relative">
             <ng-container *ngIf="leadingIcon">
-                <mat-icon matPrefix aria-hidden=false class="!mr-4" aria-label="Leading icon">
+                <mat-icon matPrefix aria-hidden=false class="!mr-1" aria-label="Leading icon">
                     {{leadingIcon}}
                 </mat-icon>
             </ng-container>
             <!-- Input field -->
-            <input matInput autocomplete="off" class="!ring-transparent !appearance-none !pr-4 !h-[50px]"
-                type={{inputType}} minlength={{minLength}} maxlength={{maxLength}}
-                [placeholder]="showPlaceholder ? placeHolder : ''" [(ngModel)]="value" [required]="isRequired"
-                (ngModelChange)="onValueChange($event)" [readonly]="readonly" #inputField="ngModel" [name]="inputName"
-                (click)="onInputClick($event)"
+            <input matInput autocomplete="off" class="!ring-transparent !appearance-none !pr-2" type={{inputType}}
+                minlength={{minLength}} maxlength={{maxLength}} [placeholder]="showPlaceholder ? placeHolder : ''"
+                [(ngModel)]="value" [required]="isRequired" (ngModelChange)="onValueChange($event)"
+                [readonly]="readonly" #inputField="ngModel" [name]="inputName" (click)="onInputClick($event)"
                 (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)" (focus)="onFocusChange($event)">
             <ng-container *ngIf="trailingIcon">
                 <mat-icon matSuffix aria-hidden=false aria-label="Trailing icon">
                     {{trailingIcon}}
                 </mat-icon>
             </ng-container>
-            <div>
-                <button matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch($event)">
-                    <mat-icon
-                        class="!p-0 !text-sm !flex !items-center !justify-center !bg-gray-300 !border-[0.2px] !border-transparent !rounded-full">
-                        {{closeIcon}}
-                    </mat-icon>
-                </button>
-            </div>
+        </div>
+        <div class="px-1 pl-2">
+            <mat-icon *ngIf="inputField.value" (click)="clearSearch($event)"
+                class="!p-0 !text-sm !flex !items-center !cursor-pointer !w-[20px] !h-[20px] !justify-center !bg-gray-300 !border-[0.2px] !border-transparent !rounded-full">
+                {{closeIcon}}
+            </mat-icon>
         </div>
     </div>
 </mat-form-field>
 
 <div class="!flex !flex-col !items-start">
-        <mat-error *ngIf="inputField.touched && inputField.value == ''&& isRequired"
-            class="!relative !top-[-16px] !left-[77px] !-translate-x-1/2 !-translate-y-1/2 !mt-1.5 !text-xs !min-w-[160px] !text-red-600">
-            {{inputErrorMessage}}
-        </mat-error>
-    <mat-hint class="!text-xs !relative !text-gray-500 !p-0 !z-50 !left-[0px] !top-[-25px]">{{hint}}</mat-hint>
+    <mat-error *ngIf="inputField.touched && inputField.value == ''&& isRequired"
+        class="!relative !top-[-8px] !left-[81px] !-translate-x-1/2 !-translate-y-1/2 !mt-1.5 !text-xs !min-w-[160px] !text-red-600">
+        {{inputErrorMessage}}
+    </mat-error>
+    <mat-hint class="!text-xs !relative !text-gray-500 !p-0 !z-50 !left-[1px]"
+        [ngClass]="[(inputField.touched && inputField.value == ''&& isRequired) ?  '!top-[-18px]' :  '!top-[-12px]']">{{hint}}</mat-hint>
 </div>

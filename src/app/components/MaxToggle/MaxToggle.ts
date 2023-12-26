@@ -1,16 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { CommonModule } from '@angular/common';
-
+import { ThemePalette } from '@angular/material/core';
 
 /**
  * @title Basic slide-toggles
  */
 @Component({
   selector: 'MaxToggle',
-  templateUrl: 'MaxToggle.html',
-  standalone: true,
-  imports: [MatSlideToggleModule, CommonModule],
+  templateUrl: './MaxToggle.html',
+  styleUrls: ['./MaxToggle.css']
 })
 
 
@@ -18,9 +15,12 @@ export class MaxToggle implements OnInit {
   @Output() onToggleChange: EventEmitter<boolean> = new EventEmitter<boolean>();
 
   isChecked: boolean = false;
-  @Input() variant = 'primary';
+  @Input() variant: ThemePalette = 'primary';
   @Input() toggleTitle = '';
   @Input() SubToggleTitle = '';
+  @Input() disabled!: boolean;
+  @Input() checked!: boolean;
+
 
   constructor() { }
 

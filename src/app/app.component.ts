@@ -357,15 +357,15 @@ export class AppComponent {
   getDateEvent(event: any) {
     console.log(event)
   }
-  clearInput(event:any){
+  clearInput(event: any) {
     console.log(event);
   }
   //MaxDropdown
   showOptions(event: any) {
-    console.log(event,"drop");
+    console.log(event, "drop");
   }
-  onToggle(event: any){
-    console.log(event,'toggle');
+  onToggle(event: any) {
+    console.log(event, 'toggle');
   }
 
   //MaxInputBox
@@ -378,7 +378,18 @@ export class AppComponent {
   getInputData(event: any) {
     console.log(event)
   }
-
+  //MaxButtonMenu
+  isMultiple = true;
+  isPopupVisible = false;
+  togglePopup() {
+    this.isPopupVisible = !this.isPopupVisible;
+  }
+  handleSubmitClick(event: any): void {
+    console.log('Selected items:', event);
+  }
+  handleResetClick(event: any): void {
+    console.log('Item Reset', event);
+  }
   //MaxInputBox
   getInputAddonSuffixData(event: any) {
     console.log(event)

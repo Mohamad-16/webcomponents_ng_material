@@ -1,12 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 @Component({
   selector: 'MaxCheckbox',
-  standalone: true,
-  imports: [CommonModule, MatCheckboxModule, FormsModule, MatFormFieldModule],
   templateUrl: './MaxCheckbox.html',
   styleUrls: ['./MaxCheckbox.css'],
   providers: [
@@ -15,7 +10,7 @@ import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/f
       useExisting: forwardRef(() => MaxCheckbox),
       multi: true
     }
-  ]
+  ],
 })
 export class MaxCheckbox implements OnInit, ControlValueAccessor {
   @Input() direction!: string; // direction : 'row | 'column'
@@ -35,11 +30,13 @@ export class MaxCheckbox implements OnInit, ControlValueAccessor {
   value: any;
   checkboxesState: boolean[] = [];
 
+
   onChange: (newValue: Object | string) => void = () => { };
   onTouch: (newValue: Object | string) => void = () => { };
 
   ngOnInit(): void {
-    this.checkboxesState = this.inputData.map((item) => item.checked || false);
+    this.checkboxesState = this.inputData.map((item) => item.checked );
+    console.log('Check-Box',this.checkboxesState);
   }
 
   /**
@@ -52,23 +49,6 @@ export class MaxCheckbox implements OnInit, ControlValueAccessor {
    */
   alignmentsType: IalignmentType = { right: 'right', left: 'left' };
 
-
-   /**
-   * Transform types of hm label
-   */
-   transformTypes: transformTypes = {
-    capitalize: "capitalize",
-    uppercase: "uppercase",
-    lowercase: "lowercase",
-    normal: "normal-case",
-  };
-
-  varients: Variant = {
-    primary: '!text-grey-100 !border',
-    secondary: '!text-hmc-700 !border ',
-    plain: '!bg-white !text-gray-400 !border hover:!text-gray-500',
-    secondary_color: '!text-green-300 !border',
-  }
 
   writeValue(value: any) {
     this.checkboxesState = value;
@@ -103,7 +83,9 @@ export class MaxCheckbox implements OnInit, ControlValueAccessor {
    */
   checkBoxEvent(index: number, event: any) {
     this.checkboxesState[index] = event.checked;
-    this.onChange(this.checkboxesState);
+    setTimeout(() => {
+      this.onChange(this.checkboxesState);
+    });
   }
 }
 interface IdirectionsType {
@@ -114,17 +96,4 @@ interface IdirectionsType {
 interface IalignmentType {
   [left: string]: string;
   right: string;
-}
-interface Variant {
-  [key: string]: string;
-  primary: string;
-  secondary: string;
-  plain: string;
-  secondary_color: string;
-}
-interface transformTypes {
-  [capitalize: string]: string;
-  uppercase: string;
-  lowercase: string;
-  normal: string;
 }

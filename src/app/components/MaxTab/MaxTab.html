@@ -1,6 +1,6 @@
 <mat-tab-group [color]="[tabVariant ? tabVariant : 'primary']" [ngClass]="{'!flex !flex-row': tabDirection}"
-(selectedTabChange)="tabChanges($event)">
-  <mat-tab *ngFor="let tab of tabList; let i=index"> 
+  (selectedTabChange)="tabChanges($event)" [selectedIndex]="currentTabIndex">
+  <mat-tab *ngFor="let tab of tabList; let i=index">
     <ng-template mat-tab-label>
       <mat-icon *ngIf="tab.icon" class="!w-8 !mr-1">{{tab.icon}}</mat-icon>
       <span>

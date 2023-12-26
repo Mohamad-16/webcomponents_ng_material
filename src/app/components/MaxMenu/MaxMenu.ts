@@ -1,10 +1,5 @@
 import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
-import { MatButtonModule } from '@angular/material/button';
-import { CommonModule } from '@angular/common';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { FormsModule } from '@angular/forms';
+import { MatMenuTrigger } from '@angular/material/menu';
 
 /**
  * @title Menu with icons
@@ -13,8 +8,6 @@ import { FormsModule } from '@angular/forms';
   selector: 'MaxMenu',
   templateUrl: './MaxMenu.html',
   styleUrls: ['./MaxMenu.css'],
-  standalone: true,
-  imports: [MatButtonModule, MatMenuModule, MatIconModule, CommonModule, MatCheckboxModule, FormsModule],
 })
 export class MaxMenu {
 
@@ -27,11 +20,15 @@ export class MaxMenu {
   @Input() linksData: Array<any> = [];
   @Input() profile: any = {};
   @Input() isMultiple: boolean = false;
+  @Input() variant!: string;
+  @Input() fontWeight: string = '';
+  @Input() textSize: string = '';
   @Output() onClick: EventEmitter<any> = new EventEmitter(); // emit the onselected event
   @Output() onSelect: EventEmitter<any> = new EventEmitter(); // emit the onselected event
   @ViewChild('MatmenuTrigger') menuTrigger?: MatMenuTrigger;
-  
+
   constructor() { }
+
   /**
    * Handles menu click
    * @param event 
@@ -49,13 +46,12 @@ export class MaxMenu {
     this.onSelect.emit(event);
   }
 
-  handleResetClick(event:any): void {
+  handleResetClick(event: any): void {
     this.linksData.forEach((item) => (item.selected = false));
     if (this.menuTrigger) {
       this.menuTrigger.closeMenu();
       this.onClick.emit(event);
-      console.log('Item Reset',event);
-      
+      console.log('Item Reset', event);
     }
   }
 }

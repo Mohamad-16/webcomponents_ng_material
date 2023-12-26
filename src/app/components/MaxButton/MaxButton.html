@@ -1,31 +1,19 @@
-<button mat-button [color]="variant" [disabled]="disable" *ngIf="text || (iconLeading || iconTrailing)"
-    [disableRipple]="disableRipple"
-    class="!flex !h-full !capitalize !items-center !cursor-pointer !font-medium focus:!outline-none disabled:!opacity-60 disabled:!pointer-events-none"
-    (click)="handleClick($event)" 
-    [ngClass]="[sizes[size],
-     isFullWidth ? '!w-full !justify-center' : '',
-     isRoundButton ? '!rounded-full' : '!rounded-md',
-     type === 'Filled' ? 'mat-mdc-button mat-mdc-raised-button' : type === 'Outline' ? 'mdc-button--outlined mat-mdc-outlined-button' : type === 'Plain' ? 'mat-mdc-button' : 'mat-mdc-button mat-mdc-raised-button']">
-    <div class="!flex !flex-row !items-center">
-        <div *ngIf="iconLeading" [ngClass]="[text && !(iconLeading) ? (suffixIconPlacement[size] ? suffixIconPlacement[size] : suffixIconPlacement['md']) : '!flex !items-center !justify-center !align-middle', 
-            iconBg[variant] ? iconBg[variant] : iconBg['primary']]">
-            <mat-icon aria-hidden=false aria-label="Leading icon"
-                [ngClass]="[fontWeight ? !fontWeight : '!font-medium',textSize ? !textSize : '!text-base',iconColor ? iconBg[iconColor] : '!text-white']">
-                {{iconLeading}}
-            </mat-icon>
-        </div>
-        <ng-container *ngIf="text">
-            <p
-                [ngClass]="[fontWeight ? !fontWeight : '!font-medium',textSize ? !textSize : '!text-base',((iconLeading && iconLeading != '') || (iconTrailing && iconTrailing != '')) ? '!mx-1' : '']">
-                {{ text }}
-            </p>
-        </ng-container>
-        <div *ngIf="iconTrailing" [ngClass]="[text && !(iconTrailing) ? (prefixIconPlacement[size] ? prefixIconPlacement[size] : prefixIconPlacement['md']) : '!flex !items-center !justify-center !align-middle',
-            iconBg[variant]]">
-            <mat-icon aria-hidden=false aria-label="Trailing icon"
-                [ngClass]="[fontWeight ? !fontWeight : '!font-medium',textSize ? !textSize : '!text-base',iconColor ? iconBg[iconColor] : '!text-white']">
-                {{iconTrailing}}
-            </mat-icon>
-        </div>
+<button mat-button [color]="variant ? variant : 'primary'" [disabled]="disable"
+    *ngIf="text || (iconLeading || iconTrailing)" [disableRipple]="disableRipple" (click)="handleClick($event)"
+    [ngClass]="[type === 'Flat' ? '!bg-[#F3F9FF] !text-[#45C0BE]' : type === 'Secondary' ? '!bg-[#45C0BE] !text-white' :
+     type === 'Filled' ? 'mat-raised-button' : type === 'Outline' ? 'mat-stroked-button' : type === 'Plain' ? 'mat-button' : 'mat-raised-button']">
+    <div *ngIf="text  || iconLeading || iconTrailing" class="flex items-center justify-center">
+        <mat-icon *ngIf="iconLeading" aria-hidden=false aria-label="Leading icon"
+            [ngClass]="[fontWeight ? !fontWeight : '!font-medium']">
+            {{iconLeading}}
+        </mat-icon>
+        <span *ngIf="text"
+            [ngClass]="[fontWeight ? !fontWeight : '!font-medium',((iconLeading && iconLeading != '') || (iconTrailing && iconTrailing != '')) ? '!mx-1' : '']">
+            {{ text }}
+        </span>
+        <mat-icon *ngIf="iconTrailing" aria-hidden=false aria-label="Trailing icon"
+            [ngClass]="[fontWeight ? !fontWeight : '!font-medium']">
+            {{iconTrailing}}
+        </mat-icon>
     </div>
 </button>

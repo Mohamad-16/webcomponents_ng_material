@@ -1,20 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MatSelectModule } from '@angular/material/select';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
-import { MatOptionSelectionChange } from '@angular/material/core';
 
 /** @title Simple form field */
 @Component({
   selector: 'MaxDropdown',
-  templateUrl: 'MaxDropdown.html',
-  styleUrls: ['MaxDropdown.css'],
-  standalone: true,
-  imports: [MatFormFieldModule, MatInputModule, MatSelectModule, CommonModule, FormsModule, MatIconModule],
+  templateUrl: './MaxDropdown.html',
+  styleUrls: ['./MaxDropdown.css'],
 })
 export class MaxDropdown implements OnInit {
 
@@ -25,6 +15,7 @@ export class MaxDropdown implements OnInit {
   @Input() dataList: Array<any> = []; // getting datalist array value
   @Input() dataKeyName: string = ''; // border color class
   @Input() appearance!: any; // It contains the outer border of Inputfield
+  @Input() labelSize!: string;// defines label size
   @Input() floatLabel!: any;// It contains the label will be on field border
   @Output() onSelectedData: EventEmitter<any> = new EventEmitter(); // emit the onselected event
   dropdownDataList: Array<any> = [];
@@ -33,13 +24,11 @@ export class MaxDropdown implements OnInit {
   @Input() disableOptionCentering !: boolean  //true | false
   @Input() disableRipple !: boolean
   @Input() disabled: boolean | undefined
-  @Input() hideSingleSelectionIndicator !: boolean;
   @Input() multiple !: boolean;
-  @Input() panelWidth: any;
   @Input() required !: boolean;
   @Input('aria-label')
   @Input('aria-label') ariaLabel: string = '';
-  selectedValue: any ;
+  selectedValue: any;
   // typeaheadDebounceInterval=3000 //Time to wait in milliseconds after the last keystroke before moving focus to an item.
   // optionSelectionChanges: Observable<MatOptionSelectionChange> | undefined
   ngOnInit(): void {
@@ -48,6 +37,10 @@ export class MaxDropdown implements OnInit {
     // ))
   }
 
+  /**
+   * Determines whether select on
+   * @param event 
+   */
   onSelect(event: any) {
     this.onSelectedData.emit(event);
     if (event.value == 'Bulk Upload') {
@@ -57,14 +50,14 @@ export class MaxDropdown implements OnInit {
       this.isCreated = false;
     }
   }
-  clearSelection(event: any) 
-  {
+
+  /**
+   * Clears selection
+   * @param event 
+   */
+  clearSelection(event: any) {
     this.selectedValue = null;
     this.onSelectedData.emit(event);
     event.stopPropagation();
-    
   }
-
-
-
 }

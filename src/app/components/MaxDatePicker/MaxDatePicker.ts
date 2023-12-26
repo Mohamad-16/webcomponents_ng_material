@@ -1,8 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { MatNativeDateModule } from '@angular/material/core';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatFormFieldModule } from '@angular/material/form-field';
+
 import {
   MomentDateAdapter,
   MAT_MOMENT_DATE_ADAPTER_OPTIONS,
@@ -20,9 +17,6 @@ import {
 import * as _moment from 'moment';
 // tslint:disable-next-line:no-duplicate-imports
 import { default as _rollupMoment } from 'moment';
-import { MatInputModule } from '@angular/material/input';
-import { MatIconModule } from '@angular/material/icon';
-import { CommonModule } from '@angular/common';
 
 const moment = _rollupMoment || _moment;
 
@@ -56,22 +50,13 @@ export const MY_FORMATS = {
     },
     { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },
   ],
-  standalone: true,
-  imports: [
-    MatFormFieldModule,
-    MatDatepickerModule,
-    MatInputModule,
-    MatNativeDateModule,
-    FormsModule,
-    MatIconModule,
-    CommonModule
-  ],
 })
 export class MaxDatePicker implements OnInit {
   @Input() appearance!: any; // It contains the outer border of Inputfield
   @Input() floatLabel!: any; // It contains the label will be on field border
   @Input() errorMessage: string = 'Error';// defineserror message
   @Input() label: string = 'Date';// defineserror message
+  @Input() labelSize!: string;// defines label size
   @Input() closeIcon: string = 'close';// defines the clear icon
   @Input() hint!: string; // defines hint text
   @Input() placeholder!: string;

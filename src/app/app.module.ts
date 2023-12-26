@@ -46,7 +46,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatRadioModule } from '@angular/material/radio';
-import { MatRippleModule } from '@angular/material/core';
+import { MatNativeDateModule, MatRippleModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatListModule } from '@angular/material/list';
@@ -59,6 +59,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 @NgModule({
   declarations: [
     AppComponent,
@@ -66,6 +67,14 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     AccordionContent,
     AccordionTitle,
     AccordionHeader,
+    MaxButton,
+    MaxInputBox,
+    MaxDropdown,
+    MaxTab,
+    MaxToggle,
+    MaxCheckbox,
+    MaxMenu,
+    MaxDatePicker
   ],
   imports: [
     BrowserModule,
@@ -90,6 +99,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatDialogModule,
     FormsModule,
     MatCheckboxModule,
+    MatSlideToggleModule,
+    MatNativeDateModule,
 
     MatAutocompleteComponent,
     MatBadgeComponent,
@@ -100,9 +111,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatInputAddonSuffixComponent,
     MatInputAddonPrefixComponent,
     MatIconComponent,
-    MaxDropdown,
     MatTextareaComponent,
-    MaxToggle,
     MatLoaderComponent,
     MatProgressbarComponent,
     MatStepper,
@@ -111,15 +120,9 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatPagination,
     MatToolBar,
     MatNavMenuLeft,
-    
+
     MaxGroupButton,
-    MaxCheckbox,
-    MaxDatePicker,
-    MaxInputBox,
-    MaxMenu,
     MaxRadio,
-    MaxTab,
-    MaxButton,
     MaxBadge,
     MaxTimePicker
   ],

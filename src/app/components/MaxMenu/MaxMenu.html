@@ -1,22 +1,22 @@
-<button mat-raised-button [matMenuTriggerFor]="menu" [disabled]="disabled" [color]="'primary'"
+<button mat-button [matMenuTriggerFor]="menu" [disabled]="disabled" [color]="variant"
     aria-label="Example icon-button with a menu" class="!flex !items-center !justify-center !w-max p-3 px-4"
     (click)="handleMenuClick($event)">
     <div class="!flex !items-center rounded-md">
         <mat-icon *ngIf="menuIconLead && menuIconLead !== ''" class="!px-1 !w-max">{{menuIconLead}}</mat-icon>
         <span *ngIf="text && text !== ''" class="!mx-1">{{text}}</span>
-        <mat-icon *ngIf="menuIconTrail && menuIconTrail !== ''" class="!w-max" [ngClass]="[isMultiple ? '!p-0' : '!p-4']">{{menuIconTrail}}</mat-icon>
+        <mat-icon *ngIf="menuIconTrail && menuIconTrail !== ''" class="!w-max"
+            [ngClass]="[fontWeight ? !fontWeight : '!font-medium',textSize ? !textSize : '!text-base',isMultiple ? '!p-0' : '!p-4']">{{menuIconTrail}}</mat-icon>
     </div>
 </button>
 
-<mat-menu #menu="matMenu" class="!p-1 !mt-2 !w-[200px]" yPosition="below">
-    <span class="!ml-[16px]">{{menuType}}</span>
-    <div *ngFor="let item of linksData" class="!flex !items-center !justify-between"(click)="$event.stopPropagation()" >
+<mat-menu #menu="matMenu" class="!p-2" yPosition="below">
+    <span>{{menuType}}</span>
+    <div *ngFor="let item of linksData" (click)="$event.stopPropagation()">
         <mat-checkbox *ngIf="isMultiple" [(ngModel)]="item.selected">{{item.label}}</mat-checkbox>
-        <span *ngIf="!isMultiple">{{item.label}}</span>
-        <mat-icon *ngIf="item.icon && item.icon > 0" class="!mr-[2px]">{{item.icon}}</mat-icon>
+        <mat-icon *ngIf="item.icon" class="!mr-[2px]">{{item.icon}}</mat-icon>
     </div>
 
-    <div *ngIf="isMultiple" class="menu-buttons">
+    <div *ngIf="isMultiple" class="menu-buttons flex">
         <button class="p-4" color="primary" mat-raised-button (click)="handleSubmitClick($event)">Apply</button>
         <button class="p-4 ml-2" color="primary" mat-stroked-button (click)="handleResetClick($event)">Reset</button>
     </div>
